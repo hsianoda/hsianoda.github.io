@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatFolio Pro — AI Visual Config Builder v3.7</title>
+  <!-- Pure Frontend PDF & Word (.docx) Parsers -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-card: #ffffff;
+      --navy-primary: #14213d;
+      --navy-light: #24365c;
+      --gold-accent: #c5a059;
+      --gold-soft: #f4efe6;
+      --text-main: #1d2432;
+      --text-muted: #5c667a;
+      --border-color: #e4dfd5;
+      --danger: #b91c1c;
+    }
+
+    /* Live Theme 2: Slate & Emerald */
+    :root[data-theme="slate-emerald"] {
+      --bg-page: #f4f7f6;
+      --navy-primary: #0f292e;
+      --navy-light: #1b434b;
+      --gold-accent: #2a9d8f;
+      --gold-soft: #e6f4f1;
+      --border-color: #d8e4e2;
+    }
+
+    /* Live Theme 3: Royal & Cobalt */
+    :root[data-theme="royal-cobalt"] {
+      --bg-page: #f3f6fa;
+      --navy-primary: #1e3a8a;
+      --navy-light: #2b4cb0;
+      --gold-accent: #0284c7;
+      --gold-soft: #e0f2fe;
+      --border-color: #dbe4f0;
+    }
+
+    /* Live Theme 4: Charcoal & Silver */
+    :root[data-theme="charcoal-silver"] {
+      --bg-page: #f5f5f7;
+      --navy-primary: #18181b;
+      --navy-light: #27272a;
+      --gold-accent: #71717a;
+      --gold-soft: #ededf0;
+      --border-color: #e4e4e7;
+    }
+
+    /* Live Theme 5: Burgundy & Rose */
+    :root[data-theme="burgundy-rose"] {
+      --bg-page: #faf5f6;
+      --navy-primary: #4a1525;
+      --navy-light: #691e35;
+      --gold-accent: #a85563;
+      --gold-soft: #f9ebee;
+      --border-color: #ebdadd;
+    }
+
+    /* Live Theme 6: Forest & Terracotta */
+    :root[data-theme="forest-terracotta"] {
+      --bg-page: #f5f7f5;
+      --navy-primary: #1b3b2b;
+      --navy-light: #28543e;
+      --gold-accent: #b85d43;
+      --gold-soft: #f7ece8;
+      --border-color: #dce4de;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 80px;
+      transition: background-color 0.25s ease;
+    }
+
+    .topbar {
+      background: var(--navy-primary);
+      color: #fff;
+      padding: 18px 32px;
+      border-bottom: 3px solid var(--gold-accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(20, 33, 61, 0.15);
+      gap: 12px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .topbar h1 { font-size: 1.25rem; font-weight: 700; }
+    .topbar p { font-size: 0.82rem; color: #cbd5e1; }
+    .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+
+    .btn {
+      padding: 9px 16px; border-radius: 6px; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer; border: none; transition: 0.18s;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-gold { background: var(--gold-accent); color: #ffffff; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-outline-light { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
+    .btn-outline-light:hover { border-color: var(--gold-accent); color: #fff; }
+    .btn-navy { background: var(--navy-primary); color: #fff; }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-danger { background: #fee2e2; color: var(--danger); padding: 5px 10px; font-size: 0.78rem; }
+    .btn-danger:hover { background: #fecaca; }
+
+    .container { max-width: 900px; margin: 28px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 24px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: 10px; padding: 24px; box-shadow: 0 6px 20px rgba(20, 33, 61, 0.04);
+    }
+    .ai-card {
+      background: linear-gradient(180deg, var(--gold-soft) 0%, #ffffff 35%);
+      border: 2px solid var(--gold-accent);
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid var(--gold-soft); padding-bottom: 12px; margin-bottom: 18px;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .card-header h2 { font-size: 1.1rem; color: var(--navy-primary); display: flex; align-items: center; gap: 8px; }
+    .step-badge { background: var(--navy-primary); color: #ffffff; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; }
+    .ai-badge { background: var(--gold-accent); color: #ffffff; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--navy-primary); }
+    .label-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .get-key-link {
+      font-size: 0.78rem; font-weight: 700; color: var(--navy-primary); text-decoration: none;
+      background: var(--gold-soft); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--gold-accent);
+    }
+    .get-key-link:hover { background: var(--gold-accent); color: #ffffff; }
+    .hint { font-size: 0.76rem; color: var(--text-muted); }
+
+    /* Visual Clickable 6-Industry Theme Swatch Cards */
+    .theme-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .theme-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 2px solid var(--border-color);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .theme-card:hover {
+      border-color: var(--gold-accent);
+      transform: translateY(-1px);
+    }
+    .theme-card.active {
+      border-color: var(--navy-primary);
+      background: var(--gold-soft);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .swatch-pair {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+    }
+    .swatch-dot:last-child {
+      margin-left: -8px;
+    }
+    .theme-info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .theme-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      line-height: 1.25;
+    }
+    .theme-tag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .theme-check {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      opacity: 0;
+    }
+    .theme-card.active .theme-check {
+      opacity: 1;
+    }
+
+    /* Dynamic API Key Guide Box */
+    .key-guide-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;
+      padding: 10px 14px; margin-bottom: 16px; font-size: 0.82rem; color: var(--text-main);
+    }
+    .key-guide-box summary { font-weight: 600; color: var(--navy-primary); cursor: pointer; }
+    .key-guide-box ol { margin: 8px 0 0 20px; color: var(--text-muted); }
+    .key-guide-box li { margin-bottom: 4px; }
+    code { background: #e8e4da; padding: 1px 5px; border-radius: 4px; font-size: 0.8rem; color: var(--navy-primary); }
+
+    /* Resume File Upload Dropzone */
+    .doc-upload-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: var(--gold-soft); border: 1px dashed var(--gold-accent);
+      padding: 12px 16px; border-radius: 8px; margin-bottom: 14px;
+    }
+    .doc-upload-info { display: flex; flex-direction: column; }
+    .doc-upload-info strong { font-size: 0.88rem; color: var(--navy-primary); }
+    .doc-upload-info span { font-size: 0.76rem; color: var(--text-muted); }
+
+    input[type="text"], input[type="email"], input[type="password"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+      border-radius: 6px; font-size: 0.92rem; font-family: inherit; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold-accent); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15); }
+    textarea { resize: vertical; min-height: 76px; }
+
+    /* Avatar Upload Box */
+    .avatar-uploader {
+      display: flex; align-items: center; gap: 18px;
+      background: var(--gold-soft); padding: 16px; border-radius: 8px;
+      border: 1px dashed var(--gold-accent); margin-bottom: 18px;
+    }
+    .avatar-preview {
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--navy-primary); background: #fff; flex-shrink: 0;
+    }
+    .avatar-controls { display: flex; flex-direction: column; gap: 7px; }
+    .pdf-photo-toggle {
+      display: flex; align-items: center; gap: 8px; margin-top: 4px;
+      font-size: 0.85rem; font-weight: 600; color: var(--navy-primary); cursor: pointer;
+    }
+
+    .repeater-item {
+      background: var(--bg-page); border: 1px solid var(--border-color);
+      border-left: 4px solid var(--gold-accent); border-radius: 8px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .repeater-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; font-weight: 700; font-size: 0.9rem; color: var(--navy-primary);
+    }
+    .checkbox-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--border-color); }
+    .checkbox-label { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; cursor: pointer; }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--navy-primary);
+      color: #fff; border-left: 4px solid var(--gold-accent); padding: 14px 20px;
+      border-radius: 8px; font-size: 0.9rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: none; z-index: 200;
+    }
+
+    @media (max-width: 640px) {
+      .topbar { flex-direction: column; align-items: flex-start; padding: 14px 20px; }
+      .avatar-uploader { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <h1>ChatFolio Pro — AI Visual Builder v3.7</h1>
+      <p>Import any PDF/Word resume for AI auto-fill &amp; translation, then save directly over <code>config.js</code>.</p>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-outline-light" onclick="resetToDefault()">↺ Reset Defaults</button>
+      <button type="button" class="btn btn-gold" onclick="saveConfigFile()">💾 Save &amp; Overwrite config.js</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Optional AI Resume & Q&A Generator (BYOK + PDF/Word Import) -->
+    <section class="card ai-card">
+      <div class="card-header">
+        <h2><span class="ai-badge">AI ASSISTANT</span> 1-Click PDF / Word Resume Import &amp; AI Generator</h2>
+        <span class="hint">100% browser-based — your files &amp; API key never leave your device</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>AI Provider</label>
+          <select id="ai-provider" onchange="updateProviderUI()">
+            <option value="gemini">Google Gemini 3.5 Flash-Lite (Free Tier — No Credit Card)</option>
+            <option value="openai">OpenAI GPT-4o-mini (Requires Prepaid API Credits)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <div class="label-row">
+            <label>Your API Key</label>
+            <a id="get-key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="get-key-link">Get Free Gemini Key ↗</a>
+          </div>
+          <input type="password" id="ai-api-key" placeholder="Paste your Gemini API key (starts with AIza...)" onchange="saveKeyLocally()" />
+          <label class="checkbox-label" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">
+            <input type="checkbox" id="remember-key" checked onchange="saveKeyLocally()" />
+            Remember key in my browser only (never exported to config.js)
+          </label>
+        </div>
+      </div>
+
+      <!-- Dynamic Step-by-Step Guide -->
+      <details class="key-guide-box">
+        <summary id="key-guide-title">❓ First time? How to get a free Google Gemini API key in 30 seconds</summary>
+        <ol id="key-guide-steps">
+          <li>Click <strong>Get Free Gemini Key ↗</strong> above and sign in with your Google account.</li>
+          <li>Click the blue <strong>Create API key</strong> button in Google AI Studio (free tier included).</li>
+          <li>Copy the generated key (starts with <code>AIza...</code>) and paste it into the box above.</li>
+        </ol>
+      </details>
+
+      <!-- 1-Click PDF / Word Upload Bar -->
+      <div class="doc-upload-bar">
+        <div class="doc-upload-info">
+          <strong>📄 Import Existing Resume (PDF, Word .docx, or .txt)</strong>
+          <span>Supports any language (English, Chinese, Japanese, etc.) — AI will extract &amp; translate automatically.</span>
+        </div>
+        <div>
+          <input type="file" id="resume-file-input" accept=".pdf,.docx,.txt" style="display:none;" onchange="handleResumeFileUpload(event)" />
+          <button type="button" class="btn btn-outline-light" style="color:var(--navy-primary); border-color:var(--navy-primary); background:#fff;" onclick="document.getElementById('resume-file-input').click()">
+            📂 Choose PDF / Word File
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Output Language</label>
+          <select id="ai-output-lang">
+            <option value="english">English (Auto-translate &amp; localize any language)</option>
+            <option value="original">Keep Original Resume Language</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Target Role / Job Description (Optional)</label>
+          <input type="text" id="ai-target-role" placeholder="e.g. Senior Product Manager in FinTech / B2B SaaS" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Extracted Resume Text / Career Notes</label>
+        <textarea id="ai-raw-notes" rows="4" placeholder="Upload a PDF/Word file above or paste your resume text here..."></textarea>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <span class="hint" id="ai-status-text">Ready to transform your resume into interactive Q&amp;A flows.</span>
+        <button type="button" id="ai-generate-btn" class="btn btn-navy" onclick="generateWithAI()">✨ Auto-Generate &amp; Fill All Fields</button>
+      </div>
+    </section>
+
+    <!-- Step 1: 6-Industry Visual Color Theme, Profile Photo & Basic Info -->
+    <section class="card">
+      <div class="card-header">
+        <h2><span class="step-badge">STEP 1</span> Industry Color Theme, Headshot &amp; Basic Info</h2>
+      </div>
+
+      <div class="form-group" style="margin-bottom:8px;">
+        <label>Choose Industry Color Theme (Click any card to preview live)</label>
+      </div>
+      <div class="theme-selector-grid">
+        <button type="button" class="theme-card" data-theme-id="navy-gold" onclick="selectTheme('navy-gold')">
+          <div class="swatch-pair">
+            <span class="swatch-dot" style="background:#14213d;"></span>
+            <span class="swatch-dot" style="background:#c5a059;"></span>
+          </div>
+          <div class="theme-info">
+            <span class="theme-name">Navy &amp; Gold</span>
+            <span class="theme-tag">Finance, Consulting &amp; Executive</span>
+          </div>
+          <span class="theme-check">✓</span>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-id="slate-emerald" onclick="selectTheme('slate-emerald')">
+          <div class="swatch-pair">
+            <span class="swatch-dot" style="background:#0f292e;"></span>
+            <span class="swatch-dot" style="background:#2a9d8f;"></span>
+          </div>
+          <div class="theme-info">
+            <span class="theme-name">Slate &amp; Emerald</span>
+            <span class="theme-tag">Tech, Product &amp; SaaS</span>
+          </div>
+          <span class="theme-check">✓</span>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-id="royal-cobalt" onclick="selectTheme('royal-cobalt')">
+          <div class="swatch-pair">
+            <span class="swatch-dot" style="background:#1e3a8a;"></span>
+            <span class="swatch-dot" style="background:#0284c7;"></span>
+          </div>
+          <div class="theme-info">
+            <span class="theme-name">Royal &amp; Cobalt</span>
+            <span class="theme-tag">Engineering, Data &amp; IT</span>
+          </div>
+          <span class="theme-check">✓</span>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-id="charcoal-silver" onclick="selectTheme('charcoal-silver')">
+          <div class="swatch-pair">
+            <span class="swatch-dot" style="background:#18181b;"></span>
+            <span class="swatch-dot" style="background:#71717a;"></span>
+          </div>
+          <div class="theme-info">
+            <span class="theme-name">Charcoal &amp; Silver</span>
+            <span class="theme-tag">Design, Architecture &amp; Minimalist</span>
+          </div>
+          <span class="theme-check">✓</span>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-id="burgundy-rose" onclick="selectTheme('burgundy-rose')">
+          <div class="swatch-pair">
+            <span class="swatch-dot" style="background:#4a1525;"></span>
+            <span class="swatch-dot" style="background:#a85563;"></span>
+          </div>
+          <div class="theme-info">
+            <span class="theme-name">Burgundy &amp; Rose</span>
+            <span class="theme-tag">Marketing, Media &amp; Luxury</span>
+          </div>
+          <span class="theme-check">✓</span>
+        </button>
+
+        <button type="button" class="theme-card" data-theme-id="forest-terracotta" onclick="selectTheme('forest-terracotta')">
+          <div class="swatch-pair">
+            <span class="swatch-dot" style="background:#1b3b2b;"></span>
+            <span class="swatch-dot" style="background:#b85d43;"></span>
+          </div>
+          <div class="theme-info">
+            <span class="theme-name">Forest &amp; Terracotta</span>
+            <span class="theme-tag">Healthcare, ESG &amp; Education</span>
+          </div>
+          <span class="theme-check">✓</span>
+        </button>
+      </div>
+
+      <div class="avatar-uploader">
+        <img id="avatar-preview" class="avatar-preview" src="" alt="Preview" />
+        <div class="avatar-controls">
+          <label style="font-size:0.88rem;font-weight:700;color:var(--navy-primary);">Upload Profile Photo (JPG / PNG / WebP)</label>
+          <input type="file" id="avatar-file" accept="image/*" onchange="handleAvatarUpload(event)" />
+          <span class="hint">Auto-cropped &amp; compressed locally (240x240px) — no external image hosting needed.</span>
+          <label class="pdf-photo-toggle">
+            <input type="checkbox" id="prof-show-pdf-photo" />
+            Include Profile Photo on Exported PDF Resume (Recommended for EU/Asia; uncheck for US/UK)
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="prof-name" />
+        </div>
+        <div class="form-group">
+          <label>Professional Title</label>
+          <input type="text" id="prof-title" />
+        </div>
+        <div class="form-group">
+          <label>Location / Work Mode</label>
+          <input type="text" id="prof-location" />
+        </div>
+        <div class="form-group">
+          <label>Availability Status Badge</label>
+          <input type="text" id="prof-status" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="prof-email" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" id="prof-phone" />
+        </div>
+        <div class="form-group">
+          <label>Personal Website / Portfolio URL (Optional)</label>
+          <input type="text" id="prof-website" placeholder="https://yourwebsite.com" />
+        </div>
+        <div class="form-group">
+          <label>LinkedIn Profile URL (Optional)</label>
+          <input type="text" id="prof-linkedin" placeholder="https://linkedin.com/in/yourname" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Executive Summary (Shown on PDF Resume)</label>
+        <textarea id="prof-summary"></textarea>
+      </div>
+    </section>
+
+    <!-- Step 2: Welcome Messages -->
+    <section class="card">
+      <div class="card-header">
+        <h2><span class="step-badge">STEP 2</span> Opening Chat Bubbles</h2>
+      </div>
+      <div class="form-group">
+        <label>Welcome Messages (One bubble per line)</label>
+        <textarea id="welcome-messages" rows="3"></textarea>
+        <span class="hint">Tip: Wrap words in **double asterisks** to display them in bold.</span>
+      </div>
+    </section>
+
+    <!-- Step 3: HR Interview Q&A -->
+    <section class="card">
+      <div class="card-header">
+        <h2><span class="step-badge">STEP 3</span> Recruiter Screening Q&amp;A Flows</h2>
+        <button type="button" class="btn btn-navy" onclick="addQaItem()">+ Add Question</button>
+      </div>
+      <div id="qa-container"></div>
+    </section>
+
+    <!-- Step 4: Work Experience -->
+    <section class="card">
+      <div class="card-header">
+        <h2><span class="step-badge">STEP 4</span> Work Experience (For PDF Resume)</h2>
+        <button type="button" class="btn btn-navy" onclick="addExpItem()">+ Add Role</button>
+      </div>
+      <div id="exp-container"></div>
+    </section>
+
+    <!-- Step 5: Featured Projects -->
+    <section class="card">
+      <div class="card-header">
+        <h2><span class="step-badge">STEP 5</span> Featured Projects &amp; Metrics</h2>
+        <button type="button" class="btn btn-navy" onclick="addProjectItem()">+ Add Project</button>
+      </div>
+      <div id="projects-container"></div>
+    </section>
+
+    <!-- Step 6: Skills & Education -->
+    <section class="card">
+      <div class="card-header">
+        <h2><span class="step-badge">STEP 6</span> Core Skills &amp; Education</h2>
+        <button type="button" class="btn btn-navy" onclick="addEduItem()">+ Add Education</button>
+      </div>
+      <div class="form-group">
+        <label>Core Skills (Comma-separated)</label>
+        <input type="text" id="skills-input" />
+      </div>
+      <div id="edu-container"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Load existing config.js if available; otherwise fall back to DEFAULT_DATA -->
+  <script src="config.js" onerror="console.log('No existing config.js found, loading default template.')"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    const DEFAULT_DATA = {
+      profile: {
+        theme: "navy-gold",
+        name: "Alex Chen",
+        title: "Senior Product Manager & Digital Strategist",
+        location: "New York / Remote",
+        status: "Open to Strategic Roles",
+        avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Alex&backgroundColor=f4efe6",
+        showPhotoInPdf: false,
+        email: "alex.chen@example.com",
+        phone: "+1-555-019-2834",
+        website: "https://alexchen-demo.netlify.app",
+        linkedin: "https://linkedin.com/in/alexchen-demo",
+        summary: "Results-driven Product & Project Leader with 8+ years of experience scaling 0-to-1 digital platforms, streamlining cross-functional workflows, and driving measurable revenue growth."
+      },
+      welcomeMessages: [
+        "Hi there! Welcome to my interactive portfolio.",
+        "Click any question below to quickly review my work history, key achievements, availability, or export my traditional PDF resume."
+      ],
+      qaFlows: [
+        {
+          id: "core-expertise",
+          question: "What is your core expertise & biggest career achievement?",
+          answer: "I specialize in **0-to-1 product strategy** and **cross-functional execution**. My proudest achievement was leading an enterprise platform overhaul across 12 regional portals—aligning engineering and design teams to lift conversion rates by **42%** while cutting delivery cycles by 30%.",
+          showProjects: false,
+          showContactCard: false,
+          followUps: ["work-history", "featured-projects", "availability"]
+        },
+        {
+          id: "work-history",
+          question: "Can you walk me through your recent work experience?",
+          answer: "Over the past 8 years, I've progressed from Digital Planner to Lead Product Manager, shipping high-traffic B2B and B2C platforms. You can view my full chronological timeline in the **Export PDF** resume, or explore my flagship project outcomes next.",
+          showProjects: true,
+          showContactCard: false,
+          followUps: ["core-expertise", "availability"]
+        },
+        {
+          id: "featured-projects",
+          question: "What measurable business impact have you delivered?",
+          answer: "Here are flagship initiatives I led from concept to launch, along with verified KPI outcomes:",
+          showProjects: true,
+          showContactCard: false,
+          followUps: ["availability", "work-history"]
+        },
+        {
+          id: "availability",
+          question: "What roles are you targeting & how can we connect?",
+          answer: "I am open to **Senior PM, Strategy Lead, or Advisory roles** (Hybrid or Remote) and can start within **2–4 weeks**. Feel free to reach out directly via email, phone, or LinkedIn below.",
+          showProjects: false,
+          showContactCard: true,
+          followUps: ["core-expertise", "featured-projects"]
+        }
+      ],
+      experience: [
+        {
+          role: "Lead Product Manager",
+          company: "Apex Digital Solutions",
+          period: "2023 – Present",
+          highlights: "Led a 14-person cross-functional squad; increased checkout conversion by 42% and reduced manual ops reporting by 65% via workflow automation."
+        },
+        {
+          role: "Senior Digital Project Manager",
+          company: "Nexus Interactive Group",
+          period: "2020 – 2023",
+          highlights: "Delivered 10+ enterprise web platforms on schedule and under budget; standardized Agile sprint rituals across 3 product lines."
+        }
+      ],
+      projects: [
+        {
+          title: "Enterprise Digital Platform Overhaul",
+          role: "Lead Product Manager",
+          period: "2024 – 2026",
+          metric: "+42% Conversion Rate",
+          summary: "Spearheaded full-stack UX architecture redesign and modular design system rollout across 12 regional portals.",
+          tags: ["Product Strategy", "UX Architecture", "Agile"]
+        },
+        {
+          title: "Real-Time Operations & Analytics Hub",
+          role: "Senior Project Lead",
+          period: "2022 – 2024",
+          metric: "-65% Manual Reporting Time",
+          summary: "Unified multi-source operational data into an executive dashboard with automated anomaly alerts.",
+          tags: ["Data Visualization", "Automation", "SOP"]
+        }
+      ],
+      education: [
+        {
+          degree: "M.S. in Information Management",
+          school: "National University",
+          year: "2018"
+        }
+      ],
+      skills: [
+        "Product Strategy & Roadmapping",
+        "Agile / Scrum Leadership",
+        "UI/UX Prototyping & Design Systems",
+        "Workflow Automation & Analytics",
+        "Stakeholder Alignment"
+      ]
+    };
+
+    let state = typeof SITE_CONFIG !== "undefined" ? JSON.parse(JSON.stringify(SITE_CONFIG)) : JSON.parse(JSON.stringify(DEFAULT_DATA));
+    state.experience = state.experience || [];
+    state.projects = state.projects || [];
+    state.education = state.education || [];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3800);
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    // Immediate Click-to-Preview Theme Switcher
+    function selectTheme(themeId) {
+      state.profile.theme = themeId;
+      document.documentElement.setAttribute("data-theme", themeId);
+      document.querySelectorAll(".theme-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.themeId === themeId);
+      });
+    }
+
+    function updateProviderUI() {
+      const provider = document.getElementById("ai-provider").value;
+      const link = document.getElementById("get-key-link");
+      const input = document.getElementById("ai-api-key");
+      const guideTitle = document.getElementById("key-guide-title");
+      const guideSteps = document.getElementById("key-guide-steps");
+
+      if (provider === "gemini") {
+        link.href = "https://aistudio.google.com/apikey";
+        link.textContent = "Get Free Gemini Key ↗";
+        input.placeholder = "Paste your Gemini API key (starts with AIza...)";
+        guideTitle.textContent = "❓ First time? How to get a free Google Gemini API key in 30 seconds";
+        guideSteps.innerHTML = `
+          <li>Click <strong>Get Free Gemini Key ↗</strong> above and sign in with your Google account.</li>
+          <li>Click the blue <strong>Create API key</strong> button in Google AI Studio (free tier included).</li>
+          <li>Copy the generated key (starts with <code>AIza...</code>) and paste it into the box above.</li>
+        `;
+      } else {
+        link.href = "https://platform.openai.com/api-keys";
+        link.textContent = "Get OpenAI Key ↗";
+        input.placeholder = "Paste your OpenAI API key (starts with sk-...)";
+        guideTitle.textContent = "❓ First time? How to get an OpenAI (GPT) API key";
+        guideSteps.innerHTML = `
+          <li>Click <strong>Get OpenAI Key ↗</strong> above and sign in to the OpenAI Platform.</li>
+          <li>Ensure you have prepaid API credits under <strong>Settings → Billing</strong> (separate from ChatGPT Plus).</li>
+          <li>Click <strong>Create new secret key</strong>, copy the key (starts with <code>sk-...</code>), and paste it above.</li>
+        `;
+      }
+    }
+
+    function saveKeyLocally() {
+      const remember = document.getElementById("remember-key").checked;
+      const key = document.getElementById("ai-api-key").value.trim();
+      const provider = document.getElementById("ai-provider").value;
+      if (remember && key) {
+        localStorage.setItem("chatfolio_ai_key", key);
+        localStorage.setItem("chatfolio_ai_provider", provider);
+      } else {
+        localStorage.removeItem("chatfolio_ai_key");
+      }
+    }
+
+    function loadSavedKey() {
+      const savedKey = localStorage.getItem("chatfolio_ai_key");
+      const savedProvider = localStorage.getItem("chatfolio_ai_provider");
+      if (savedProvider) {
+        document.getElementById("ai-provider").value = savedProvider;
+        updateProviderUI();
+      }
+      if (savedKey) {
+        document.getElementById("ai-api-key").value = savedKey;
+      }
+    }
+
+    async function handleResumeFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const statusText = document.getElementById("ai-status-text");
+      const notesBox = document.getElementById("ai-raw-notes");
+      statusText.textContent = `Reading "${file.name}" locally in your browser...`;
+
+      try {
+        const ext = file.name.split(".").pop().toLowerCase();
+        let extractedText = "";
+
+        if (ext === "pdf") {
+          if (!window.pdfjsLib) throw new Error("PDF parser failed to load. Please check your internet connection.");
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const pagesText = [];
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            pagesText.push(content.items.map(item => item.str).join(" "));
+          }
+          extractedText = pagesText.join("\n\n");
+        } else if (ext === "docx") {
+          if (!window.mammoth) throw new Error("Word parser failed to load. Please check your internet connection.");
+          const arrayBuffer = await file.arrayBuffer();
+          const result = await mammoth.extractRawText({ arrayBuffer });
+          extractedText = result.value;
+        } else if (ext === "txt") {
+          extractedText = await file.text();
+        } else {
+          throw new Error("Unsupported format. Please upload a .pdf, .docx, or .txt file.");
+        }
+
+        if (!extractedText.trim()) {
+          throw new Error("No readable text found (if your PDF is a scanned image, please copy-paste text manually).");
+        }
+
+        notesBox.value = extractedText.trim();
+        statusText.textContent = `Loaded "${file.name}"! Click 'Auto-Generate & Fill All Fields' to process with AI.`;
+        showToast(`Extracted text from ${file.name}!`);
+      } catch (err) {
+        console.error(err);
+        statusText.textContent = "File Error: " + err.message;
+        alert(err.message);
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    async function generateWithAI() {
+      const provider = document.getElementById("ai-provider").value;
+      const apiKey = document.getElementById("ai-api-key").value.trim();
+      const outputLang = document.getElementById("ai-output-lang").value;
+      const targetRole = document.getElementById("ai-target-role").value.trim();
+      const rawNotes = document.getElementById("ai-raw-notes").value.trim();
+
+      if (!apiKey) {
+        alert("Please paste your Google Gemini or OpenAI API key first (expand the guide above if you need one).");
+        return;
+      }
+      if (!rawNotes) {
+        alert("Please upload a PDF/Word resume or paste your career notes first.");
+        return;
+      }
+
+      saveKeyLocally();
+
+      const btn = document.getElementById("ai-generate-btn");
+      const statusText = document.getElementById("ai-status-text");
+      btn.disabled = true;
+      btn.textContent = "Generating...";
+      statusText.textContent = "AI is extracting, translating, and structuring your portfolio...";
+
+      const langInstruction = outputLang === "english"
+        ? "CRITICAL: Translate and localize ALL generated fields (name romanization if applicable, title, location, summary, welcomeMessages, qaFlows, experience, projects, skills, education) into natural, polished executive English, regardless of the input resume language."
+        : "CRITICAL: Keep ALL generated fields in the primary language of the input resume.";
+
+      const systemPrompt = `You are an elite executive career strategist. Convert the user's raw resume text into a structured JSON object for an interactive portfolio website and single-page PDF resume.
+${langInstruction}
+Extract any personal contact details found in the text (name, location, email, phone, website, linkedin); put personal/portfolio URLs in "website" and only linkedin.com URLs in "linkedin"; leave empty string "" if not found.
+Return ONLY valid JSON with this exact schema (no markdown fences):
+{
+  "name": "Full Name if found, else empty string",
+  "title": "Refined Professional Title",
+  "location": "City / Remote if found, else empty string",
+  "email": "Email if found, else empty string",
+  "phone": "Phone if found, else empty string",
+  "website": "Personal portfolio/website URL if found, else empty string",
+  "linkedin": "LinkedIn URL if found, else empty string",
+  "summary": "2-3 sentence high-impact executive summary",
+  "welcomeMessages": ["Short greeting bubble 1", "Short guiding bubble 2"],
+  "qaFlows": [
+    {
+      "id": "q1",
+      "question": "Recruiter screening question 1",
+      "answer": "Concise, persuasive answer using **bold** for key metrics",
+      "showProjects": false,
+      "showContactCard": false
+    },
+    {
+      "id": "q2",
+      "question": "Recruiter screening question 2 about key projects",
+      "answer": "Introductory sentence to project cards",
+      "showProjects": true,
+      "showContactCard": false
+    },
+    {
+      "id": "q3",
+      "question": "Recruiter screening question 3 about working style or leadership",
+      "answer": "Concise answer using **bold** highlights",
+      "showProjects": false,
+      "showContactCard": false
+    },
+    {
+      "id": "q4",
+      "question": "Question about availability and how to connect",
+      "answer": "Clear availability statement inviting direct contact",
+      "showProjects": false,
+      "showContactCard": true
+    }
+  ],
+  "experience": [
+    { "role": "Job Title", "company": "Company Name", "period": "YYYY - YYYY", "highlights": "Quantified impact bullet summary" }
+  ],
+  "projects": [
+    { "title": "Project Name", "role": "Role", "period": "YYYY", "metric": "+XX% Key Metric", "summary": "1-2 sentence outcome", "tags": ["Skill1", "Skill2"] }
+  ],
+  "skills": ["Skill 1", "Skill 2", "Skill 3", "Skill 4", "Skill 5"],
+  "education": [
+    { "degree": "Degree Name", "school": "Institution", "year": "YYYY" }
+  ]
+}`;
+
+      const userPrompt = `Target Role: ${targetRole || "Not specified (infer best fit)"}\n\nRaw Resume Content:\n${rawNotes}`;
+
+      try {
+        let rawJsonText = "";
+
+        if (provider === "gemini") {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || "Gemini API request failed");
+          rawJsonText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        } else {
+          const res = await fetch("https://api.openai.com/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({
+              model: "gpt-4o-mini",
+              response_format: { type: "json_object" },
+              messages: [
+                { role: "system", content: systemPrompt },
+                { role: "user", content: userPrompt }
+              ]
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || "OpenAI API request failed");
+          rawJsonText = data.choices?.[0]?.message?.content || "";
+        }
+
+        const cleanedJson = rawJsonText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const generated = JSON.parse(cleanedJson);
+
+        syncStaticFields();
+        if (generated.name) state.profile.name = generated.name;
+        if (generated.title) state.profile.title = generated.title;
+        if (generated.location) state.profile.location = generated.location;
+        if (generated.email) state.profile.email = generated.email;
+        if (generated.phone) state.profile.phone = generated.phone;
+        if (generated.website) state.profile.website = generated.website;
+        if (generated.linkedin) state.profile.linkedin = generated.linkedin;
+        if (generated.summary) state.profile.summary = generated.summary;
+        if (Array.isArray(generated.welcomeMessages) && generated.welcomeMessages.length) {
+          state.welcomeMessages = generated.welcomeMessages;
+        }
+        if (Array.isArray(generated.qaFlows) && generated.qaFlows.length) {
+          state.qaFlows = generated.qaFlows;
+        }
+        if (Array.isArray(generated.experience) && generated.experience.length) {
+          state.experience = generated.experience;
+        }
+        if (Array.isArray(generated.projects) && generated.projects.length) {
+          state.projects = generated.projects;
+        }
+        if (Array.isArray(generated.skills) && generated.skills.length) {
+          state.skills = generated.skills;
+        }
+        if (Array.isArray(generated.education) && generated.education.length) {
+          state.education = generated.education;
+        }
+
+        renderAll();
+        statusText.textContent = "All fields populated! Review below and click 'Save & Overwrite config.js'.";
+        showToast("AI generation complete! Review your fields and click Save.");
+      } catch (err) {
+        console.error(err);
+        let friendlyMsg = err.message;
+        if (err.message.toLowerCase().includes("no credits") || err.message.toLowerCase().includes("quota")) {
+          friendlyMsg = "Your OpenAI account has $0 API credits (ChatGPT Plus does not include API usage). Please add credits in OpenAI Billing, OR switch the AI Provider above to 'Google Gemini' to use it for free!";
+        }
+        statusText.textContent = "Error: " + friendlyMsg;
+        alert("AI Generation Notice:\n\n" + friendlyMsg);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Auto-Generate & Fill All Fields";
+      }
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const size = 240;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          state.profile.avatar = compressedDataUrl;
+          document.getElementById("avatar-preview").src = compressedDataUrl;
+          showToast("Photo uploaded & auto-optimized!");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAll() {
+      selectTheme(state.profile.theme || "navy-gold");
+      document.getElementById("avatar-preview").src = state.profile.avatar || "";
+      document.getElementById("avatar-file").value = "";
+      document.getElementById("prof-show-pdf-photo").checked = Boolean(state.profile.showPhotoInPdf);
+      document.getElementById("prof-name").value = state.profile.name || "";
+      document.getElementById("prof-title").value = state.profile.title || "";
+      document.getElementById("prof-location").value = state.profile.location || "";
+      document.getElementById("prof-status").value = state.profile.status || "";
+      document.getElementById("prof-email").value = state.profile.email || "";
+      document.getElementById("prof-phone").value = state.profile.phone || "";
+      document.getElementById("prof-website").value = state.profile.website || "";
+      document.getElementById("prof-linkedin").value = state.profile.linkedin || "";
+      document.getElementById("prof-summary").value = state.profile.summary || "";
+      document.getElementById("welcome-messages").value = (state.welcomeMessages || []).join("\n");
+      document.getElementById("skills-input").value = (state.skills || []).join(", ");
+
+      renderQaList();
+      renderExpList();
+      renderProjectList();
+      renderEduList();
+    }
+
+    function renderQaList() {
+      document.getElementById("qa-container").innerHTML = state.qaFlows.map((item, idx) => `
+        <div class="repeater-item">
+          <div class="repeater-head">
+            <span>Q&amp;A #${idx + 1}</span>
+            ${state.qaFlows.length > 1 ? `<button type="button" class="btn btn-danger" onclick="removeQa(${idx})">Remove</button>` : ""}
+          </div>
+          <div class="form-group">
+            <label>Question Button Text</label>
+            <input type="text" value="${escapeAttr(item.question)}" onchange="state.qaFlows[${idx}].question = this.value" />
+          </div>
+          <div class="form-group">
+            <label>Answer Text (**text** for bold)</label>
+            <textarea onchange="state.qaFlows[${idx}].answer = this.value">${item.answer || ""}</textarea>
+          </div>
+          <div class="checkbox-row">
+            <label class="checkbox-label"><input type="checkbox" ${item.showProjects ? "checked" : ""} onchange="state.qaFlows[${idx}].showProjects = this.checked" /> Show Project Cards</label>
+            <label class="checkbox-label"><input type="checkbox" ${item.showContactCard ? "checked" : ""} onchange="state.qaFlows[${idx}].showContactCard = this.checked" /> Show Contact Buttons</label>
+          </div>
+        </div>
+      `).join("");
+    }
+    function addQaItem() {
+      syncStaticFields();
+      state.qaFlows.push({ id: "q-" + Date.now(), question: "New Question?", answer: "Your answer here.", showProjects: false, showContactCard: false, followUps: [] });
+      renderQaList();
+    }
+    function removeQa(idx) { syncStaticFields(); state.qaFlows.splice(idx, 1); renderQaList(); }
+
+    function renderExpList() {
+      document.getElementById("exp-container").innerHTML = state.experience.map((exp, idx) => `
+        <div class="repeater-item">
+          <div class="repeater-head">
+            <span>Role #${idx + 1}</span>
+            <button type="button" class="btn btn-danger" onclick="removeExp(${idx})">Remove</button>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Job Title</label><input type="text" value="${escapeAttr(exp.role)}" onchange="state.experience[${idx}].role = this.value" /></div>
+            <div class="form-group"><label>Company Name</label><input type="text" value="${escapeAttr(exp.company)}" onchange="state.experience[${idx}].company = this.value" /></div>
+            <div class="form-group"><label>Period</label><input type="text" value="${escapeAttr(exp.period)}" onchange="state.experience[${idx}].period = this.value" /></div>
+          </div>
+          <div class="form-group"><label>Key Achievements</label><textarea onchange="state.experience[${idx}].highlights = this.value">${exp.highlights || ""}</textarea></div>
+        </div>
+      `).join("");
+    }
+    function addExpItem() {
+      syncStaticFields();
+      state.experience.push({ role: "Job Title", company: "Company Name", period: "2024 – 2026", highlights: "Key responsibilities and measurable results." });
+      renderExpList();
+    }
+    function removeExp(idx) { syncStaticFields(); state.experience.splice(idx, 1); renderExpList(); }
+
+    function renderProjectList() {
+      document.getElementById("projects-container").innerHTML = state.projects.map((p, idx) => `
+        <div class="repeater-item">
+          <div class="repeater-head">
+            <span>Project #${idx + 1}</span>
+            <button type="button" class="btn btn-danger" onclick="removeProject(${idx})">Remove</button>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Project Title</label><input type="text" value="${escapeAttr(p.title)}" onchange="state.projects[${idx}].title = this.value" /></div>
+            <div class="form-group"><label>Role</label><input type="text" value="${escapeAttr(p.role)}" onchange="state.projects[${idx}].role = this.value" /></div>
+            <div class="form-group"><label>Impact Metric</label><input type="text" value="${escapeAttr(p.metric)}" onchange="state.projects[${idx}].metric = this.value" /></div>
+            <div class="form-group"><label>Period</label><input type="text" value="${escapeAttr(p.period)}" onchange="state.projects[${idx}].period = this.value" /></div>
+          </div>
+          <div class="form-group"><label>Summary</label><textarea onchange="state.projects[${idx}].summary = this.value">${p.summary || ""}</textarea></div>
+          <div class="form-group"><label>Tags (Comma-separated)</label><input type="text" value="${escapeAttr((p.tags || []).join(", "))}" onchange="state.projects[${idx}].tags = this.value.split(',').map(s=>s.trim()).filter(Boolean)" /></div>
+        </div>
+      `).join("");
+    }
+    function addProjectItem() {
+      syncStaticFields();
+      state.projects.push({ title: "Project Title", role: "Lead", period: "2026", metric: "+30% Growth", summary: "Project outcome.", tags: ["Strategy"] });
+      renderProjectList();
+    }
+    function removeProject(idx) { syncStaticFields(); state.projects.splice(idx, 1); renderProjectList(); }
+
+    function renderEduList() {
+      document.getElementById("edu-container").innerHTML = state.education.map((e, idx) => `
+        <div class="repeater-item">
+          <div class="repeater-head">
+            <span>Education #${idx + 1}</span>
+            <button type="button" class="btn btn-danger" onclick="removeEdu(${idx})">Remove</button>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Degree</label><input type="text" value="${escapeAttr(e.degree)}" onchange="state.education[${idx}].degree = this.value" /></div>
+            <div class="form-group"><label>School</label><input type="text" value="${escapeAttr(e.school)}" onchange="state.education[${idx}].school = this.value" /></div>
+            <div class="form-group"><label>Year</label><input type="text" value="${escapeAttr(e.year)}" onchange="state.education[${idx}].year = this.value" /></div>
+          </div>
+        </div>
+      `).join("");
+    }
+    function addEduItem() {
+      syncStaticFields();
+      state.education.push({ degree: "B.S. Degree", school: "University", year: "2020" });
+      renderEduList();
+    }
+    function removeEdu(idx) { syncStaticFields(); state.education.splice(idx, 1); renderEduList(); }
+
+    function syncStaticFields() {
+      state.profile.showPhotoInPdf = document.getElementById("prof-show-pdf-photo").checked;
+      state.profile.name = document.getElementById("prof-name").value.trim();
+      state.profile.title = document.getElementById("prof-title").value.trim();
+      state.profile.location = document.getElementById("prof-location").value.trim();
+      state.profile.status = document.getElementById("prof-status").value.trim();
+      state.profile.email = document.getElementById("prof-email").value.trim();
+      state.profile.phone = document.getElementById("prof-phone").value.trim();
+      state.profile.website = document.getElementById("prof-website").value.trim();
+      state.profile.linkedin = document.getElementById("prof-linkedin").value.trim();
+      state.profile.summary = document.getElementById("prof-summary").value.trim();
+
+      state.welcomeMessages = document.getElementById("welcome-messages").value.split("\n").map(l => l.trim()).filter(Boolean);
+      state.skills = document.getElementById("skills-input").value.split(",").map(s => s.trim()).filter(Boolean);
+
+      const allIds = state.qaFlows.map(q => q.id);
+      state.qaFlows.forEach(q => { q.followUps = allIds.filter(id => id !== q.id); });
+    }
+
+    function generateConfigString() {
+      syncStaticFields();
+      return `// Generated by ChatFolio Pro AI Visual Builder v3.7\nconst SITE_CONFIG = ${JSON.stringify(state, null, 2)};\n`;
+    }
+
+    async function saveConfigFile() {
+      const content = generateConfigString();
+
+      if ("showSaveFilePicker" in window) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: "config.js",
+            types: [
+              {
+                description: "JavaScript Configuration File",
+                accept: { "application/javascript": [".js"] }
+              }
+            ]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          showToast("config.js saved & overwritten! Refresh index.html to see changes.");
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return;
+          console.warn("File System Access API fallback to standard download:", err);
+        }
+      }
+
+      const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "config.js";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("config.js downloaded! Replace the old config.js in your folder.");
+    }
+
+    function resetToDefault() {
+      if (!confirm("Reset all fields back to the factory default template? (Click 'Save & Overwrite config.js' afterward to apply)")) return;
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      renderAll();
+      showToast("Defaults restored! Click 'Save & Overwrite config.js' to apply.");
+    }
+
+    loadSavedKey();
+    renderAll();
+  </script>
+</body>
+</html>

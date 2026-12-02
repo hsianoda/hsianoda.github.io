@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Interactive Screen Mode -->
+  <div class="app-container no-print">
+    <header class="profile-header">
+      <div class="profile-info">
+        <img id="user-avatar" src="" alt="Profile Avatar" class="avatar" />
+        <div>
+          <div class="name-row">
+            <h1 id="user-name"></h1>
+            <span id="user-status" class="status-badge"></span>
+          </div>
+          <p id="user-title" class="subtitle"></p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="export-pdf-btn" class="btn-outline" title="Save as Traditional PDF Resume">Export PDF</button>
+        <button id="reset-chat" class="btn-outline" title="Restart Conversation">Reset</button>
+        <a id="header-email-btn" href="#" class="btn-gold">Contact</a>
+      </div>
+    </header>
+
+    <main id="chat-stream" class="chat-stream"></main>
+
+    <footer class="prompt-dock">
+      <div class="dock-label">Select a topic to ask:</div>
+      <div id="prompt-buttons" class="prompt-buttons"></div>
+    </footer>
+  </div>
+
+  <!-- Hidden Executive PDF Resume (Rendered automatically upon Print / Export PDF) -->
+  <section id="print-resume" class="print-only"></section>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

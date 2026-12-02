@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>START HERE — ChatFolio Pro v3.7 Quickstart Console</title>
+  <style>
+    :root {
+      --bg-page: #f7f6f2;
+      --bg-card: #ffffff;
+      --navy-primary: #14213d;
+      --navy-light: #24365c;
+      --gold-accent: #c5a059;
+      --gold-soft: #f4efe6;
+      --text-main: #1d2432;
+      --text-muted: #5c667a;
+      --border-color: #e4dfd5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .console-card {
+      width: 100%;
+      max-width: 780px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(20, 33, 61, 0.08);
+    }
+
+    .hero-banner {
+      background: var(--navy-primary);
+      color: #ffffff;
+      padding: 32px 36px;
+      border-bottom: 4px solid var(--gold-accent);
+    }
+
+    .version-pill {
+      display: inline-block;
+      background: rgba(197, 160, 89, 0.2);
+      color: #f3d9a4;
+      border: 1px solid var(--gold-accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-banner h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-banner p { font-size: 0.95rem; color: #cbd5e1; }
+
+    .content-body { padding: 32px 36px; }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .action-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-edit {
+      background: var(--navy-primary);
+      color: #ffffff;
+      border: 2px solid var(--navy-primary);
+    }
+    .btn-edit:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(20, 33, 61, 0.18);
+    }
+
+    .btn-preview {
+      background: var(--gold-soft);
+      color: var(--navy-primary);
+      border: 2px solid var(--gold-accent);
+    }
+    .btn-preview:hover {
+      background: #ece3d2;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(197, 160, 89, 0.2);
+    }
+
+    .btn-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
+    .btn-edit .btn-title { color: var(--gold-accent); }
+    .btn-desc { font-size: 0.84rem; opacity: 0.9; }
+
+    .steps-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .step-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px; }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--bg-page);
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy-primary);
+      color: var(--gold-accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-text h3 { font-size: 0.95rem; color: var(--navy-primary); margin-bottom: 2px; }
+    .step-text p { font-size: 0.84rem; color: var(--text-muted); }
+    code { background: #e8e4da; padding: 1px 5px; border-radius: 4px; font-size: 0.82rem; color: var(--navy-primary); }
+
+    .deploy-note {
+      background: #f8fafc;
+      border-left: 3px solid var(--navy-primary);
+      padding: 12px 16px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      border-radius: 0 6px 6px 0;
+    }
+    .deploy-note strong { color: var(--navy-primary); }
+
+    @media (max-width: 600px) {
+      .hero-banner, .content-body { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="console-card">
+    <header class="hero-banner">
+      <span class="version-pill">CHATFOLIO PRO v3.7 · AI + NO-CODE EDITION</span>
+      <h1>Welcome to Your Interactive Portfolio Kit</h1>
+      <p>Import your PDF/Word resume with AI, choose from 6 industry themes, and publish online in 3 minutes.</p>
+    </header>
+
+    <div class="content-body">
+      <div class="action-grid">
+        <a href="builder.html" class="action-btn btn-edit">
+          <span class="btn-title">✏️ 1. Edit &amp; AI Auto-Fill Profile</span>
+          <span class="btn-desc">Import a PDF/Word resume via AI or customize fields, 6 industry themes, and headshot manually.</span>
+        </a>
+
+        <a href="index.html" class="action-btn btn-preview">
+          <span class="btn-title">👀 2. Preview Live Portfolio</span>
+          <span class="btn-desc">View your interactive chat resume and test the clean 1-click PDF exporter.</span>
+        </a>
+      </div>
+
+      <div class="steps-title">How It Works (3 Simple Steps)</div>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h3>Import Resume or Customize Visually</h3>
+            <p>Click <strong>Edit &amp; AI Auto-Fill Profile</strong> above. Upload an existing PDF/Word resume for instant AI extraction &amp; English translation, pick from <strong>6 industry color themes</strong>, upload your headshot, and click <strong>Save &amp; Overwrite config.js</strong>.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h3>Verify Chat &amp; Clean PDF Output</h3>
+            <p>Click <strong>Preview Live Portfolio</strong> to test your interactive conversation flow and click <strong>Export PDF</strong> in the top-right corner to verify your executive PDF resume.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h3>Publish Online for Free</h3>
+            <p>Upload <code>index.html</code>, <code>style.css</code>, <code>app.js</code>, and <code>config.js</code> to <strong>Netlify Drop</strong>, <strong>Vercel</strong>, or <strong>GitHub Pages</strong> for a free, permanent portfolio link.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deploy-note">
+        <strong>Security Tip:</strong> When uploading your portfolio to a public hosting platform, only upload the 4 core files (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>config.js</code>). Keep <code>START_HERE.html</code> and <code>builder.html</code> locally on your computer for future edits.
+      </div>
+    </div>
+  </div>
+</body>
+</html>
