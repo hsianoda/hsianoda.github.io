@@ -20,7 +20,8 @@
           <p id="user-title" class="subtitle"></p>
         </div>
       </div>
-      <div class="header-actions">
+      <div class="header-actions" style="align-items:center; flex-wrap:wrap;">
+        <select id="visitor-lang-select" class="btn-outline" style="display:none; font-weight:600; padding:7px 10px;" aria-label="Switch Portfolio Language"></select>
         <button id="export-pdf-btn" class="btn-outline" title="Save as Traditional PDF Resume">Export PDF</button>
         <button id="reset-chat" class="btn-outline" title="Restart Conversation">Reset</button>
         <a id="header-email-btn" href="#" class="btn-gold">Contact</a>
@@ -30,7 +31,7 @@
     <main id="chat-stream" class="chat-stream"></main>
 
     <footer class="prompt-dock">
-      <div class="dock-label">Select a topic to ask:</div>
+      <div id="dock-label" class="dock-label">Select a topic to ask:</div>
       <div id="prompt-buttons" class="prompt-buttons"></div>
     </footer>
   </div>

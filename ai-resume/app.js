@@ -1,19 +1,177 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const { profile, welcomeMessages, qaFlows, experience, projects, education, skills } = SITE_CONFIG;
+  const UI_LABELS = {
+    "en": {
+      selectTopic: "Select a topic to ask:",
+      exportPdf: "Export PDF",
+      reset: "Reset",
+      contact: "Contact",
+      typing: "Typing...",
+      execSummary: "Executive Summary",
+      workExp: "Work Experience",
+      keyProjects: "Key Projects & Business Impact",
+      coreSkills: "Core Competencies",
+      education: "Education",
+      keyImpact: "Key Impact",
+      websiteBtn: "Portfolio / Website",
+      linkedinBtn: "LinkedIn Profile",
+      emailPrefix: "Email",
+      callPrefix: "Call"
+    },
+    "zh-TW": {
+      selectTopic: "請點選您想了解的面試問題：",
+      exportPdf: "匯出 PDF 履歷",
+      reset: "重新對話",
+      contact: "聯絡我",
+      typing: "輸入中...",
+      execSummary: "專業摘要",
+      workExp: "工作經歷",
+      keyProjects: "代表專案與量化成效",
+      coreSkills: "核心專業技能",
+      education: "學歷背景",
+      keyImpact: "關鍵成效",
+      websiteBtn: "個人作品集網站",
+      linkedinBtn: "LinkedIn 檔案",
+      emailPrefix: "電子信箱",
+      callPrefix: "撥打電話"
+    },
+    "zh-CN": {
+      selectTopic: "请点击您想了解的面试问题：",
+      exportPdf: "导出 PDF 简历",
+      reset: "重新对话",
+      contact: "联系我",
+      typing: "输入中...",
+      execSummary: "专业摘要",
+      workExp: "工作经历",
+      keyProjects: "代表项目与量化成效",
+      coreSkills: "核心专业技能",
+      education: "学历背景",
+      keyImpact: "关键成效",
+      websiteBtn: "个人作品集网站",
+      linkedinBtn: "LinkedIn 档案",
+      emailPrefix: "电子邮箱",
+      callPrefix: "拨打电话"
+    },
+    "ja": {
+      selectTopic: "質問したいトピックを選択してください：",
+      exportPdf: "PDF履歴書出力",
+      reset: "リセット",
+      contact: "お問い合わせ",
+      typing: "入力中...",
+      execSummary: "職務要約",
+      workExp: "職務経歴",
+      keyProjects: "主要プロジェクト・実績",
+      coreSkills: "コアスキル・専門領域",
+      education: "学歴",
+      keyImpact: "主な成果",
+      websiteBtn: "ポートフォリオサイト",
+      linkedinBtn: "LinkedIn",
+      emailPrefix: "メール",
+      callPrefix: "電話"
+    },
+    "es": {
+      selectTopic: "Selecciona un tema para preguntar:",
+      exportPdf: "Exportar PDF",
+      reset: "Reiniciar",
+      contact: "Contactar",
+      typing: "Escribiendo...",
+      execSummary: "Resumen Ejecutivo",
+      workExp: "Experiencia Laboral",
+      keyProjects: "Proyectos Clave e Impacto",
+      coreSkills: "Competencias Principales",
+      education: "Educación",
+      keyImpact: "Impacto Clave",
+      websiteBtn: "Portafolio / Sitio Web",
+      linkedinBtn: "Perfil de LinkedIn",
+      emailPrefix: "Correo",
+      callPrefix: "Llamar"
+    },
+    "de": {
+      selectTopic: "Wählen Sie ein Thema für Ihre Frage:",
+      exportPdf: "PDF Exportieren",
+      reset: "Zurücksetzen",
+      contact: "Kontakt",
+      typing: "Schreibt...",
+      execSummary: "Zusammenfassung",
+      workExp: "Berufserfahrung",
+      keyProjects: "Schlüsselprojekte & Ergebnisse",
+      coreSkills: "Kernkompetenzen",
+      education: "Ausbildung",
+      keyImpact: "Wesentlicher Erfolg",
+      websiteBtn: "Portfolio / Webseite",
+      linkedinBtn: "LinkedIn-Profil",
+      emailPrefix: "E-Mail",
+      callPrefix: "Anrufen"
+    }
+  };
 
-  // 1. Apply Selected Theme & Header Profile
-  document.documentElement.setAttribute("data-theme", profile.theme || "navy-gold");
-  document.title = `${profile.name} — Interactive Portfolio`;
-  document.getElementById("user-avatar").src = profile.avatar;
-  document.getElementById("user-name").textContent = profile.name;
-  document.getElementById("user-status").textContent = profile.status;
-  document.getElementById("user-title").textContent = `${profile.title} · ${profile.location}`;
-  document.getElementById("header-email-btn").href = `mailto:${profile.email}`;
+  const LANG_NAMES = {
+    "en": "🌐 English",
+    "zh-TW": "🌐 繁體中文",
+    "zh-CN": "🌐 简体中文",
+    "ja": "🌐 日本語",
+    "es": "🌐 Español",
+    "de": "🌐 Deutsch"
+  };
+
+  // Determine available languages (supports both v4.0 multilingual config and v3.x single-language config)
+  const isMultilingual = SITE_CONFIG.languages && Object.keys(SITE_CONFIG.languages).length > 0;
+  const availableLangs = isMultilingual ? Object.keys(SITE_CONFIG.languages) : [SITE_CONFIG.defaultLang || "en"];
+  let currentLang = availableLangs.includes(SITE_CONFIG.defaultLang) ? SITE_CONFIG.defaultLang : availableLangs[0];
+
+  // Apply Global Theme
+  const globalTheme = SITE_CONFIG.theme || SITE_CONFIG.profile?.theme || "navy-gold";
+  document.documentElement.setAttribute("data-theme", globalTheme);
+
+  // Setup Visitor Language Switcher if > 1 language exists
+  const langSelect = document.getElementById("visitor-lang-select");
+  if (availableLangs.length > 1) {
+    langSelect.style.display = "inline-block";
+    langSelect.innerHTML = availableLangs.map(code => `<option value="${code}">${LANG_NAMES[code] || code.toUpperCase()}</option>`).join("");
+    langSelect.value = currentLang;
+    langSelect.onchange = (e) => {
+      currentLang = e.target.value;
+      renderPortfolio();
+    };
+  }
+
+  function getActiveData() {
+    if (isMultilingual && SITE_CONFIG.languages[currentLang]) {
+      const langData = SITE_CONFIG.languages[currentLang];
+      return {
+        profile: { ...SITE_CONFIG.sharedProfile, ...langData.profile },
+        welcomeMessages: langData.welcomeMessages || [],
+        qaFlows: langData.qaFlows || [],
+        experience: langData.experience || [],
+        projects: langData.projects || [],
+        education: langData.education || [],
+        skills: langData.skills || []
+      };
+    }
+    return SITE_CONFIG;
+  }
 
   const formatText = (text) => String(text || "").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+  const chatStream = document.getElementById("chat-stream");
+  const promptButtons = document.getElementById("prompt-buttons");
 
-  // 2. Build Executive PDF Resume Layout
-  function buildPrintResume() {
+  function renderPortfolio() {
+    const data = getActiveData();
+    const { profile, welcomeMessages, qaFlows, experience, projects, education, skills } = data;
+    const labels = UI_LABELS[currentLang] || UI_LABELS["en"];
+
+    // Update UI Chrome & Header
+    document.title = `${profile.name} — Interactive Portfolio`;
+    document.getElementById("user-avatar").src = profile.avatar;
+    document.getElementById("user-name").textContent = profile.name;
+    document.getElementById("user-status").textContent = profile.status;
+    document.getElementById("user-title").textContent = `${profile.title} · ${profile.location}`;
+    document.getElementById("header-email-btn").href = `mailto:${profile.email}`;
+    document.getElementById("header-email-btn").textContent = labels.contact;
+    document.getElementById("export-pdf-btn").textContent = labels.exportPdf;
+    document.getElementById("reset-chat").textContent = labels.reset;
+    document.getElementById("dock-label").textContent = labels.selectTopic;
+
+    // Build Executive PDF Resume Layout
     const printContainer = document.getElementById("print-resume");
 
     const expHTML = (experience || []).map(exp => `
@@ -32,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <span>${p.title} (${p.role})</span>
           <span>${p.period || ""}</span>
         </div>
-        <div class="pdf-item-sub">Key Impact: ${p.metric}</div>
+        <div class="pdf-item-sub">${labels.keyImpact}: ${p.metric}</div>
         <p>${formatText(p.summary)}</p>
       </div>
     `).join("");
@@ -66,98 +224,93 @@ document.addEventListener("DOMContentLoaded", () => {
         ${pdfAvatarHTML}
       </div>
       <div class="pdf-section">
-        <h2>Executive Summary</h2>
+        <h2>${labels.execSummary}</h2>
         <p style="font-size:9.5pt;">${formatText(profile.summary)}</p>
       </div>
-      ${expHTML ? `<div class="pdf-section"><h2>Work Experience</h2>${expHTML}</div>` : ""}
-      ${projectListHTML ? `<div class="pdf-section"><h2>Key Projects &amp; Business Impact</h2>${projectListHTML}</div>` : ""}
+      ${expHTML ? `<div class="pdf-section"><h2>${labels.workExp}</h2>${expHTML}</div>` : ""}
+      ${projectListHTML ? `<div class="pdf-section"><h2>${labels.keyProjects}</h2>${projectListHTML}</div>` : ""}
       <div class="pdf-section">
-        <h2>Core Competencies</h2>
+        <h2>${labels.coreSkills}</h2>
         <div class="pdf-skills">${skillsHTML}</div>
       </div>
       <div class="pdf-section">
-        <h2>Education</h2>
+        <h2>${labels.education}</h2>
         ${eduHTML}
       </div>
     `;
-  }
 
-  const chatStream = document.getElementById("chat-stream");
-  const promptButtons = document.getElementById("prompt-buttons");
+    // Chat Helpers
+    function appendMessage(sender, htmlContent) {
+      const row = document.createElement("div");
+      row.className = `msg-row msg-${sender}`;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.innerHTML = htmlContent;
+      row.appendChild(bubble);
+      chatStream.appendChild(row);
+      chatStream.scrollTop = chatStream.scrollHeight;
+    }
 
-  function appendMessage(sender, htmlContent) {
-    const row = document.createElement("div");
-    row.className = `msg-row msg-${sender}`;
-    const bubble = document.createElement("div");
-    bubble.className = "bubble";
-    bubble.innerHTML = htmlContent;
-    row.appendChild(bubble);
-    chatStream.appendChild(row);
-    chatStream.scrollTop = chatStream.scrollHeight;
-  }
+    function renderProjectsHTML() {
+      const cards = (projects || []).map(p => `
+        <div class="project-card">
+          <span class="project-metric">${p.metric}</span>
+          <h4>${p.title}</h4>
+          <p>${formatText(p.summary)}</p>
+          <div class="tags">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+      `).join("");
+      return `<div class="projects-grid">${cards}</div>`;
+    }
 
-  function renderProjectsHTML() {
-    const cards = (projects || []).map(p => `
-      <div class="project-card">
-        <span class="project-metric">${p.metric}</span>
-        <h4>${p.title}</h4>
-        <p>${formatText(p.summary)}</p>
-        <div class="tags">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}</div>
-      </div>
-    `).join("");
-    return `<div class="projects-grid">${cards}</div>`;
-  }
+    function renderContactHTML() {
+      const websiteBtn = profile.website
+        ? `<a href="${profile.website}" target="_blank" rel="noopener" class="contact-btn contact-secondary">${labels.websiteBtn}</a>`
+        : "";
+      const linkedinBtn = profile.linkedin
+        ? `<a href="${profile.linkedin}" target="_blank" rel="noopener" class="contact-btn contact-secondary">${labels.linkedinBtn}</a>`
+        : "";
+      return `
+        <div class="contact-box">
+          <a href="mailto:${profile.email}" class="contact-btn contact-primary">${labels.emailPrefix}: ${profile.email}</a>
+          <a href="tel:${profile.phone}" class="contact-btn contact-secondary">${labels.callPrefix}: ${profile.phone}</a>
+          ${websiteBtn}
+          ${linkedinBtn}
+        </div>
+      `;
+    }
 
-  function renderContactHTML() {
-    const websiteBtn = profile.website
-      ? `<a href="${profile.website}" target="_blank" rel="noopener" class="contact-btn contact-secondary">Portfolio / Website</a>`
-      : "";
-    const linkedinBtn = profile.linkedin
-      ? `<a href="${profile.linkedin}" target="_blank" rel="noopener" class="contact-btn contact-secondary">LinkedIn Profile</a>`
-      : "";
-    return `
-      <div class="contact-box">
-        <a href="mailto:${profile.email}" class="contact-btn contact-primary">Email: ${profile.email}</a>
-        <a href="tel:${profile.phone}" class="contact-btn contact-secondary">Call: ${profile.phone}</a>
-        ${websiteBtn}
-        ${linkedinBtn}
-      </div>
-    `;
-  }
+    function renderPrompts(flowIds) {
+      promptButtons.innerHTML = "";
+      const targetFlows = flowIds ? qaFlows.filter(q => flowIds.includes(q.id)) : qaFlows;
+      targetFlows.forEach(flow => {
+        const btn = document.createElement("button");
+        btn.className = "prompt-btn";
+        btn.textContent = flow.question;
+        btn.onclick = () => handleUserSelect(flow);
+        promptButtons.appendChild(btn);
+      });
+    }
 
-  function renderPrompts(flowIds) {
-    promptButtons.innerHTML = "";
-    const targetFlows = flowIds ? qaFlows.filter(q => flowIds.includes(q.id)) : qaFlows;
-    targetFlows.forEach(flow => {
-      const btn = document.createElement("button");
-      btn.className = "prompt-btn";
-      btn.textContent = flow.question;
-      btn.onclick = () => handleUserSelect(flow);
-      promptButtons.appendChild(btn);
-    });
-  }
+    function handleUserSelect(flow) {
+      appendMessage("user", flow.question);
+      promptButtons.innerHTML = `<span style="font-size:0.82rem;color:#888;">${labels.typing}</span>`;
+      setTimeout(() => {
+        let replyHTML = formatText(flow.answer);
+        if (flow.showProjects) replyHTML += renderProjectsHTML();
+        if (flow.showContactCard) replyHTML += renderContactHTML();
+        appendMessage("bot", replyHTML);
+        renderPrompts(flow.followUps);
+      }, 300);
+    }
 
-  function handleUserSelect(flow) {
-    appendMessage("user", flow.question);
-    promptButtons.innerHTML = `<span style="font-size:0.82rem;color:#888;">Typing...</span>`;
-    setTimeout(() => {
-      let replyHTML = formatText(flow.answer);
-      if (flow.showProjects) replyHTML += renderProjectsHTML();
-      if (flow.showContactCard) replyHTML += renderContactHTML();
-      appendMessage("bot", replyHTML);
-      renderPrompts(flow.followUps);
-    }, 300);
-  }
-
-  function initChat() {
     chatStream.innerHTML = "";
     welcomeMessages.forEach(msg => appendMessage("bot", formatText(msg)));
     renderPrompts();
   }
 
-  document.getElementById("reset-chat").onclick = initChat;
+  document.getElementById("reset-chat").onclick = renderPortfolio;
   document.getElementById("export-pdf-btn").onclick = () => window.print();
 
-  buildPrintResume();
-  initChat();
+  renderPortfolio();
 });

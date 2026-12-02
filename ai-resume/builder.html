@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChatFolio Pro — AI Visual Config Builder v3.7</title>
+  <title>ChatFolio MAX — AI Multilingual Builder</title>
   <!-- Pure Frontend PDF & Word (.docx) Parsers -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -21,7 +21,6 @@
       --danger: #b91c1c;
     }
 
-    /* Live Theme 2: Slate & Emerald */
     :root[data-theme="slate-emerald"] {
       --bg-page: #f4f7f6;
       --navy-primary: #0f292e;
@@ -31,7 +30,6 @@
       --border-color: #d8e4e2;
     }
 
-    /* Live Theme 3: Royal & Cobalt */
     :root[data-theme="royal-cobalt"] {
       --bg-page: #f3f6fa;
       --navy-primary: #1e3a8a;
@@ -41,7 +39,6 @@
       --border-color: #dbe4f0;
     }
 
-    /* Live Theme 4: Charcoal & Silver */
     :root[data-theme="charcoal-silver"] {
       --bg-page: #f5f5f7;
       --navy-primary: #18181b;
@@ -51,7 +48,6 @@
       --border-color: #e4e4e7;
     }
 
-    /* Live Theme 5: Burgundy & Rose */
     :root[data-theme="burgundy-rose"] {
       --bg-page: #faf5f6;
       --navy-primary: #4a1525;
@@ -61,7 +57,6 @@
       --border-color: #ebdadd;
     }
 
-    /* Live Theme 6: Forest & Terracotta */
     :root[data-theme="forest-terracotta"] {
       --bg-page: #f5f7f5;
       --navy-primary: #1b3b2b;
@@ -73,7 +68,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Noto Sans JP", Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.5;
@@ -84,7 +79,7 @@
     .topbar {
       background: var(--navy-primary);
       color: #fff;
-      padding: 18px 32px;
+      padding: 16px 32px;
       border-bottom: 3px solid var(--gold-accent);
       display: flex;
       justify-content: space-between;
@@ -96,15 +91,26 @@
       gap: 12px;
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
-    .topbar h1 { font-size: 1.25rem; font-weight: 700; }
-    .topbar p { font-size: 0.82rem; color: #cbd5e1; }
-    .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+    .topbar h1 { font-size: 1.2rem; font-weight: 700; }
+    .topbar p { font-size: 0.8rem; color: #cbd5e1; }
+    .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
+
+    .ui-lang-box {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.12); padding: 5px 10px;
+      border-radius: 6px; border: 1px solid rgba(255,255,255,0.28);
+    }
+    .ui-lang-box select {
+      background: transparent; color: #fff; border: none; padding: 0;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .ui-lang-box select option { background: var(--navy-primary); color: #fff; }
 
     .btn {
-      padding: 9px 16px; border-radius: 6px; font-size: 0.88rem;
+      padding: 9px 15px; border-radius: 6px; font-size: 0.86rem;
       font-weight: 600; cursor: pointer; border: none; transition: 0.18s;
     }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-gold { background: var(--gold-accent); color: #ffffff; }
     .btn-gold:hover:not(:disabled) { filter: brightness(1.08); }
     .btn-outline-light { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
@@ -114,7 +120,7 @@
     .btn-danger { background: #fee2e2; color: var(--danger); padding: 5px 10px; font-size: 0.78rem; }
     .btn-danger:hover { background: #fecaca; }
 
-    .container { max-width: 900px; margin: 28px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 24px; }
+    .container { max-width: 920px; margin: 28px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 24px; }
     .card {
       background: var(--bg-card); border: 1px solid var(--border-color);
       border-radius: 10px; padding: 24px; box-shadow: 0 6px 20px rgba(20, 33, 61, 0.04);
@@ -128,14 +134,22 @@
       border-bottom: 2px solid var(--gold-soft); padding-bottom: 12px; margin-bottom: 18px;
       flex-wrap: wrap; gap: 8px;
     }
-    .card-header h2 { font-size: 1.1rem; color: var(--navy-primary); display: flex; align-items: center; gap: 8px; }
-    .step-badge { background: var(--navy-primary); color: #ffffff; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; }
-    .ai-badge { background: var(--gold-accent); color: #ffffff; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+    .card-header h2 { font-size: 1.08rem; color: var(--navy-primary); display: flex; align-items: center; gap: 8px; }
+    .step-badge { background: var(--navy-primary); color: #ffffff; font-size: 0.74rem; padding: 2px 8px; border-radius: 4px; }
+    .ai-badge { background: var(--gold-accent); color: #ffffff; font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 20px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+    .grid-2 .form-group { margin-bottom: 0; }
+
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
     .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--navy-primary); }
-    .label-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .label-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .get-key-link {
       font-size: 0.78rem; font-weight: 700; color: var(--navy-primary); text-decoration: none;
       background: var(--gold-soft); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--gold-accent);
@@ -143,76 +157,74 @@
     .get-key-link:hover { background: var(--gold-accent); color: #ffffff; }
     .hint { font-size: 0.76rem; color: var(--text-muted); }
 
-    /* Visual Clickable 6-Industry Theme Swatch Cards */
-    .theme-selector-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+    .lang-checkbox-grid {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      background: #ffffff; padding: 12px; border-radius: 8px;
+      border: 1px solid var(--border-color);
     }
-    .theme-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 2px solid var(--border-color);
-      background: #ffffff;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      text-align: left;
+    .lang-pill-check {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 20px; font-size: 0.84rem; font-weight: 600;
+      background: var(--bg-page); border: 1px solid var(--border-color);
+      cursor: pointer; user-select: none;
     }
-    .theme-card:hover {
-      border-color: var(--gold-accent);
-      transform: translateY(-1px);
+    .lang-pill-check input { width: auto; accent-color: var(--navy-primary); }
+
+    .ai-progress-wrap {
+      width: 100%; height: 6px; background: #e2e8f0;
+      border-radius: 999px; overflow: hidden; margin-top: 12px; display: none;
     }
-    .theme-card.active {
-      border-color: var(--navy-primary);
-      background: var(--gold-soft);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    }
-    .swatch-pair {
-      display: flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    .swatch-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
-    }
-    .swatch-dot:last-child {
-      margin-left: -8px;
-    }
-    .theme-info {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .theme-name {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--navy-primary);
-      line-height: 1.25;
-    }
-    .theme-tag {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .theme-check {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--navy-primary);
-      opacity: 0;
-    }
-    .theme-card.active .theme-check {
-      opacity: 1;
+    .ai-progress-bar {
+      height: 100%; width: 0%; background: var(--gold-accent); transition: width 0.35s ease;
     }
 
-    /* Dynamic API Key Guide Box */
+    .lang-tabs-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: var(--navy-primary); color: #fff; padding: 14px 20px;
+      border-radius: 10px; box-shadow: 0 4px 14px rgba(20, 33, 61, 0.12);
+    }
+    .lang-tabs-list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .lang-tab-btn {
+      padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1); color: #fff; transition: 0.18s;
+    }
+    .lang-tab-btn.active {
+      background: var(--gold-accent); color: #fff; border-color: var(--gold-accent);
+    }
+    .lang-tab-add {
+      padding: 6px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+      background: rgba(255,255,255,0.15); color: #fff; border: 1px dashed rgba(255,255,255,0.4);
+      cursor: pointer;
+    }
+    .lang-tab-add option { background: var(--navy-primary); color: #fff; }
+
+    .theme-selector-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .theme-card {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      border-radius: 8px; border: 2px solid var(--border-color); background: #ffffff;
+      cursor: pointer; transition: all 0.18s ease; text-align: left;
+    }
+    .theme-card:hover { border-color: var(--gold-accent); transform: translateY(-1px); }
+    .theme-card.active {
+      border-color: var(--navy-primary); background: var(--gold-soft);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .swatch-pair { display: flex; align-items: center; flex-shrink: 0; }
+    .swatch-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid #ffffff; box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+    }
+    .swatch-dot:last-child { margin-left: -8px; }
+    .theme-info { display: flex; flex-direction: column; flex: 1; }
+    .theme-name { font-size: 0.86rem; font-weight: 700; color: var(--navy-primary); line-height: 1.25; }
+    .theme-tag { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+    .theme-check { font-size: 0.85rem; font-weight: 700; color: var(--navy-primary); opacity: 0; }
+    .theme-card.active .theme-check { opacity: 1; }
+
     .key-guide-box {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px;
       padding: 10px 14px; margin-bottom: 16px; font-size: 0.82rem; color: var(--text-main);
@@ -222,7 +234,6 @@
     .key-guide-box li { margin-bottom: 4px; }
     code { background: #e8e4da; padding: 1px 5px; border-radius: 4px; font-size: 0.8rem; color: var(--navy-primary); }
 
-    /* Resume File Upload Dropzone */
     .doc-upload-bar {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       background: var(--gold-soft); border: 1px dashed var(--gold-accent);
@@ -239,7 +250,6 @@
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold-accent); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15); }
     textarea { resize: vertical; min-height: 76px; }
 
-    /* Avatar Upload Box */
     .avatar-uploader {
       display: flex; align-items: center; gap: 18px;
       background: var(--gold-soft); padding: 16px; border-radius: 8px;
@@ -274,7 +284,8 @@
       display: none; z-index: 200;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
       .topbar { flex-direction: column; align-items: flex-start; padding: 14px 20px; }
       .avatar-uploader { flex-direction: column; align-items: flex-start; }
     }
@@ -284,101 +295,118 @@
 
   <header class="topbar">
     <div>
-      <h1>ChatFolio Pro — AI Visual Builder v3.7</h1>
-      <p>Import any PDF/Word resume for AI auto-fill &amp; translation, then save directly over <code>config.js</code>.</p>
+      <h1 data-i18n="builderTitle">ChatFolio MAX — AI Multilingual Builder</h1>
+      <p data-i18n="builderSub">Import any PDF/Word resume to generate multi-language portfolios, then overwrite <code>config.js</code>.</p>
     </div>
     <div class="topbar-actions">
-      <button type="button" class="btn btn-outline-light" onclick="resetToDefault()">↺ Reset Defaults</button>
-      <button type="button" class="btn btn-gold" onclick="saveConfigFile()">💾 Save &amp; Overwrite config.js</button>
+      <div class="ui-lang-box">
+        <span>🌐</span>
+        <select id="ui-lang-select" onchange="changeUILang(this.value)" aria-label="Builder UI Language">
+          <option value="en">English</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="ja">日本語</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-outline-light" onclick="resetToDefault()" data-i18n="btnReset">↺ Reset Defaults</button>
+      <button type="button" class="btn btn-gold" onclick="saveConfigFile()" data-i18n="btnSave">💾 Save &amp; Overwrite config.js</button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Optional AI Resume & Q&A Generator (BYOK + PDF/Word Import) -->
+  <main class="container" id="editor-main">
+    <!-- AI Multilingual Resume & Q&A Generator -->
     <section class="card ai-card">
       <div class="card-header">
-        <h2><span class="ai-badge">AI ASSISTANT</span> 1-Click PDF / Word Resume Import &amp; AI Generator</h2>
-        <span class="hint">100% browser-based — your files &amp; API key never leave your device</span>
+        <h2><span class="ai-badge" data-i18n="badgeAi">AI ASSISTANT</span> <span data-i18n="aiCardTitle">1-Click PDF / Word Import &amp; Multilingual AI Generator</span></h2>
+        <span class="hint" data-i18n="aiPrivacyHint">100% browser-based — your files &amp; API key never leave your device</span>
       </div>
 
       <div class="grid-2">
         <div class="form-group">
-          <label>AI Provider</label>
+          <label data-i18n="lblProvider">AI Provider</label>
           <select id="ai-provider" onchange="updateProviderUI()">
-            <option value="gemini">Google Gemini 3.5 Flash-Lite (Free Tier — No Credit Card)</option>
-            <option value="openai">OpenAI GPT-4o-mini (Requires Prepaid API Credits)</option>
+            <option value="gemini" data-i18n="optGemini">Google Gemini (Auto-Fallback Fleet — Free Tier)</option>
+            <option value="openai" data-i18n="optOpenai">OpenAI GPT-4o-mini (Requires Prepaid API Credits)</option>
           </select>
         </div>
         <div class="form-group">
           <div class="label-row">
-            <label>Your API Key</label>
+            <label data-i18n="lblApiKey">Your API Key</label>
             <a id="get-key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="get-key-link">Get Free Gemini Key ↗</a>
           </div>
           <input type="password" id="ai-api-key" placeholder="Paste your Gemini API key (starts with AIza...)" onchange="saveKeyLocally()" />
-          <label class="checkbox-label" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">
-            <input type="checkbox" id="remember-key" checked onchange="saveKeyLocally()" />
-            Remember key in my browser only (never exported to config.js)
-          </label>
         </div>
       </div>
 
-      <!-- Dynamic Step-by-Step Guide -->
+      <div style="margin-top:-6px; margin-bottom:14px;">
+        <label class="checkbox-label" style="font-size:0.78rem; color:var(--text-muted);">
+          <input type="checkbox" id="remember-key" checked onchange="saveKeyLocally()" />
+          <span data-i18n="lblRememberKey">Remember key in my browser only (never exported to config.js)</span>
+        </label>
+      </div>
+
       <details class="key-guide-box">
         <summary id="key-guide-title">❓ First time? How to get a free Google Gemini API key in 30 seconds</summary>
-        <ol id="key-guide-steps">
-          <li>Click <strong>Get Free Gemini Key ↗</strong> above and sign in with your Google account.</li>
-          <li>Click the blue <strong>Create API key</strong> button in Google AI Studio (free tier included).</li>
-          <li>Copy the generated key (starts with <code>AIza...</code>) and paste it into the box above.</li>
-        </ol>
+        <ol id="key-guide-steps"></ol>
       </details>
 
       <!-- 1-Click PDF / Word Upload Bar -->
       <div class="doc-upload-bar">
         <div class="doc-upload-info">
-          <strong>📄 Import Existing Resume (PDF, Word .docx, or .txt)</strong>
-          <span>Supports any language (English, Chinese, Japanese, etc.) — AI will extract &amp; translate automatically.</span>
+          <strong data-i18n="uploadTitle">📄 Import Existing Resume (PDF, Word .docx, or .txt)</strong>
+          <span data-i18n="uploadSub">Supports any language — AI extracts, translates, and builds a live language switcher for recruiters.</span>
         </div>
         <div>
           <input type="file" id="resume-file-input" accept=".pdf,.docx,.txt" style="display:none;" onchange="handleResumeFileUpload(event)" />
-          <button type="button" class="btn btn-outline-light" style="color:var(--navy-primary); border-color:var(--navy-primary); background:#fff;" onclick="document.getElementById('resume-file-input').click()">
+          <button type="button" class="btn btn-outline-light" style="color:var(--navy-primary); border-color:var(--navy-primary); background:#fff;" onclick="document.getElementById('resume-file-input').click()" data-i18n="btnChooseFile">
             📂 Choose PDF / Word File
           </button>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="form-group">
-          <label>Output Language</label>
-          <select id="ai-output-lang">
-            <option value="english">English (Auto-translate &amp; localize any language)</option>
-            <option value="original">Keep Original Resume Language</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Target Role / Job Description (Optional)</label>
-          <input type="text" id="ai-target-role" placeholder="e.g. Senior Product Manager in FinTech / B2B SaaS" />
+      <!-- Target Portfolio Languages Selection -->
+      <div class="form-group">
+        <label data-i18n="lblTargetLangs">Portfolio Languages to Generate (Select 1 for single-language, or 2+ for a live visitor language switcher)</label>
+        <div class="lang-checkbox-grid" id="target-langs-box">
+          <label class="lang-pill-check"><input type="checkbox" value="en" checked /> English</label>
+          <label class="lang-pill-check"><input type="checkbox" value="zh-TW" /> 繁體中文</label>
+          <label class="lang-pill-check"><input type="checkbox" value="zh-CN" /> 简体中文</label>
+          <label class="lang-pill-check"><input type="checkbox" value="ja" /> 日本語</label>
+          <label class="lang-pill-check"><input type="checkbox" value="es" /> Español</label>
+          <label class="lang-pill-check"><input type="checkbox" value="de" /> Deutsch</label>
         </div>
       </div>
 
       <div class="form-group">
-        <label>Extracted Resume Text / Career Notes</label>
-        <textarea id="ai-raw-notes" rows="4" placeholder="Upload a PDF/Word file above or paste your resume text here..."></textarea>
+        <label data-i18n="lblTargetRole">Target Role / Job Description (Optional)</label>
+        <input type="text" id="ai-target-role" data-i18n-placeholder="phTargetRole" placeholder="e.g. Senior Product Manager in FinTech / B2B SaaS" />
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="lblRawNotes">Extracted Resume Text / Career Notes</label>
+        <textarea id="ai-raw-notes" rows="4" data-i18n-placeholder="phRawNotes" placeholder="Upload a PDF/Word file above or paste your resume text here..."></textarea>
       </div>
 
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-        <span class="hint" id="ai-status-text">Ready to transform your resume into interactive Q&amp;A flows.</span>
-        <button type="button" id="ai-generate-btn" class="btn btn-navy" onclick="generateWithAI()">✨ Auto-Generate &amp; Fill All Fields</button>
+        <span class="hint" id="ai-status-text">Ready to generate your single or multi-language portfolio.</span>
+        <button type="button" id="ai-generate-btn" class="btn btn-navy" onclick="generateWithAI()" data-i18n="btnAiGen">✨ Auto-Generate &amp; Fill All Languages</button>
+      </div>
+
+      <div class="ai-progress-wrap" id="ai-progress-wrap">
+        <div class="ai-progress-bar" id="ai-progress-bar"></div>
       </div>
     </section>
 
-    <!-- Step 1: 6-Industry Visual Color Theme, Profile Photo & Basic Info -->
+    <!-- Global Settings: Theme, Headshot & Shared Contact Details -->
     <section class="card">
       <div class="card-header">
-        <h2><span class="step-badge">STEP 1</span> Industry Color Theme, Headshot &amp; Basic Info</h2>
+        <h2><span class="step-badge" data-i18n="badgeGlobal">GLOBAL</span> <span data-i18n="globalHeader">Theme, Headshot &amp; Shared Contact Info</span></h2>
       </div>
 
       <div class="form-group" style="margin-bottom:8px;">
-        <label>Choose Industry Color Theme (Click any card to preview live)</label>
+        <label data-i18n="lblChooseTheme">Choose Industry Color Theme (Click any card to preview live)</label>
       </div>
       <div class="theme-selector-grid">
         <button type="button" class="theme-card" data-theme-id="navy-gold" onclick="selectTheme('navy-gold')">
@@ -387,8 +415,8 @@
             <span class="swatch-dot" style="background:#c5a059;"></span>
           </div>
           <div class="theme-info">
-            <span class="theme-name">Navy &amp; Gold</span>
-            <span class="theme-tag">Finance, Consulting &amp; Executive</span>
+            <span class="theme-name" data-i18n="themeName1">Navy &amp; Gold</span>
+            <span class="theme-tag" data-i18n="themeTag1">Finance, Consulting &amp; Executive</span>
           </div>
           <span class="theme-check">✓</span>
         </button>
@@ -399,8 +427,8 @@
             <span class="swatch-dot" style="background:#2a9d8f;"></span>
           </div>
           <div class="theme-info">
-            <span class="theme-name">Slate &amp; Emerald</span>
-            <span class="theme-tag">Tech, Product &amp; SaaS</span>
+            <span class="theme-name" data-i18n="themeName2">Slate &amp; Emerald</span>
+            <span class="theme-tag" data-i18n="themeTag2">Tech, Product &amp; SaaS</span>
           </div>
           <span class="theme-check">✓</span>
         </button>
@@ -411,8 +439,8 @@
             <span class="swatch-dot" style="background:#0284c7;"></span>
           </div>
           <div class="theme-info">
-            <span class="theme-name">Royal &amp; Cobalt</span>
-            <span class="theme-tag">Engineering, Data &amp; IT</span>
+            <span class="theme-name" data-i18n="themeName3">Royal &amp; Cobalt</span>
+            <span class="theme-tag" data-i18n="themeTag3">Engineering, Data &amp; IT</span>
           </div>
           <span class="theme-check">✓</span>
         </button>
@@ -423,8 +451,8 @@
             <span class="swatch-dot" style="background:#71717a;"></span>
           </div>
           <div class="theme-info">
-            <span class="theme-name">Charcoal &amp; Silver</span>
-            <span class="theme-tag">Design, Architecture &amp; Minimalist</span>
+            <span class="theme-name" data-i18n="themeName4">Charcoal &amp; Silver</span>
+            <span class="theme-tag" data-i18n="themeTag4">Design, Architecture &amp; Minimalist</span>
           </div>
           <span class="theme-check">✓</span>
         </button>
@@ -435,8 +463,8 @@
             <span class="swatch-dot" style="background:#a85563;"></span>
           </div>
           <div class="theme-info">
-            <span class="theme-name">Burgundy &amp; Rose</span>
-            <span class="theme-tag">Marketing, Media &amp; Luxury</span>
+            <span class="theme-name" data-i18n="themeName5">Burgundy &amp; Rose</span>
+            <span class="theme-tag" data-i18n="themeTag5">Marketing, Media &amp; Luxury</span>
           </div>
           <span class="theme-check">✓</span>
         </button>
@@ -447,8 +475,8 @@
             <span class="swatch-dot" style="background:#b85d43;"></span>
           </div>
           <div class="theme-info">
-            <span class="theme-name">Forest &amp; Terracotta</span>
-            <span class="theme-tag">Healthcare, ESG &amp; Education</span>
+            <span class="theme-name" data-i18n="themeName6">Forest &amp; Terracotta</span>
+            <span class="theme-tag" data-i18n="themeTag6">Healthcare, ESG &amp; Education</span>
           </div>
           <span class="theme-check">✓</span>
         </button>
@@ -457,104 +485,137 @@
       <div class="avatar-uploader">
         <img id="avatar-preview" class="avatar-preview" src="" alt="Preview" />
         <div class="avatar-controls">
-          <label style="font-size:0.88rem;font-weight:700;color:var(--navy-primary);">Upload Profile Photo (JPG / PNG / WebP)</label>
+          <label style="font-size:0.88rem;font-weight:700;color:var(--navy-primary);" data-i18n="lblUploadPhoto">Upload Profile Photo (JPG / PNG / WebP)</label>
           <input type="file" id="avatar-file" accept="image/*" onchange="handleAvatarUpload(event)" />
-          <span class="hint">Auto-cropped &amp; compressed locally (240x240px) — no external image hosting needed.</span>
+          <span class="hint" data-i18n="hintPhoto">Auto-cropped &amp; compressed locally (240x240px) — no external image hosting needed.</span>
           <label class="pdf-photo-toggle">
-            <input type="checkbox" id="prof-show-pdf-photo" />
-            Include Profile Photo on Exported PDF Resume (Recommended for EU/Asia; uncheck for US/UK)
+            <input type="checkbox" id="prof-show-pdf-photo" onchange="markUserEdited()" />
+            <span data-i18n="lblPdfPhoto">Include Profile Photo on Exported PDF Resume (Recommended for EU/Asia; uncheck for US/UK)</span>
           </label>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="prof-name" />
+          <label data-i18n="lblEmail">Email Address</label>
+          <input type="email" id="prof-email" oninput="markUserEdited()" />
         </div>
         <div class="form-group">
-          <label>Professional Title</label>
-          <input type="text" id="prof-title" />
+          <label data-i18n="lblPhone">Phone Number</label>
+          <input type="text" id="prof-phone" oninput="markUserEdited()" />
         </div>
         <div class="form-group">
-          <label>Location / Work Mode</label>
-          <input type="text" id="prof-location" />
+          <label data-i18n="lblWebsite">Personal Website / Portfolio URL (Optional)</label>
+          <input type="text" id="prof-website" placeholder="https://yourwebsite.com" oninput="markUserEdited()" />
         </div>
         <div class="form-group">
-          <label>Availability Status Badge</label>
-          <input type="text" id="prof-status" />
+          <label data-i18n="lblLinkedin">LinkedIn Profile URL (Optional)</label>
+          <input type="text" id="prof-linkedin" placeholder="https://linkedin.com/in/yourname" oninput="markUserEdited()" />
         </div>
         <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" id="prof-email" />
+          <label data-i18n="lblDefaultLang">Default Visitor Language (Initial Page Load)</label>
+          <select id="default-visitor-lang" onchange="state.defaultLang = this.value; markUserEdited();"></select>
         </div>
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input type="text" id="prof-phone" />
-        </div>
-        <div class="form-group">
-          <label>Personal Website / Portfolio URL (Optional)</label>
-          <input type="text" id="prof-website" placeholder="https://yourwebsite.com" />
-        </div>
-        <div class="form-group">
-          <label>LinkedIn Profile URL (Optional)</label>
-          <input type="text" id="prof-linkedin" placeholder="https://linkedin.com/in/yourname" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label>Executive Summary (Shown on PDF Resume)</label>
-        <textarea id="prof-summary"></textarea>
       </div>
     </section>
 
-    <!-- Step 2: Welcome Messages -->
+    <!-- Language Version Switcher Bar for Manual Editing -->
+    <div class="lang-tabs-bar">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <strong style="font-size:0.9rem;" data-i18n="editingLangLabel">📝 Editing Portfolio Language:</strong>
+        <div class="lang-tabs-list" id="lang-tabs-list"></div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <select id="add-lang-select" class="lang-tab-add" onchange="addNewLanguageTab(this.value)">
+          <option value="" data-i18n="optAddLang">+ Add Language Version</option>
+          <option value="en">English</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="ja">日本語</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <button type="button" id="remove-lang-btn" class="btn btn-danger" onclick="removeCurrentLanguageTab()" style="display:none;" data-i18n="btnRemoveLang">Remove Lang</button>
+      </div>
+    </div>
+
+    <!-- Localized Step 1: Name, Title & Summary -->
     <section class="card">
       <div class="card-header">
-        <h2><span class="step-badge">STEP 2</span> Opening Chat Bubbles</h2>
+        <h2><span class="step-badge" data-i18n="badgeStep1">STEP 1</span> <span data-i18n="step1Header">Localized Profile &amp; Executive Summary</span></h2>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label data-i18n="lblName">Full Name (in selected language)</label>
+          <input type="text" id="prof-name" oninput="markUserEdited()" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblTitle">Professional Title</label>
+          <input type="text" id="prof-title" oninput="markUserEdited()" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblLocation">Location / Work Mode</label>
+          <input type="text" id="prof-location" oninput="markUserEdited()" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblStatus">Availability Status Badge</label>
+          <input type="text" id="prof-status" oninput="markUserEdited()" />
+        </div>
       </div>
       <div class="form-group">
-        <label>Welcome Messages (One bubble per line)</label>
-        <textarea id="welcome-messages" rows="3"></textarea>
-        <span class="hint">Tip: Wrap words in **double asterisks** to display them in bold.</span>
+        <label data-i18n="lblSummary">Executive Summary (Shown on PDF Resume)</label>
+        <textarea id="prof-summary" oninput="markUserEdited()"></textarea>
       </div>
     </section>
 
-    <!-- Step 3: HR Interview Q&A -->
+    <!-- Localized Step 2: Welcome Messages -->
     <section class="card">
       <div class="card-header">
-        <h2><span class="step-badge">STEP 3</span> Recruiter Screening Q&amp;A Flows</h2>
-        <button type="button" class="btn btn-navy" onclick="addQaItem()">+ Add Question</button>
+        <h2><span class="step-badge" data-i18n="badgeStep2">STEP 2</span> <span data-i18n="step2Header">Opening Chat Bubbles</span></h2>
+      </div>
+      <div class="form-group">
+        <label data-i18n="lblWelcome">Welcome Messages (One bubble per line)</label>
+        <textarea id="welcome-messages" rows="3" oninput="markUserEdited()"></textarea>
+        <span class="hint" data-i18n="hintBold">Tip: Wrap words in **double asterisks** to display them in bold.</span>
+      </div>
+    </section>
+
+    <!-- Localized Step 3: HR Interview Q&A -->
+    <section class="card">
+      <div class="card-header">
+        <h2><span class="step-badge" data-i18n="badgeStep3">STEP 3</span> <span data-i18n="step3Header">Recruiter Screening Q&amp;A Flows</span></h2>
+        <button type="button" class="btn btn-navy" onclick="addQaItem()" data-i18n="btnAddQa">+ Add Question</button>
       </div>
       <div id="qa-container"></div>
     </section>
 
-    <!-- Step 4: Work Experience -->
+    <!-- Localized Step 4: Work Experience -->
     <section class="card">
       <div class="card-header">
-        <h2><span class="step-badge">STEP 4</span> Work Experience (For PDF Resume)</h2>
-        <button type="button" class="btn btn-navy" onclick="addExpItem()">+ Add Role</button>
+        <h2><span class="step-badge" data-i18n="badgeStep4">STEP 4</span> <span data-i18n="step4Header">Work Experience (For PDF Resume)</span></h2>
+        <button type="button" class="btn btn-navy" onclick="addExpItem()" data-i18n="btnAddExp">+ Add Role</button>
       </div>
       <div id="exp-container"></div>
     </section>
 
-    <!-- Step 5: Featured Projects -->
+    <!-- Localized Step 5: Featured Projects -->
     <section class="card">
       <div class="card-header">
-        <h2><span class="step-badge">STEP 5</span> Featured Projects &amp; Metrics</h2>
-        <button type="button" class="btn btn-navy" onclick="addProjectItem()">+ Add Project</button>
+        <h2><span class="step-badge" data-i18n="badgeStep5">STEP 5</span> <span data-i18n="step5Header">Featured Projects &amp; Metrics</span></h2>
+        <button type="button" class="btn btn-navy" onclick="addProjectItem()" data-i18n="btnAddProj">+ Add Project</button>
       </div>
       <div id="projects-container"></div>
     </section>
 
-    <!-- Step 6: Skills & Education -->
+    <!-- Localized Step 6: Skills & Education -->
     <section class="card">
       <div class="card-header">
-        <h2><span class="step-badge">STEP 6</span> Core Skills &amp; Education</h2>
-        <button type="button" class="btn btn-navy" onclick="addEduItem()">+ Add Education</button>
+        <h2><span class="step-badge" data-i18n="badgeStep6">STEP 6</span> <span data-i18n="step6Header">Core Skills &amp; Education</span></h2>
+        <button type="button" class="btn btn-navy" onclick="addEduItem()" data-i18n="btnAddEdu">+ Add Education</button>
       </div>
       <div class="form-group">
-        <label>Core Skills (Comma-separated)</label>
-        <input type="text" id="skills-input" />
+        <label data-i18n="lblSkills">Core Skills (Comma-separated)</label>
+        <input type="text" id="skills-input" oninput="markUserEdited()" />
       </div>
       <div id="edu-container"></div>
     </section>
@@ -562,133 +623,1311 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- Load existing config.js if available; otherwise fall back to DEFAULT_DATA -->
+  <!-- Load existing config.js if available; otherwise fall back to clean single-language default -->
   <script src="config.js" onerror="console.log('No existing config.js found, loading default template.')"></script>
   <script>
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
     }
 
-    const DEFAULT_DATA = {
-      profile: {
-        theme: "navy-gold",
-        name: "Alex Chen",
-        title: "Senior Product Manager & Digital Strategist",
-        location: "New York / Remote",
-        status: "Open to Strategic Roles",
-        avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Alex&backgroundColor=f4efe6",
-        showPhotoInPdf: false,
-        email: "alex.chen@example.com",
-        phone: "+1-555-019-2834",
-        website: "https://alexchen-demo.netlify.app",
-        linkedin: "https://linkedin.com/in/alexchen-demo",
-        summary: "Results-driven Product & Project Leader with 8+ years of experience scaling 0-to-1 digital platforms, streamlining cross-functional workflows, and driving measurable revenue growth."
-      },
-      welcomeMessages: [
-        "Hi there! Welcome to my interactive portfolio.",
-        "Click any question below to quickly review my work history, key achievements, availability, or export my traditional PDF resume."
-      ],
-      qaFlows: [
-        {
-          id: "core-expertise",
-          question: "What is your core expertise & biggest career achievement?",
-          answer: "I specialize in **0-to-1 product strategy** and **cross-functional execution**. My proudest achievement was leading an enterprise platform overhaul across 12 regional portals—aligning engineering and design teams to lift conversion rates by **42%** while cutting delivery cycles by 30%.",
-          showProjects: false,
-          showContactCard: false,
-          followUps: ["work-history", "featured-projects", "availability"]
-        },
-        {
-          id: "work-history",
-          question: "Can you walk me through your recent work experience?",
-          answer: "Over the past 8 years, I've progressed from Digital Planner to Lead Product Manager, shipping high-traffic B2B and B2C platforms. You can view my full chronological timeline in the **Export PDF** resume, or explore my flagship project outcomes next.",
-          showProjects: true,
-          showContactCard: false,
-          followUps: ["core-expertise", "availability"]
-        },
-        {
-          id: "featured-projects",
-          question: "What measurable business impact have you delivered?",
-          answer: "Here are flagship initiatives I led from concept to launch, along with verified KPI outcomes:",
-          showProjects: true,
-          showContactCard: false,
-          followUps: ["availability", "work-history"]
-        },
-        {
-          id: "availability",
-          question: "What roles are you targeting & how can we connect?",
-          answer: "I am open to **Senior PM, Strategy Lead, or Advisory roles** (Hybrid or Remote) and can start within **2–4 weeks**. Feel free to reach out directly via email, phone, or LinkedIn below.",
-          showProjects: false,
-          showContactCard: true,
-          followUps: ["core-expertise", "featured-projects"]
-        }
-      ],
-      experience: [
-        {
-          role: "Lead Product Manager",
-          company: "Apex Digital Solutions",
-          period: "2023 – Present",
-          highlights: "Led a 14-person cross-functional squad; increased checkout conversion by 42% and reduced manual ops reporting by 65% via workflow automation."
-        },
-        {
-          role: "Senior Digital Project Manager",
-          company: "Nexus Interactive Group",
-          period: "2020 – 2023",
-          highlights: "Delivered 10+ enterprise web platforms on schedule and under budget; standardized Agile sprint rituals across 3 product lines."
-        }
-      ],
-      projects: [
-        {
-          title: "Enterprise Digital Platform Overhaul",
-          role: "Lead Product Manager",
-          period: "2024 – 2026",
-          metric: "+42% Conversion Rate",
-          summary: "Spearheaded full-stack UX architecture redesign and modular design system rollout across 12 regional portals.",
-          tags: ["Product Strategy", "UX Architecture", "Agile"]
-        },
-        {
-          title: "Real-Time Operations & Analytics Hub",
-          role: "Senior Project Lead",
-          period: "2022 – 2024",
-          metric: "-65% Manual Reporting Time",
-          summary: "Unified multi-source operational data into an executive dashboard with automated anomaly alerts.",
-          tags: ["Data Visualization", "Automation", "SOP"]
-        }
-      ],
-      education: [
-        {
-          degree: "M.S. in Information Management",
-          school: "National University",
-          year: "2018"
-        }
-      ],
-      skills: [
-        "Product Strategy & Roadmapping",
-        "Agile / Scrum Leadership",
-        "UI/UX Prototyping & Design Systems",
-        "Workflow Automation & Analytics",
-        "Stakeholder Alignment"
-      ]
+    const LANG_LABELS = {
+      "en": "English",
+      "zh-TW": "繁體中文",
+      "zh-CN": "简体中文",
+      "ja": "日本語",
+      "es": "Español",
+      "de": "Deutsch"
     };
 
-    let state = typeof SITE_CONFIG !== "undefined" ? JSON.parse(JSON.stringify(SITE_CONFIG)) : JSON.parse(JSON.stringify(DEFAULT_DATA));
-    state.experience = state.experience || [];
-    state.projects = state.projects || [];
-    state.education = state.education || [];
+    const I18N_BUILDER = {
+      "en": {
+        builderTitle: "ChatFolio MAX — AI Multilingual Builder",
+        builderSub: "Import any PDF/Word resume to generate multi-language portfolios, then overwrite <code>config.js</code>.",
+        btnReset: "↺ Reset Defaults",
+        btnSave: "💾 Save & Overwrite config.js",
+        badgeAi: "AI ASSISTANT",
+        aiCardTitle: "1-Click PDF / Word Import & Multilingual AI Generator",
+        aiPrivacyHint: "100% browser-based — your files & API key never leave your device",
+        lblProvider: "AI Provider",
+        optGemini: "Google Gemini (Auto-Fallback Fleet — Free Tier)",
+        optOpenai: "OpenAI GPT-4o-mini (Requires Prepaid API Credits)",
+        lblApiKey: "Your API Key",
+        getGeminiLink: "Get Free Gemini Key ↗",
+        getOpenaiLink: "Get OpenAI Key ↗",
+        phGeminiKey: "Paste your Gemini API key (starts with AIza...)",
+        phOpenaiKey: "Paste your OpenAI API key (starts with sk-...)",
+        guideGeminiTitle: "❓ First time? How to get a free Google Gemini API key in 30 seconds",
+        guideGeminiSteps: "<li>Click <strong>Get Free Gemini Key ↗</strong> above and sign in with your Google account.</li><li>Click the blue <strong>Create API key</strong> button in Google AI Studio (free tier included).</li><li>Copy the generated key (starts with <code>AIza...</code>) and paste it into the box above.</li>",
+        guideOpenaiTitle: "❓ First time? How to get an OpenAI (GPT) API key",
+        guideOpenaiSteps: "<li>Click <strong>Get OpenAI Key ↗</strong> above and sign in to the OpenAI Platform.</li><li>Ensure you have prepaid API credits under <strong>Settings → Billing</strong> (separate from ChatGPT Plus).</li><li>Click <strong>Create new secret key</strong>, copy the key (starts with <code>sk-...</code>), and paste it above.</li>",
+        lblRememberKey: "Remember key in my browser only (never exported to config.js)",
+        uploadTitle: "📄 Import Existing Resume (PDF, Word .docx, or .txt)",
+        uploadSub: "Supports any language — AI extracts, translates, and builds a live language switcher for recruiters.",
+        btnChooseFile: "📂 Choose PDF / Word File",
+        lblTargetLangs: "Portfolio Languages to Generate (Select 1 for single-language, or 2+ for a live visitor language switcher)",
+        lblTargetRole: "Target Role / Job Description (Optional)",
+        phTargetRole: "e.g. Senior Product Manager in FinTech / B2B SaaS",
+        lblRawNotes: "Extracted Resume Text / Career Notes",
+        phRawNotes: "Upload a PDF/Word file above or paste your resume text here...",
+        statusReady: "Ready to generate your single or multi-language portfolio.",
+        btnAiGen: "✨ Auto-Generate & Fill All Languages",
+        btnAiGenerating: "Generating...",
+        badgeGlobal: "GLOBAL",
+        globalHeader: "Theme, Headshot & Shared Contact Info",
+        lblChooseTheme: "Choose Industry Color Theme (Click any card to preview live)",
+        themeName1: "Navy & Gold",
+        themeTag1: "Finance, Consulting & Executive",
+        themeName2: "Slate & Emerald",
+        themeTag2: "Tech, Product & SaaS",
+        themeName3: "Royal & Cobalt",
+        themeTag3: "Engineering, Data & IT",
+        themeName4: "Charcoal & Silver",
+        themeTag4: "Design, Architecture & Minimalist",
+        themeName5: "Burgundy & Rose",
+        themeTag5: "Marketing, Media & Luxury",
+        themeName6: "Forest & Terracotta",
+        themeTag6: "Healthcare, ESG & Education",
+        lblUploadPhoto: "Upload Profile Photo (JPG / PNG / WebP)",
+        hintPhoto: "Auto-cropped & compressed locally (240x240px) — no external image hosting needed.",
+        lblPdfPhoto: "Include Profile Photo on Exported PDF Resume (Recommended for EU/Asia; uncheck for US/UK)",
+        lblEmail: "Email Address",
+        lblPhone: "Phone Number",
+        lblWebsite: "Personal Website / Portfolio URL (Optional)",
+        lblLinkedin: "LinkedIn Profile URL (Optional)",
+        lblDefaultLang: "Default Visitor Language (Initial Page Load)",
+        editingLangLabel: "📝 Editing Portfolio Language:",
+        optAddLang: "+ Add Language Version",
+        btnRemoveLang: "Remove Lang",
+        badgeStep1: "STEP 1",
+        step1Header: "Localized Profile & Executive Summary",
+        lblName: "Full Name (in selected language)",
+        lblTitle: "Professional Title",
+        lblLocation: "Location / Work Mode",
+        lblStatus: "Availability Status Badge",
+        lblSummary: "Executive Summary (Shown on PDF Resume)",
+        badgeStep2: "STEP 2",
+        step2Header: "Opening Chat Bubbles",
+        lblWelcome: "Welcome Messages (One bubble per line)",
+        hintBold: "Tip: Wrap words in **double asterisks** to display them in bold.",
+        badgeStep3: "STEP 3",
+        step3Header: "Recruiter Screening Q&A Flows",
+        btnAddQa: "+ Add Question",
+        badgeStep4: "STEP 4",
+        step4Header: "Work Experience (For PDF Resume)",
+        btnAddExp: "+ Add Role",
+        badgeStep5: "STEP 5",
+        step5Header: "Featured Projects & Metrics",
+        btnAddProj: "+ Add Project",
+        badgeStep6: "STEP 6",
+        step6Header: "Core Skills & Education",
+        btnAddEdu: "+ Add Education",
+        lblSkills: "Core Skills (Comma-separated)",
+        repQaPrefix: "Q&A #",
+        repRemove: "Remove",
+        repQuestionLabel: "Question Button Text",
+        repAnswerLabel: "Answer Text (**text** for bold)",
+        repShowProj: "Show Project Cards",
+        repShowContact: "Show Contact Buttons",
+        repRolePrefix: "Role #",
+        repJobTitle: "Job Title",
+        repCompany: "Company Name",
+        repPeriod: "Period",
+        repHighlights: "Key Achievements",
+        repProjPrefix: "Project #",
+        repProjTitle: "Project Title",
+        repRole: "Role",
+        repMetric: "Impact Metric",
+        repSummary: "Summary",
+        repTags: "Tags (Comma-separated)",
+        repEduPrefix: "Education #",
+        repDegree: "Degree",
+        repSchool: "School",
+        repYear: "Year",
+        toastSaved: "config.js saved & overwritten! Refresh index.html to see changes.",
+        toastDownloaded: "config.js downloaded! Replace the old config.js in your folder.",
+        toastReset: "Clean default template restored! Click 'Save & Overwrite config.js' to apply.",
+        toastPhoto: "Photo uploaded & auto-optimized!",
+        toastAiDone: "Multilingual AI generation complete! Review and click Save.",
+        confirmReset: "Reset all fields back to the clean default template? (Click 'Save & Overwrite config.js' afterward to apply)"
+      },
+      "zh-TW": {
+        builderTitle: "ChatFolio MAX — AI 多語系視覺編輯器",
+        builderSub: "匯入 PDF / Word 履歷由 AI 自動生成多國語言作品集，並直接覆蓋儲存 <code>config.js</code>。",
+        btnReset: "↺ 還原預設範例",
+        btnSave: "💾 儲存並覆蓋 config.js",
+        badgeAi: "AI 智慧助手",
+        aiCardTitle: "一鍵匯入 PDF / Word 履歷與多國語言 AI 生成器",
+        aiPrivacyHint: "100% 純瀏覽器運作 — 您的檔案與 API Key 絕不經過任何第三方伺服器",
+        lblProvider: "選擇 AI 引擎",
+        optGemini: "Google Gemini（智慧多模型備援 — 免費額度）",
+        optOpenai: "OpenAI GPT-4o-mini（需預付 API 儲值金）",
+        lblApiKey: "貼上您的 API Key",
+        getGeminiLink: "免費取得 Gemini Key ↗",
+        getOpenaiLink: "取得 OpenAI Key ↗",
+        phGeminiKey: "請貼上 Gemini API Key（AIza 開頭...）",
+        phOpenaiKey: "請貼上 OpenAI API Key（sk- 開頭...）",
+        guideGeminiTitle: "❓ 第一次使用？30 秒免費取得 Google Gemini API Key 教學",
+        guideGeminiSteps: "<li>點擊上方 <strong>免費取得 Gemini Key ↗</strong> 並登入您的 Google 帳號。</li><li>在 Google AI Studio 頁面點擊藍色 <strong>Create API key</strong> 按鈕（含免費額度）。</li><li>複製產生的金鑰（<code>AIza...</code> 開頭）並貼入上方輸入框即可。</li>",
+        guideOpenaiTitle: "❓ 第一次使用？如何取得 OpenAI (GPT) API Key",
+        guideOpenaiSteps: "<li>點擊上方 <strong>取得 OpenAI Key ↗</strong> 並登入 OpenAI 開發者後台。</li><li>確認 <strong>Settings → Billing</strong> 中已有預付 API 儲值金（與 ChatGPT Plus 月費分開計費）。</li><li>點擊 <strong>Create new secret key</strong>，複製金鑰（<code>sk-...</code> 開頭）並貼入上方。</li>",
+        lblRememberKey: "僅記憶於我的瀏覽器中（絕不會寫入匯出的 config.js）",
+        uploadTitle: "📄 匯入現有履歷（支援 PDF、Word .docx 或 .txt）",
+        uploadSub: "支援任何語言履歷 — AI 將自動提煉並翻譯成您勾選的多國語言版本。",
+        btnChooseFile: "📂 選擇 PDF / Word 檔案",
+        lblTargetLangs: "勾選要生成的作品集語系（勾選 1 種為單語網站；勾選 2 種以上前台自動出現語系切換鈕）",
+        lblTargetRole: "目標應徵職位 / 產業方向（選填）",
+        phTargetRole: "例如：資深產品經理 / 科技業專案總監",
+        lblRawNotes: "萃取出來的履歷文字 / 個人經歷筆記",
+        phRawNotes: "請點擊上方按鈕上傳 PDF / Word 履歷，或直接在此貼上您的履歷文字...",
+        statusReady: "準備就緒，可隨時一鍵生成單語或多國語言作品集。",
+        btnAiGen: "✨ AI 一鍵自動生成並填入所有勾選語系",
+        btnAiGenerating: "AI 生成中...",
+        badgeGlobal: "全域設定",
+        globalHeader: "產業主題色、大頭照與共用聯絡資訊",
+        lblChooseTheme: "選擇產業專屬配色主題（點擊色票立即預覽變色）",
+        themeName1: "深海軍藍 & 香檳金",
+        themeTag1: "金融投資、管理顧問與高階主管",
+        themeName2: "深石板灰 & 祖母綠",
+        themeTag2: "科技業、產品經理與 SaaS 新創",
+        themeName3: "皇家深藍 & 鈷藍色",
+        themeTag3: "軟體工程、數據分析與 IT 架構",
+        themeName4: "曜石黑 & 鉑金銀",
+        themeTag4: "UI/UX 設計、建築與極簡風格",
+        themeName5: "酒紅色 & 玫瑰金",
+        themeTag5: "品牌行銷、公關傳媒與精品時尚",
+        themeName6: "森林深綠 & 暖陶紅",
+        themeTag6: "醫療生技、ESG 永續與教育領域",
+        lblUploadPhoto: "上傳個人大頭照（JPG / PNG / WebP）",
+        hintPhoto: "瀏覽器本地自動裁切並壓縮為 240x240px — 無需外部圖床。",
+        lblPdfPhoto: "在匯出的 PDF 履歷上顯示大頭照（亞洲／歐洲求職建議勾選；美加英求職建議取消勾選）",
+        lblEmail: "電子信箱 Email",
+        lblPhone: "聯絡電話",
+        lblWebsite: "個人作品集 / 網站連結（選填）",
+        lblLinkedin: "LinkedIn 個人檔案網址（選填）",
+        lblDefaultLang: "訪客開啟網站時的預設顯示語系",
+        editingLangLabel: "📝 目前正在檢視／微調的履歷語系：",
+        optAddLang: "+ 新增其他語言版本",
+        btnRemoveLang: "刪除此語系",
+        badgeStep1: "步驟 1",
+        step1Header: "該語系基本資料與專業摘要",
+        lblName: "姓名（該語系顯示名稱）",
+        lblTitle: "專業職稱頭銜",
+        lblLocation: "所在城市 / 工作模式",
+        lblStatus: "求職狀態標籤",
+        lblSummary: "專業摘要 Executive Summary（顯示於 PDF 履歷頂部）",
+        badgeStep2: "步驟 2",
+        step2Header: "開場對話氣泡",
+        lblWelcome: "歡迎訊息（每行代表一則對話氣泡）",
+        hintBold: "提示：用 **兩個星號** 包住文字即可顯示為粗體強調。",
+        badgeStep3: "步驟 3",
+        step3Header: "面試官常見篩選問答腳本",
+        btnAddQa: "+ 新增問題",
+        badgeStep4: "步驟 4",
+        step4Header: "工作經歷（自動排版至單頁 PDF 履歷）",
+        btnAddExp: "+ 新增經歷",
+        badgeStep5: "步驟 5",
+        step5Header: "代表性專案與量化成效",
+        btnAddProj: "+ 新增專案",
+        badgeStep6: "步驟 6",
+        step6Header: "核心技能與學歷背景",
+        btnAddEdu: "+ 新增學歷",
+        lblSkills: "核心技能標籤（請用逗號分隔）",
+        repQaPrefix: "面試問答 #",
+        repRemove: "刪除",
+        repQuestionLabel: "問題按鈕文字",
+        repAnswerLabel: "回答內容（用 **文字** 顯示粗體）",
+        repShowProj: "顯示代表專案卡片",
+        repShowContact: "顯示聯絡按鈕卡片",
+        repRolePrefix: "工作經歷 #",
+        repJobTitle: "職位名稱",
+        repCompany: "公司 / 機構名稱",
+        repPeriod: "任職期間",
+        repHighlights: "核心工作成果與量化績效",
+        repProjPrefix: "代表專案 #",
+        repProjTitle: "專案名稱",
+        repRole: "擔任角色",
+        repMetric: "量化成效指標",
+        repSummary: "專案內容摘要",
+        repTags: "技能標籤（請用逗號分隔）",
+        repEduPrefix: "學歷背景 #",
+        repDegree: "學位 / 科系",
+        repSchool: "學校名稱",
+        repYear: "畢業年份",
+        toastSaved: "config.js 已成功覆蓋儲存！請重新整理 index.html 查看最新畫面。",
+        toastDownloaded: "config.js 已下載！請將它移入資料夾覆蓋原本的 config.js。",
+        toastReset: "已還原為乾淨預設範例！請記得點擊右上角「儲存並覆蓋 config.js」套用。",
+        toastPhoto: "大頭照已上傳並自動最佳化裁切！",
+        toastAiDone: "多語系 AI 生成完成！請檢視下方欄位並點擊右上角儲存。",
+        confirmReset: "確定要將所有欄位重設回乾淨的預設範例嗎？（重設後請點擊右上角「儲存並覆蓋 config.js」套用）"
+      },
+      "zh-CN": {
+        builderTitle: "ChatFolio MAX — AI 多语言可视化编辑器",
+        builderSub: "导入 PDF / Word 简历由 AI 自动生成多语言作品集，并直接覆盖保存 <code>config.js</code>。",
+        btnReset: "↺ 恢复默认示例",
+        btnSave: "💾 保存并覆盖 config.js",
+        badgeAi: "AI 智能助手",
+        aiCardTitle: "一键导入 PDF / Word 简历与多语言 AI 生成器",
+        aiPrivacyHint: "100% 纯浏览器运行 — 您的文件与 API Key 绝不经过任何第三方服务器",
+        lblProvider: "选择 AI 引擎",
+        optGemini: "Google Gemini（智能多模型容灾 — 免费额度）",
+        optOpenai: "OpenAI GPT-4o-mini（需预付 API 充值金）",
+        lblApiKey: "粘贴您的 API Key",
+        getGeminiLink: "免费获取 Gemini Key ↗",
+        getOpenaiLink: "获取 OpenAI Key ↗",
+        phGeminiKey: "请粘贴 Gemini API Key（AIza 开头...）",
+        phOpenaiKey: "请粘贴 OpenAI API Key（sk- 开头...）",
+        guideGeminiTitle: "❓ 第一次使用？30 秒免费获取 Google Gemini API Key 教程",
+        guideGeminiSteps: "<li>点击上方 <strong>免费获取 Gemini Key ↗</strong> 并登录您的 Google 账号。</li><li>在 Google AI Studio 页面点击蓝色 <strong>Create API key</strong> 按钮（含免费额度）。</li><li>复制生成的密钥（<code>AIza...</code> 开头）并粘贴到上方输入框即可。</li>",
+        guideOpenaiTitle: "❓ 第一次使用？如何获取 OpenAI (GPT) API Key",
+        guideOpenaiSteps: "<li>点击上方 <strong>获取 OpenAI Key ↗</strong> 并登录 OpenAI 开发者后台。</li><li>确认 <strong>Settings → Billing</strong> 中已有预付 API 充值金（与 ChatGPT Plus 月费分开计费）。</li><li>点击 <strong>Create new secret key</strong>，复制密钥（<code>sk-...</code> 开头）并粘贴到上方。</li>",
+        lblRememberKey: "仅记忆于我的浏览器中（绝不会写入导出的 config.js）",
+        uploadTitle: "📄 导入现有简历（支持 PDF、Word .docx 或 .txt）",
+        uploadSub: "支持任何语言简历 — AI 将自动提炼并翻译成您勾选的多语言版本。",
+        btnChooseFile: "📂 选择 PDF / Word 文件",
+        lblTargetLangs: "勾选要生成的作品集语言（勾选 1 种为单语网站；勾选 2 种以上前台自动出现语言切换按钮）",
+        lblTargetRole: "目标应聘职位 / 行业方向（选填）",
+        phTargetRole: "例如：资深产品经理 / 科技行业项目总监",
+        lblRawNotes: "提取出来的简历文本 / 个人经历笔记",
+        phRawNotes: "请点击上方按钮上传 PDF / Word 简历，或直接在此粘贴您的简历文本...",
+        statusReady: "准备就绪，可随时一键生成单语或多语言作品集。",
+        btnAiGen: "✨ AI 一键自动生成并填充所有勾选语言",
+        btnAiGenerating: "AI 生成中...",
+        badgeGlobal: "全局设置",
+        globalHeader: "行业主题色、头像与共用联系信息",
+        lblChooseTheme: "选择行业专属配色主题（点击色卡立即预览变色）",
+        themeName1: "深海军蓝 & 香槟金",
+        themeTag1: "金融投资、管理咨询与高管",
+        themeName2: "深石板灰 & 祖母绿",
+        themeTag2: "科技行业、产品经理与 SaaS 初创",
+        themeName3: "皇家深蓝 & 钴蓝色",
+        themeTag3: "软件工程、数据分析与 IT 架构",
+        themeName4: "曜石黑 & 铂金银",
+        themeTag4: "UI/UX 设计、建筑与极简风格",
+        themeName5: "酒红色 & 玫瑰金",
+        themeTag5: "品牌营销、公关传媒与精品时尚",
+        themeName6: "森林深绿 & 暖陶红",
+        themeTag6: "医疗生技、ESG 可持续与教育领域",
+        lblUploadPhoto: "上传个人头像（JPG / PNG / WebP）",
+        hintPhoto: "浏览器本地自动裁剪并压缩为 240x240px — 无需外部图床。",
+        lblPdfPhoto: "在导出的 PDF 简历上显示头像（亚洲／欧洲求职建议勾选；美加英求职建议取消勾选）",
+        lblEmail: "电子邮箱 Email",
+        lblPhone: "联系电话",
+        lblWebsite: "个人作品集 / 网站链接（选填）",
+        lblLinkedin: "LinkedIn 个人档案网址（选填）",
+        lblDefaultLang: "访客打开网站时的默认显示语言",
+        editingLangLabel: "📝 当前正在查看／微调的简历语言：",
+        optAddLang: "+ 新增其他语言版本",
+        btnRemoveLang: "删除此语言",
+        badgeStep1: "步骤 1",
+        step1Header: "该语言基本资料与专业摘要",
+        lblName: "姓名（该语言显示名称）",
+        lblTitle: "专业职称头衔",
+        lblLocation: "所在城市 / 工作模式",
+        lblStatus: "求职状态标签",
+        lblSummary: "专业摘要 Executive Summary（显示于 PDF 简历顶部）",
+        badgeStep2: "步骤 2",
+        step2Header: "开场对话气泡",
+        lblWelcome: "欢迎消息（每行代表一条对话气泡）",
+        hintBold: "提示：用 **两个星号** 包住文字即可显示为粗体强调。",
+        badgeStep3: "步骤 3",
+        step3Header: "面试官常见筛选问答脚本",
+        btnAddQa: "+ 新增问题",
+        badgeStep4: "步骤 4",
+        step4Header: "工作经历（自动排版至单页 PDF 简历）",
+        btnAddExp: "+ 新增经历",
+        badgeStep5: "步骤 5",
+        step5Header: "代表性项目与量化成效",
+        btnAddProj: "+ 新增项目",
+        badgeStep6: "步骤 6",
+        step6Header: "核心技能与学历背景",
+        btnAddEdu: "+ 新增学历",
+        lblSkills: "核心技能标签（请用逗号分隔）",
+        repQaPrefix: "面试问答 #",
+        repRemove: "删除",
+        repQuestionLabel: "问题按钮文字",
+        repAnswerLabel: "回答内容（用 **文字** 显示粗体）",
+        repShowProj: "显示代表项目卡片",
+        repShowContact: "显示联系按钮卡片",
+        repRolePrefix: "工作经历 #",
+        repJobTitle: "职位名称",
+        repCompany: "公司 / 机构名称",
+        repPeriod: "任职期间",
+        repHighlights: "核心工作成果与量化绩效",
+        repProjPrefix: "代表项目 #",
+        repProjTitle: "项目名称",
+        repRole: "担任角色",
+        repMetric: "量化成效指标",
+        repSummary: "项目内容摘要",
+        repTags: "技能标签（请用逗号分隔）",
+        repEduPrefix: "学历背景 #",
+        repDegree: "学位 / 专业",
+        repSchool: "学校名称",
+        repYear: "毕业年份",
+        toastSaved: "config.js 已成功覆盖保存！请刷新 index.html 查看最新画面。",
+        toastDownloaded: "config.js 已下载！请将其移入文件夹覆盖原本的 config.js。",
+        toastReset: "已还原为干净默认示例！请记得点击右上角「保存并覆盖 config.js」应用。",
+        toastPhoto: "头像已上传并自动优化裁剪！",
+        toastAiDone: "多语言 AI 生成完成！请检查下方字段并点击右上角保存。",
+        confirmReset: "确定要将所有字段重置回干净的默认示例吗？（重置后请点击右上角「保存并覆盖 config.js」应用）"
+      },
+      "ja": {
+        builderTitle: "ChatFolio MAX — AI多言語ビジュアルビルダー",
+        builderSub: "PDF・Word履歴書を読み込みAIで多言語ポートフォリオを自動生成し、<code>config.js</code> に上書き保存します。",
+        btnReset: "↺ 初期設定に戻す",
+        btnSave: "💾 保存して config.js を上書き",
+        badgeAi: "AI アシスタント",
+        aiCardTitle: "ワンクリック PDF / Word 履歴書インポート＆多言語AI生成",
+        aiPrivacyHint: "100%ブラウザ内で処理 — ファイルやAPIキーが外部サーバーに送信されることはありません",
+        lblProvider: "AIプロバイダー",
+        optGemini: "Google Gemini（自動フォールバック搭載 — 無料枠あり）",
+        optOpenai: "OpenAI GPT-4o-mini（APIクレジットの事前チャージが必要）",
+        lblApiKey: "APIキー",
+        getGeminiLink: "無料のGeminiキーを取得 ↗",
+        getOpenaiLink: "OpenAIキーを取得 ↗",
+        phGeminiKey: "Gemini APIキーを貼り付け（AIzaで始まる文字列...）",
+        phOpenaiKey: "OpenAI APIキーを貼り付け（sk-で始まる文字列...）",
+        guideGeminiTitle: "❓ 初めての方へ：Google Gemini APIキーを30秒で無料取得する手順",
+        guideGeminiSteps: "<li>上の <strong>無料のGeminiキーを取得 ↗</strong> をクリックし、Googleアカウントでログインします。</li><li>Google AI Studio で青い <strong>Create API key</strong> ボタンをクリックします（無料枠付き）。</li><li>生成されたキー（<code>AIza...</code>）をコピーして上の入力欄に貼り付けます。</li>",
+        guideOpenaiTitle: "❓ 初めての方へ：OpenAI (GPT) APIキーの取得手順",
+        guideOpenaiSteps: "<li>上の <strong>OpenAIキーを取得 ↗</strong> をクリックし、OpenAI Platform にログインします。</li><li><strong>Settings → Billing</strong> でAPIクレジットがチャージされていることを確認します（ChatGPT Plusとは別課金です）。</li><li><strong>Create new secret key</strong> を押し、キー（<code>sk-...</code>）をコピーして貼り付けます。</li>",
+        lblRememberKey: "ブラウザにキーを保存する（config.js には出力されません）",
+        uploadTitle: "📄 既存の履歴書をインポート（PDF、Word .docx、.txt 対応）",
+        uploadSub: "あらゆる言語の履歴書からAIが情報を抽出し、選択した複数言語へ自動翻訳・構成します。",
+        btnChooseFile: "📂 PDF / Word ファイルを選択",
+        lblTargetLangs: "生成するポートフォリオ言語（1つ選択で単一言語、2つ以上選択で訪問者用の言語切替ボタンが表示されます）",
+        lblTargetRole: "希望職種・ターゲット業界（任意）",
+        phTargetRole: "例：シニアプロダクトマネージャー / ITプロジェクトディレクター",
+        lblRawNotes: "抽出された履歴書テキスト / 職務経歴メモ",
+        phRawNotes: "上のボタンからPDF/Word履歴書をアップロードするか、ここに経歴テキストを貼り付けてください...",
+        statusReady: "準備完了。単一または多言語ポートフォリオを自動生成できます。",
+        btnAiGen: "✨ AIで選択した全言語を自動生成・入力",
+        btnAiGenerating: "AI生成中...",
+        badgeGlobal: "共通設定",
+        globalHeader: "カラーテーマ・プロフィール写真・共通連絡先",
+        lblChooseTheme: "業界別カラーテーマを選択（クリックで即時プレビュー）",
+        themeName1: "ネイビー & ゴールド",
+        themeTag1: "金融・コンサルティング・エグゼクティブ",
+        themeName2: "スレート & エメラルド",
+        themeTag2: "IT・プロダクトマネージャー・SaaS",
+        themeName3: "ロイヤル & コバルト",
+        themeTag3: "エンジニアリング・データ分析・IT基盤",
+        themeName4: "チャコール & シルバー",
+        themeTag4: "UI/UXデザイン・建築・ミニマル",
+        themeName5: "バーガンディ & ローズ",
+        themeTag5: "マーケティング・広報・ラグジュアリー",
+        themeName6: "フォレスト & テラコッタ",
+        themeTag6: "医療・ヘルスケア・ESG・教育",
+        lblUploadPhoto: "プロフィール写真をアップロード（JPG / PNG / WebP）",
+        hintPhoto: "ブラウザ内で自動的に正方形トリミング・圧縮（240x240px）されます。",
+        lblPdfPhoto: "出力するPDF履歴書に顔写真を表示する（日本・アジア・欧州向けはオン、北米・英国向けはオフ推奨）",
+        lblEmail: "メールアドレス",
+        lblPhone: "電話番号",
+        lblWebsite: "個人サイト / ポートフォリオURL（任意）",
+        lblLinkedin: "LinkedIn プロフィールURL（任意）",
+        lblDefaultLang: "訪問者が最初に開いた時のデフォルト言語",
+        editingLangLabel: "📝 現在編集中のポートフォリオ言語：",
+        optAddLang: "+ 言語バージョンを追加",
+        btnRemoveLang: "この言語を削除",
+        badgeStep1: "ステップ 1",
+        step1Header: "基本プロフィールと職務要約",
+        lblName: "氏名（選択中の言語での表記）",
+        lblTitle: "肩書き・職種名",
+        lblLocation: "所在地 / 勤務形態",
+        lblStatus: "ステータスバッジ",
+        lblSummary: "職務要約（PDF履歴書の上部に表示）",
+        badgeStep2: "ステップ 2",
+        step2Header: "オープニングチャットメッセージ",
+        lblWelcome: "ウェルカムメッセージ（1行につき1吹き出し）",
+        hintBold: "ヒント：**アスタリスク2つ** で囲むと太字になります。",
+        badgeStep3: "ステップ 3",
+        step3Header: "採用担当者向けQ&Aフロー",
+        btnAddQa: "+ 質問を追加",
+        badgeStep4: "ステップ 4",
+        step4Header: "職務経歴（PDF履歴書用）",
+        btnAddExp: "+ 職歴を追加",
+        badgeStep5: "ステップ 5",
+        step5Header: "主要プロジェクト・実績",
+        btnAddProj: "+ プロジェクトを追加",
+        badgeStep6: "ステップ 6",
+        step6Header: "コアスキル・学歴",
+        btnAddEdu: "+ 学歴を追加",
+        lblSkills: "コアスキル（カンマ区切り）",
+        repQaPrefix: "Q&A #",
+        repRemove: "削除",
+        repQuestionLabel: "質問ボタンのテキスト",
+        repAnswerLabel: "回答テキスト（**文字** で太字表示）",
+        repShowProj: "プロジェクトカードを表示",
+        repShowContact: "連絡先ボタンを表示",
+        repRolePrefix: "職務経歴 #",
+        repJobTitle: "職種・役職",
+        repCompany: "企業・組織名",
+        repPeriod: "在籍期間",
+        repHighlights: "主な業務内容と実績",
+        repProjPrefix: "プロジェクト #",
+        repProjTitle: "プロジェクト名",
+        repRole: "担当役割",
+        repMetric: "定量成果指標",
+        repSummary: "プロジェクト概要",
+        repTags: "タグ（カンマ区切り）",
+        repEduPrefix: "学歴 #",
+        repDegree: "学位・専攻",
+        repSchool: "学校名",
+        repYear: "卒業年",
+        toastSaved: "config.js を上書き保存しました！index.html を再読み込みして確認してください。",
+        toastDownloaded: "config.js をダウンロードしました！フォルダ内の古いファイルと置き換えてください。",
+        toastReset: "初期テンプレートにリセットしました！「保存して config.js を上書き」を押して適用してください。",
+        toastPhoto: "写真をアップロードし、自動最適化しました！",
+        toastAiDone: "多言語AI生成が完了しました！内容を確認して保存してください。",
+        confirmReset: "すべての入力内容を初期テンプレートに戻しますか？（その後「保存して config.js を上書き」を押して適用してください）"
+      },
+      "es": {
+        builderTitle: "ChatFolio MAX — Constructor Visual Multilingüe con IA",
+        builderSub: "Importa tu CV en PDF/Word para generar portafolios multilingües con IA y guarda sobre <code>config.js</code>.",
+        btnReset: "↺ Restaurar Valores",
+        btnSave: "💾 Guardar y Sobrescribir config.js",
+        badgeAi: "ASISTENTE IA",
+        aiCardTitle: "Importación de CV PDF / Word y Generador Multilingüe con IA",
+        aiPrivacyHint: "100% en tu navegador — tus archivos y clave API nunca salen de tu dispositivo",
+        lblProvider: "Proveedor de IA",
+        optGemini: "Google Gemini (Respaldo Automático — Plan Gratuito)",
+        optOpenai: "OpenAI GPT-4o-mini (Requiere Créditos Prepagados)",
+        lblApiKey: "Tu Clave API",
+        getGeminiLink: "Obtener Clave Gemini Gratis ↗",
+        getOpenaiLink: "Obtener Clave OpenAI ↗",
+        phGeminiKey: "Pega tu clave API de Gemini (empieza con AIza...)",
+        phOpenaiKey: "Pega tu clave API de OpenAI (empieza con sk-...)",
+        guideGeminiTitle: "❓ ¿Primera vez? Cómo obtener una clave API gratuita de Google Gemini en 30 segundos",
+        guideGeminiSteps: "<li>Haz clic en <strong>Obtener Clave Gemini Gratis ↗</strong> arriba e inicia sesión con tu cuenta de Google.</li><li>Haz clic en el botón azul <strong>Create API key</strong> en Google AI Studio.</li><li>Copia la clave generada (empieza con <code>AIza...</code>) y pégala arriba.</li>",
+        guideOpenaiTitle: "❓ ¿Primera vez? Cómo obtener una clave API de OpenAI (GPT)",
+        guideOpenaiSteps: "<li>Haz clic en <strong>Obtener Clave OpenAI ↗</strong> arriba e inicia sesión en OpenAI Platform.</li><li>Asegúrate de tener créditos prepagados en <strong>Settings → Billing</strong> (independiente de ChatGPT Plus).</li><li>Haz clic en <strong>Create new secret key</strong>, copia la clave (<code>sk-...</code>) y pégala arriba.</li>",
+        lblRememberKey: "Recordar clave solo en mi navegador (nunca se exporta a config.js)",
+        uploadTitle: "📄 Importar CV Existente (PDF, Word .docx o .txt)",
+        uploadSub: "Soporta cualquier idioma — la IA extrae, traduce y crea un selector de idiomas en vivo.",
+        btnChooseFile: "📂 Elegir Archivo PDF / Word",
+        lblTargetLangs: "Idiomas del Portafolio a Generar (Elige 1 para un solo idioma, o 2+ para selector en vivo)",
+        lblTargetRole: "Puesto Objetivo / Descripción del Rol (Opcional)",
+        phTargetRole: "ej. Senior Product Manager en FinTech / B2B SaaS",
+        lblRawNotes: "Texto Extraído del CV / Notas Profesionales",
+        phRawNotes: "Sube un archivo PDF/Word arriba o pega el texto de tu currículum aquí...",
+        statusReady: "Listo para generar tu portafolio en uno o varios idiomas.",
+        btnAiGen: "✨ Autogenerar y Rellenar Todos los Idiomas",
+        btnAiGenerating: "Generando...",
+        badgeGlobal: "GLOBAL",
+        globalHeader: "Tema de Color, Foto y Contacto Compartido",
+        lblChooseTheme: "Elige un Tema de Color por Industria (Haz clic para previsualizar)",
+        themeName1: "Azul Marino y Oro",
+        themeTag1: "Finanzas, Consultoría y Ejecutivos",
+        themeName2: "Pizarra y Esmeralda",
+        themeTag2: "Tecnología, Producto y SaaS",
+        themeName3: "Azul Real y Cobalto",
+        themeTag3: "Ingeniería, Datos e IT",
+        themeName4: "Carbón y Plata",
+        themeTag4: "Diseño, Arquitectura y Minimalismo",
+        themeName5: "Borgoña y Rosa",
+        themeTag5: "Marketing, Medios y Lujo",
+        themeName6: "Bosque y Terracota",
+        themeTag6: "Salud, ESG y Educación",
+        lblUploadPhoto: "Subir Foto de Perfil (JPG / PNG / WebP)",
+        hintPhoto: "Recortada y comprimida localmente (240x240px).",
+        lblPdfPhoto: "Incluir Foto en el CV PDF Exportado (Recomendado para UE/Asia; desmarcar para EE.UU./Reino Unido)",
+        lblEmail: "Correo Electrónico",
+        lblPhone: "Teléfono",
+        lblWebsite: "Sitio Web / Portafolio Personal (Opcional)",
+        lblLinkedin: "URL de LinkedIn (Opcional)",
+        lblDefaultLang: "Idioma Predeterminado para Visitantes",
+        editingLangLabel: "📝 Editando Idioma del Portafolio:",
+        optAddLang: "+ Añadir Versión de Idioma",
+        btnRemoveLang: "Eliminar Idioma",
+        badgeStep1: "PASO 1",
+        step1Header: "Perfil Localizado y Resumen Ejecutivo",
+        lblName: "Nombre Completo",
+        lblTitle: "Título Profesional",
+        lblLocation: "Ubicación / Modalidad",
+        lblStatus: "Etiqueta de Disponibilidad",
+        lblSummary: "Resumen Ejecutivo (Visible en CV PDF)",
+        badgeStep2: "PASO 2",
+        step2Header: "Mensajes de Bienvenida",
+        lblWelcome: "Mensajes Iniciales (Una burbuja por línea)",
+        hintBold: "Consejo: Usa **doble asterisco** para texto en negrita.",
+        badgeStep3: "PASO 3",
+        step3Header: "Preguntas y Respuestas para Reclutadores",
+        btnAddQa: "+ Añadir Pregunta",
+        badgeStep4: "PASO 4",
+        step4Header: "Experiencia Laboral (Para CV PDF)",
+        btnAddExp: "+ Añadir Puesto",
+        badgeStep5: "PASO 5",
+        step5Header: "Proyectos Destacados y Métricas",
+        btnAddProj: "+ Añadir Proyecto",
+        badgeStep6: "PASO 6",
+        step6Header: "Habilidades y Educación",
+        btnAddEdu: "+ Añadir Educación",
+        lblSkills: "Habilidades Clave (Separadas por comas)",
+        repQaPrefix: "Pregunta y Respuesta #",
+        repRemove: "Eliminar",
+        repQuestionLabel: "Texto del Botón de Pregunta",
+        repAnswerLabel: "Texto de Respuesta (**texto** para negrita)",
+        repShowProj: "Mostrar Tarjetas de Proyectos",
+        repShowContact: "Mostrar Botones de Contacto",
+        repRolePrefix: "Puesto #",
+        repJobTitle: "Cargo",
+        repCompany: "Empresa",
+        repPeriod: "Período",
+        repHighlights: "Logros Clave",
+        repProjPrefix: "Proyecto #",
+        repProjTitle: "Título del Proyecto",
+        repRole: "Rol",
+        repMetric: "Métrica de Impacto",
+        repSummary: "Resumen",
+        repTags: "Etiquetas (Separadas por comas)",
+        repEduPrefix: "Educación #",
+        repDegree: "Título / Grado",
+        repSchool: "Institución",
+        repYear: "Año",
+        toastSaved: "¡config.js guardado y sobrescrito! Actualiza index.html para ver los cambios.",
+        toastDownloaded: "¡config.js descargado! Reemplaza el archivo config.js antiguo en tu carpeta.",
+        toastReset: "¡Plantilla predeterminada restaurada! Haz clic en Guardar para aplicar.",
+        toastPhoto: "¡Foto subida y optimizada automáticamente!",
+        toastAiDone: "¡Generación multilingüe con IA completada! Revisa y guarda.",
+        confirmReset: "¿Restaurar todos los campos a la plantilla predeterminada?"
+      },
+      "de": {
+        builderTitle: "ChatFolio MAX — KI-Mehrsprachiger Visual Builder",
+        builderSub: "PDF-/Word-Lebenslauf importieren, mehrsprachiges Portfolio per KI generieren und <code>config.js</code> speichern.",
+        btnReset: "↺ Zurücksetzen",
+        btnSave: "💾 Speichern & config.js überschreiben",
+        badgeAi: "KI-ASSISTENT",
+        aiCardTitle: "1-Klick PDF / Word Import & Mehrsprachiger KI-Generator",
+        aiPrivacyHint: "100% browserbasiert — Ihre Dateien & API-Keys verlassen niemals Ihr Gerät",
+        lblProvider: "KI-Anbieter",
+        optGemini: "Google Gemini (Auto-Fallback — Kostenlos)",
+        optOpenai: "OpenAI GPT-4o-mini (Prepaid-API-Guthaben erforderlich)",
+        lblApiKey: "Ihr API-Key",
+        getGeminiLink: "Kostenlosen Gemini-Key holen ↗",
+        getOpenaiLink: "OpenAI-Key holen ↗",
+        phGeminiKey: "Gemini API-Key einfügen (beginnt mit AIza...)",
+        phOpenaiKey: "OpenAI API-Key einfügen (beginnt mit sk-...)",
+        guideGeminiTitle: "❓ Zum ersten Mal hier? Kostenlosen Google Gemini API-Key in 30 Sekunden erstellen",
+        guideGeminiSteps: "<li>Klicken Sie oben auf <strong>Kostenlosen Gemini-Key holen ↗</strong> und melden Sie sich mit Google an.</li><li>Klicken Sie in Google AI Studio auf den blauen Button <strong>Create API key</strong>.</li><li>Kopieren Sie den Key (beginnt mit <code>AIza...</code>) und fügen Sie ihn oben ein.</li>",
+        guideOpenaiTitle: "❓ Zum ersten Mal hier? OpenAI (GPT) API-Key erstellen",
+        guideOpenaiSteps: "<li>Klicken Sie oben auf <strong>OpenAI-Key holen ↗</strong> und melden Sie sich an.</li><li>Stellen Sie sicher, dass unter <strong>Settings → Billing</strong> Prepaid-Guthaben vorhanden ist.</li><li>Klicken Sie auf <strong>Create new secret key</strong>, kopieren Sie den Key (<code>sk-...</code>) und fügen Sie ihn ein.</li>",
+        lblRememberKey: "Key nur im Browser speichern (wird nie in config.js exportiert)",
+        uploadTitle: "📄 Vorhandenen Lebenslauf importieren (PDF, Word .docx oder .txt)",
+        uploadSub: "Unterstützt jede Sprache — die KI extrahiert und übersetzt in alle gewählten Sprachen.",
+        btnChooseFile: "📂 PDF / Word Datei wählen",
+        lblTargetLangs: "Zu generierende Portfolio-Sprachen (1 wählen für einsprachig, 2+ für Sprachumschalter)",
+        lblTargetRole: "Zielposition / Stellenbeschreibung (Optional)",
+        phTargetRole: "z.B. Senior Product Manager im Bereich FinTech / B2B SaaS",
+        lblRawNotes: "Extrahierter Lebenslauf-Text / Karrieredaten",
+        phRawNotes: "Laden Sie oben eine PDF-/Word-Datei hoch oder fügen Sie Ihren Lebenslauf-Text hier ein...",
+        statusReady: "Bereit zur Generierung Ihres ein- oder mehrsprachigen Portfolios.",
+        btnAiGen: "✨ Alle gewählten Sprachen automatisch generieren",
+        btnAiGenerating: "Wird generiert...",
+        badgeGlobal: "GLOBAL",
+        globalHeader: "Design-Theme, Profilfoto & Kontaktdaten",
+        lblChooseTheme: "Branchen-Farbtheme wählen (Klicken für Live-Vorschau)",
+        themeName1: "Marineblau & Gold",
+        themeTag1: "Finanzen, Beratung & Management",
+        themeName2: "Schiefer & Smaragd",
+        themeTag2: "Tech, Produktmanagement & SaaS",
+        themeName3: "Königsblau & Kobalt",
+        themeTag3: "Engineering, Daten & IT",
+        themeName4: "Anthrazit & Silber",
+        themeTag4: "Design, Architektur & Minimalismus",
+        themeName5: "Burgunder & Rosé",
+        themeTag5: "Marketing, Medien & Luxus",
+        themeName6: "Waldgrün & Terrakotta",
+        themeTag6: "Gesundheitswesen, ESG & Bildung",
+        lblUploadPhoto: "Profilfoto hochladen (JPG / PNG / WebP)",
+        hintPhoto: "Wird lokal zugeschnitten und komprimiert (240x240px).",
+        lblPdfPhoto: "Profilfoto im exportierten PDF-Lebenslauf anzeigen (Empfohlen für DACH/EU/Asien)",
+        lblEmail: "E-Mail-Adresse",
+        lblPhone: "Telefonnummer",
+        lblWebsite: "Persönliche Webseite / Portfolio URL (Optional)",
+        lblLinkedin: "LinkedIn-Profil URL (Optional)",
+        lblDefaultLang: "Standardsprache beim Öffnen des Portfolios",
+        editingLangLabel: "📝 Aktuell bearbeitete Portfolio-Sprache:",
+        optAddLang: "+ Sprachversion hinzufügen",
+        btnRemoveLang: "Sprache entfernen",
+        badgeStep1: "SCHRITT 1",
+        step1Header: "Profil & Zusammenfassung",
+        lblName: "Vollständiger Name",
+        lblTitle: "Berufsbezeichnung",
+        lblLocation: "Standort / Arbeitsmodell",
+        lblStatus: "Verfügbarkeits-Status",
+        lblSummary: "Management Summary (Für PDF-Lebenslauf)",
+        badgeStep2: "SCHRITT 2",
+        step2Header: "Begrüßungs-Chatblasen",
+        lblWelcome: "Willkommensnachrichten (Eine Blase pro Zeile)",
+        hintBold: "Tipp: **Doppelte Sternchen** für Fettschrift verwenden.",
+        badgeStep3: "SCHRITT 3",
+        step3Header: "Recruiter Q&A-Abläufe",
+        btnAddQa: "+ Frage hinzufügen",
+        badgeStep4: "SCHRITT 4",
+        step4Header: "Berufserfahrung (Für PDF-Lebenslauf)",
+        btnAddExp: "+ Position hinzufügen",
+        badgeStep5: "SCHRITT 5",
+        step5Header: "Ausgewählte Projekte & Kennzahlen",
+        btnAddProj: "+ Projekt hinzufügen",
+        badgeStep6: "SCHRITT 6",
+        step6Header: "Kernkompetenzen & Ausbildung",
+        btnAddEdu: "+ Ausbildung hinzufügen",
+        lblSkills: "Kernkompetenzen (Kommagetrennt)",
+        repQaPrefix: "Frage & Antwort #",
+        repRemove: "Entfernen",
+        repQuestionLabel: "Frage-Button-Text",
+        repAnswerLabel: "Antworttext (**Text** für Fettschrift)",
+        repShowProj: "Projektkarten anzeigen",
+        repShowContact: "Kontakt-Buttons anzeigen",
+        repRolePrefix: "Position #",
+        repJobTitle: "Jobtitel",
+        repCompany: "Unternehmen",
+        repPeriod: "Zeitraum",
+        repHighlights: "Wichtigste Erfolge",
+        repProjPrefix: "Projekt #",
+        repProjTitle: "Projekttitel",
+        repRole: "Rolle",
+        repMetric: "Erfolgskennzahl",
+        repSummary: "Zusammenfassung",
+        repTags: "Tags (Kommagetrennt)",
+        repEduPrefix: "Ausbildung #",
+        repDegree: "Abschluss",
+        repSchool: "Bildungseinrichtung",
+        repYear: "Jahr",
+        toastSaved: "config.js gespeichert & überschrieben! Aktualisieren Sie index.html.",
+        toastDownloaded: "config.js heruntergeladen! Ersetzen Sie die alte Datei in Ihrem Ordner.",
+        toastReset: "Standardvorlage wiederhergestellt! Klicken Sie auf Speichern.",
+        toastPhoto: "Foto hochgeladen & automatisch optimiert!",
+        toastAiDone: "Mehrsprachige KI-Generierung abgeschlossen! Bitte prüfen und speichern.",
+        confirmReset: "Alle Felder auf die Standardvorlage zurücksetzen?"
+      }
+    };
+
+    // Complete 6-Language Built-in Sample Library (Loaded on-demand via UI switcher or "+ Add Language")
+    const DEFAULT_6LANG_PACKS = {
+      "en": {
+        profile: {
+          name: "Alex Chen",
+          title: "Senior Product Manager & Digital Strategist",
+          location: "New York / Remote",
+          status: "Open to Strategic Roles",
+          summary: "Results-driven Product & Project Leader with 8+ years of experience scaling 0-to-1 digital platforms, streamlining cross-functional workflows, and driving measurable revenue growth."
+        },
+        welcomeMessages: [
+          "Hi there! Welcome to my interactive portfolio.",
+          "Click any question below to quickly review my work history, key achievements, availability, or export my traditional PDF resume."
+        ],
+        qaFlows: [
+          {
+            id: "core-expertise",
+            question: "What is your core expertise & biggest career achievement?",
+            answer: "I specialize in **0-to-1 product strategy** and **cross-functional execution**. My proudest achievement was leading an enterprise platform overhaul across 12 regional portals—aligning engineering and design teams to lift conversion rates by **42%** while cutting delivery cycles by 30%.",
+            showProjects: false,
+            showContactCard: false,
+            followUps: ["work-history", "featured-projects", "availability"]
+          },
+          {
+            id: "work-history",
+            question: "Can you walk me through your recent work experience?",
+            answer: "Over the past 8 years, I've progressed from Digital Planner to Lead Product Manager, shipping high-traffic B2B and B2C platforms. You can view my full chronological timeline in the **Export PDF** resume, or explore my flagship project outcomes next.",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["core-expertise", "availability"]
+          },
+          {
+            id: "featured-projects",
+            question: "What measurable business impact have you delivered?",
+            answer: "Here are flagship initiatives I led from concept to launch, along with verified KPI outcomes:",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["availability", "work-history"]
+          },
+          {
+            id: "availability",
+            question: "What roles are you targeting & how can we connect?",
+            answer: "I am open to **Senior PM, Strategy Lead, or Advisory roles** (Hybrid or Remote) and can start within **2–4 weeks**. Feel free to reach out directly via email, phone, or LinkedIn below.",
+            showProjects: false,
+            showContactCard: true,
+            followUps: ["core-expertise", "featured-projects"]
+          }
+        ],
+        experience: [
+          {
+            role: "Lead Product Manager",
+            company: "Apex Digital Solutions",
+            period: "2023 – Present",
+            highlights: "Led a 14-person cross-functional squad; increased checkout conversion by 42% and reduced manual ops reporting by 65% via workflow automation."
+          },
+          {
+            role: "Senior Digital Project Manager",
+            company: "Nexus Interactive Group",
+            period: "2020 – 2023",
+            highlights: "Delivered 10+ enterprise web platforms on schedule and under budget; standardized Agile sprint rituals across 3 product lines."
+          }
+        ],
+        projects: [
+          {
+            title: "Enterprise Digital Platform Overhaul",
+            role: "Lead Product Manager",
+            period: "2024 – 2026",
+            metric: "+42% Conversion Rate",
+            summary: "Spearheaded full-stack UX architecture redesign and modular design system rollout across 12 regional portals.",
+            tags: ["Product Strategy", "UX Architecture", "Agile"]
+          },
+          {
+            title: "Real-Time Operations & Analytics Hub",
+            role: "Senior Project Lead",
+            period: "2022 – 2024",
+            metric: "-65% Manual Reporting Time",
+            summary: "Unified multi-source operational data into an executive dashboard with automated anomaly alerts.",
+            tags: ["Data Visualization", "Automation", "SOP"]
+          }
+        ],
+        education: [
+          { degree: "M.S. in Information Management", school: "National University", year: "2018" }
+        ],
+        skills: ["Product Strategy & Roadmapping", "Agile / Scrum Leadership", "UI/UX Prototyping & Design Systems", "Workflow Automation & Analytics", "Stakeholder Alignment"]
+      },
+      "zh-TW": {
+        profile: {
+          name: "陳亞歷 Alex Chen",
+          title: "資深產品經理暨數位轉型策略總監",
+          location: "台北 / 遠端協作",
+          status: "開放高階管理與策略職缺",
+          summary: "具備 8 年以上跨國數位平台從 0 到 1 商業化與產品規劃經驗，擅長整合 UI/UX 設計與系統架構、建立標準化作業流程，並透過數據驅動實現可量化的營收成長。"
+        },
+        welcomeMessages: [
+          "您好！歡迎來到我的互動式數位履歷與作品集。",
+          "請點選下方您感興趣的面試問題，快速瀏覽我的核心專長、代表專案成果，或直接匯出傳統單頁 PDF 履歷。"
+        ],
+        qaFlows: [
+          {
+            id: "core-expertise",
+            question: "您的核心專業領域與最具代表性的職涯成就是什麼？",
+            answer: "我專精於 **0 到 1 產品商業化策略** 與 **跨部門敏捷執行**。最具代表性的成就是主導 12 個區域企業入口網站的架構重整，協調研發與設計團隊，成功將轉換率提升 **42%**，並縮短 30% 專案交付週期。",
+            showProjects: false,
+            showContactCard: false,
+            followUps: ["work-history", "featured-projects", "availability"]
+          },
+          {
+            id: "work-history",
+            question: "能否簡述您近年的工作經歷與管理規模？",
+            answer: "過去 8 年間，我從數位產品企劃晉升至產品管理負責人，主導多項高流量 B2B 與 B2C 平台專案。您可以點擊右上角 **匯出 PDF 履歷** 檢視完整時間軸，或繼續瀏覽我的旗艦專案數據。",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["core-expertise", "availability"]
+          },
+          {
+            id: "featured-projects",
+            question: "您過去為企業帶來哪些可量化的商業成效？",
+            answer: "以下是我從概念規劃到正式上線主導的代表性專案與實際 KPI 成果：",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["availability", "work-history"]
+          },
+          {
+            id: "availability",
+            question: "您目前期望的職位方向為何？如何與您聯繫？",
+            answer: "目前開放 **資深產品經理、專案總監或企業數位轉型顧問**（混合辦公或遠端皆可），錄取後可於 **2 至 4 週內** 到職。歡迎直接透過下方信箱、電話或 LinkedIn 與我聯繫。",
+            showProjects: false,
+            showContactCard: true,
+            followUps: ["core-expertise", "featured-projects"]
+          }
+        ],
+        experience: [
+          {
+            role: "產品管理負責人 Lead Product Manager",
+            company: "Apex 數位解決方案股份有限公司",
+            period: "2023 – 至今",
+            highlights: "帶領 14 人跨職能產品團隊；重構結帳流程使轉換率提升 42%，並導入自動化數據報表減少 65% 人工營運工時。"
+          },
+          {
+            role: "資深數位專案經理 Senior Digital PM",
+            company: "Nexus 互動科技集團",
+            period: "2020 – 2023",
+            highlights: "如期如質交付 10 個以上大型企業級網站平台，並為 3 條核心產品線建立標準化 Agile 敏捷開發流程。"
+          }
+        ],
+        projects: [
+          {
+            title: "企業級數位平台全架構重整",
+            role: "產品管理負責人",
+            period: "2024 – 2026",
+            metric: "轉換率提升 +42%",
+            summary: "主導全端 UX 資訊架構重新設計與模組化設計系統導入，涵蓋 12 個區域服務入口網站。",
+            tags: ["產品策略", "UX 資訊架構", "Agile 敏捷開發"]
+          },
+          {
+            title: "即時營運監控與數據分析中樞",
+            role: "資深專案負責人",
+            period: "2022 – 2024",
+            metric: "人工報表工時減少 -65%",
+            summary: "整合多來源營運數據至高階決策儀表板，並建置異常指標自動預警機制。",
+            tags: ["數據視覺化", "流程自動化", "SOP 標準化"]
+          }
+        ],
+        education: [
+          { degree: "資訊管理學系 碩士", school: "國立大學", year: "2018" }
+        ],
+        skills: ["產品策略與路線圖規劃", "Agile / Scrum 團隊領導", "UI/UX 原型設計與設計系統", "工作流自動化與數據分析", "跨部門利害關係人溝通"]
+      },
+      "zh-CN": {
+        profile: {
+          name: "陈亚历 Alex Chen",
+          title: "资深产品经理暨数字化转型策略总监",
+          location: "上海 / 远程协作",
+          status: "开放高级管理与策略职位",
+          summary: "具备 8 年以上跨国数字平台从 0 到 1 商业化与产品规划经验，擅长整合 UI/UX 设计与系统架构、建立标准化作业流程，并通过数据驱动实现可量化的营收增长。"
+        },
+        welcomeMessages: [
+          "您好！欢迎来到我的交互式数字简历与作品集。",
+          "请点击下方您感兴趣的面试问题，快速浏览我的核心专长、代表项目成果，或直接导出传统单页 PDF 简历。"
+        ],
+        qaFlows: [
+          {
+            id: "core-expertise",
+            question: "您的核心专业领域与最具代表性的职业成就是什么？",
+            answer: "我专精于 **0 到 1 产品商业化策略** 与 **跨部门敏捷执行**。最具代表性的成就是主导 12 个区域企业门户网站的架构重构，协调研发与设计团队，成功将转化率提升 **42%**，并缩短 30% 项目交付周期。",
+            showProjects: false,
+            showContactCard: false,
+            followUps: ["work-history", "featured-projects", "availability"]
+          },
+          {
+            id: "work-history",
+            question: "能否简述您近年的工作经历与管理规模？",
+            answer: "过去 8 年间，我从数字产品策划晋升至产品管理负责人，主导多项高流量 B2B 与 B2C 平台项目。您可以点击右上角 **导出 PDF 简历** 查看完整时间轴，或继续浏览我的旗舰项目数据。",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["core-expertise", "availability"]
+          },
+          {
+            id: "featured-projects",
+            question: "您过去为企业带来哪些可量化的商业成效？",
+            answer: "以下是我从概念规划到正式上线主导的代表性项目与实际 KPI 成果：",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["availability", "work-history"]
+          },
+          {
+            id: "availability",
+            question: "您目前期望的职位方向为何？如何与您联系？",
+            answer: "目前开放 **资深产品经理、项目总监或企业数字化转型顾问**（混合办公或远程皆可），录用后可于 **2 至 4 周内** 到岗。欢迎直接通过下方邮箱、电话或 LinkedIn 与我联系。",
+            showProjects: false,
+            showContactCard: true,
+            followUps: ["core-expertise", "featured-projects"]
+          }
+        ],
+        experience: [
+          {
+            role: "产品管理负责人 Lead Product Manager",
+            company: "Apex 数字解决方案有限公司",
+            period: "2023 – 至今",
+            highlights: "带领 14 人跨职能产品团队；重构结账流程使转化率提升 42%，并引入自动化数据报表减少 65% 人工运营工时。"
+          },
+          {
+            role: "资深数字项目经理 Senior Digital PM",
+            company: "Nexus 互动科技集团",
+            period: "2020 – 2023",
+            highlights: "如期如质交付 10 个以上大型企业级网站平台，并为 3 条核心产品线建立标准化 Agile 敏捷开发流程。"
+          }
+        ],
+        projects: [
+          {
+            title: "企业级数字平台全架构重构",
+            role: "产品管理负责人",
+            period: "2024 – 2026",
+            metric: "转化率提升 +42%",
+            summary: "主导全栈 UX 信息架构重新设计与模块化设计系统落地，涵盖 12 个区域服务门户网站。",
+            tags: ["产品策略", "UX 信息架构", "Agile 敏捷开发"]
+          },
+          {
+            title: "实时运营监控与数据分析中枢",
+            role: "资深项目负责人",
+            period: "2022 – 2024",
+            metric: "人工报表工时减少 -65%",
+            summary: "整合多来源运营数据至高层决策仪表板，并搭建异常指标自动预警机制。",
+            tags: ["数据可视化", "流程自动化", "SOP 标准化"]
+          }
+        ],
+        education: [
+          { degree: "信息管理学系 硕士", school: "国立大学", year: "2018" }
+        ],
+        skills: ["产品策略与路线图规划", "Agile / Scrum 团队领导", "UI/UX 原型设计与设计系统", "工作流自动化与数据分析", "跨部门利益相关方沟通"]
+      },
+      "ja": {
+        profile: {
+          name: "アレックス・チェン (Alex Chen)",
+          title: "シニアプロダクトマネージャー / デジタル戦略リード",
+          location: "東京 / フルリモート対応可",
+          status: "戦略・マネジメント職を募集中",
+          summary: "0→1の新規デジタルプラットフォーム立ち上げとグロース推進において8年以上の経験を有します。UI/UX設計とシステム要件の橋渡し、業務プロセスの標準化を通じて定量的な事業成長を牽引してきました。"
+        },
+        welcomeMessages: [
+          "はじめまして！インタラクティブ・ポートフォリオへようこそ。",
+          "下の質問ボタンをクリックすると、職務経歴や主要プロジェクトの成果、稼働可能時期をご確認いただけます。右上のボタンからPDF職務経歴書の出力も可能です。"
+        ],
+        qaFlows: [
+          {
+            id: "core-expertise",
+            question: "コアとなる専門領域と最大のキャリア実績を教えてください。",
+            answer: "**0→1のプロダクト戦略立案** と **部門横断のプロジェクト推進** を専門としています。12地域の企業ポータル基盤刷新を主導し、開発・デザインチームを統括することでコンバージョン率を **42%向上** させ、開発リードタイムを30%短縮しました。",
+            showProjects: false,
+            showContactCard: false,
+            followUps: ["work-history", "featured-projects", "availability"]
+          },
+          {
+            id: "work-history",
+            question: "直近の職務経歴とマネジメント経験について教えてください。",
+            answer: "過去8年間、デジタルプランナーからプロダクト管理責任者へとキャリアを重ね、大規模B2B・B2Cプラットフォームを牽引してきました。右上の **PDF履歴書出力** から時系列の経歴をご覧いただけます。",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["core-expertise", "availability"]
+          },
+          {
+            id: "featured-projects",
+            question: "これまでどのような定量的ビジネス成果を創出しましたか？",
+            answer: "企画構想からリリースまで一貫して主導した主要プロジェクトとKPI実績は以下の通りです：",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["availability", "work-history"]
+          },
+          {
+            id: "availability",
+            question: "希望するポジションと連絡方法を教えてください。",
+            answer: "**シニアPM、プロジェクトディレクター、またはDX推進アドバイザー**（ハイブリッド・リモート可）のポジションを探しており、内定後 **2〜4週間以内** に参画可能です。下記よりお気軽にご連絡ください。",
+            showProjects: false,
+            showContactCard: true,
+            followUps: ["core-expertise", "featured-projects"]
+          }
+        ],
+        experience: [
+          {
+            role: "リードプロダクトマネージャー",
+            company: "Apex Digital Solutions株式会社",
+            period: "2023年 – 現在",
+            highlights: "14名の部門横断スクワッドを統括。決済フロー刷新によりCVRを42%改善し、レポート業務自動化により運用工数を65%削減しました。"
+          },
+          {
+            role: "シニアデジタルプロジェクトマネージャー",
+            company: "Nexus Interactive Group",
+            period: "2020年 – 2023年",
+            highlights: "10件以上のエンタープライズ向けWeb基盤を予算内・納期通りに完遂し、3つの主力プロダクトラインにアジャイル開発プロセスを定着させました。"
+          }
+        ],
+        projects: [
+          {
+            title: "エンタープライズデジタル基盤の全面刷新",
+            role: "リードプロダクトマネージャー",
+            period: "2024年 – 2026年",
+            metric: "コンバージョン率 +42% 改善",
+            summary: "12地域のポータルサイトにおけるUX情報設計の再構築とモジュラーデザインシステムの導入を主導。",
+            tags: ["プロダクト戦略", "UXアーキテクチャ", "アジャイル開発"]
+          },
+          {
+            title: "リアルタイム業務監視・分析ダッシュボード構築",
+            role: "シニアプロジェクトリード",
+            period: "2022年 – 2024年",
+            metric: "手動レポート作成時間 -65% 削減",
+            summary: "複数ソースの業務データを統合した経営ダッシュボードと異常検知アラート基盤を構築。",
+            tags: ["データ可視化", "業務自動化", "SOP標準化"]
+          }
+        ],
+        education: [
+          { degree: "情報管理学修士", school: "国立大学", year: "2018年" }
+        ],
+        skills: ["プロダクト戦略・ロードマップ策定", "Agile / Scrum チーム統括", "UI/UXプロトタイピング・デザインシステム", "業務自動化・データ分析", "ステークホルダー折衝"]
+      },
+      "es": {
+        profile: {
+          name: "Alex Chen",
+          title: "Gerente Senior de Producto y Estratega Digital",
+          location: "Madrid / Remoto",
+          status: "Abierto a Roles Estratégicos",
+          summary: "Líder de Producto y Proyectos con más de 8 años de experiencia escalando plataformas digitales de 0 a 1, optimizando flujos multifuncionales e impulsando el crecimiento medible de ingresos."
+        },
+        welcomeMessages: [
+          "¡Hola! Bienvenido a mi portafolio interactivo.",
+          "Haz clic en cualquier pregunta a continuación para revisar mi trayectoria, logros clave, disponibilidad o exportar mi CV en PDF."
+        ],
+        qaFlows: [
+          {
+            id: "core-expertise",
+            question: "¿Cuál es tu especialidad principal y mayor logro profesional?",
+            answer: "Me especializo en **estrategia de producto de 0 a 1** y **ejecución multifuncional**. Lideré el rediseño de una plataforma empresarial en 12 portales regionales, logrando aumentar la tasa de conversión en un **42%** y reduciendo los ciclos de entrega en un 30%.",
+            showProjects: false,
+            showContactCard: false,
+            followUps: ["work-history", "featured-projects", "availability"]
+          },
+          {
+            id: "work-history",
+            question: "¿Puedes resumir tu experiencia laboral reciente?",
+            answer: "Durante los últimos 8 años he evolucionado desde Planificador Digital hasta Líder de Producto, lanzando plataformas B2B y B2C de alto tráfico. Puedes descargar mi cronología completa en **Exportar PDF**.",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["core-expertise", "availability"]
+          },
+          {
+            id: "featured-projects",
+            question: "¿Qué impacto empresarial medible has generado?",
+            answer: "Estas son las iniciativas principales que lideré desde el concepto hasta el lanzamiento con sus resultados verificados:",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["availability", "work-history"]
+          },
+          {
+            id: "availability",
+            question: "¿Qué roles buscas y cómo podemos conectar?",
+            answer: "Estoy abierto a roles de **Senior PM, Líder de Estrategia o Consultoría** (Híbrido o Remoto) con disponibilidad en **2 a 4 semanas**. Contáctame directamente por correo, teléfono o LinkedIn.",
+            showProjects: false,
+            showContactCard: true,
+            followUps: ["core-expertise", "featured-projects"]
+          }
+        ],
+        experience: [
+          {
+            role: "Líder de Gestión de Producto",
+            company: "Apex Digital Solutions",
+            period: "2023 – Presente",
+            highlights: "Lideré un equipo multifuncional de 14 personas; aumenté la conversión de pago en un 42% y reduje los reportes manuales en un 65%."
+          },
+          {
+            role: "Gerente Senior de Proyectos Digitales",
+            company: "Nexus Interactive Group",
+            period: "2020 – 2023",
+            highlights: "Entregué más de 10 plataformas web empresariales en tiempo y presupuesto, estandarizando metodologías Agile en 3 líneas de producto."
+          }
+        ],
+        projects: [
+          {
+            title: "Renovación Integral de Plataforma Empresarial",
+            role: "Líder de Producto",
+            period: "2024 – 2026",
+            metric: "+42% Tasa de Conversión",
+            summary: "Dirigí el rediseño de arquitectura UX full-stack y el sistema de diseño modular en 12 portales regionales.",
+            tags: ["Estrategia de Producto", "Arquitectura UX", "Agile"]
+          },
+          {
+            title: "Centro de Operaciones y Analítica en Tiempo Real",
+            role: "Líder Senior de Proyecto",
+            period: "2022 – 2024",
+            metric: "-65% Tiempo de Reporte Manual",
+            summary: "Unifiqué datos operativos de múltiples fuentes en un panel ejecutivo con alertas automatizadas.",
+            tags: ["Visualización de Datos", "Automatización", "SOP"]
+          }
+        ],
+        education: [
+          { degree: "Máster en Gestión de la Información", school: "Universidad Nacional", year: "2018" }
+        ],
+        skills: ["Estrategia y Roadmap de Producto", "Liderazgo Agile / Scrum", "Prototipado UI/UX y Sistemas de Diseño", "Automatización y Analítica", "Alineación de Stakeholders"]
+      },
+      "de": {
+        profile: {
+          name: "Alex Chen",
+          title: "Senior Product Manager & Digitalstratege",
+          location: "Berlin / Remote",
+          status: "Offen für strategische Führungsrollen",
+          summary: "Ergebnisorientierter Produkt- und Projektleiter mit über 8 Jahren Erfahrung in der Skalierung digitaler 0-zu-1-Plattformen, der Optimierung funktionsübergreifender Prozesse und messbarem Umsatzwachstum."
+        },
+        welcomeMessages: [
+          "Hallo! Willkommen in meinem interaktiven Portfolio.",
+          "Klicken Sie unten auf eine Frage, um meinen Werdegang, Projekterfolge und Verfügbarkeit einzusehen oder meinen Lebenslauf als PDF zu exportieren."
+        ],
+        qaFlows: [
+          {
+            id: "core-expertise",
+            question: "Was sind Ihre Kernkompetenzen und Ihr größter Karriereerfolg?",
+            answer: "Ich bin spezialisiert auf **0-zu-1-Produktstrategie** und **funktionsübergreifende Umsetzung**. Mein größter Erfolg war die Neugestaltung einer Unternehmensplattform über 12 Regionalportale hinweg – dadurch stieg die Conversion-Rate um **42%** bei 30% kürzeren Lieferzyklen.",
+            showProjects: false,
+            showContactCard: false,
+            followUps: ["work-history", "featured-projects", "availability"]
+          },
+          {
+            id: "work-history",
+            question: "Können Sie mir einen Überblick über Ihre Berufserfahrung geben?",
+            answer: "In den letzten 8 Jahren habe ich mich vom Digital Planner zum Lead Product Manager entwickelt und hochfrequentierte B2B- und B2C-Plattformen verantwortet. Den vollständigen Lebenslauf finden Sie unter **PDF Exportieren**.",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["core-expertise", "availability"]
+          },
+          {
+            id: "featured-projects",
+            question: "Welche messbaren Geschäftsergebnisse haben Sie erzielt?",
+            answer: "Hier sind ausgewählte Schlüsselprojekte, die ich von der Konzeption bis zum Launch geleitet habe:",
+            showProjects: true,
+            showContactCard: false,
+            followUps: ["availability", "work-history"]
+          },
+          {
+            id: "availability",
+            question: "Welche Positionen suchen Sie und wie kann man Sie erreichen?",
+            answer: "Ich bin offen für Positionen als **Senior PM, Strategy Lead oder Berater** (Hybrid oder Remote) und innerhalb von **2–4 Wochen** verfügbar. Kontaktieren Sie mich gerne direkt per E-Mail, Telefon oder LinkedIn.",
+            showProjects: false,
+            showContactCard: true,
+            followUps: ["core-expertise", "featured-projects"]
+          }
+        ],
+        experience: [
+          {
+            role: "Lead Product Manager",
+            company: "Apex Digital Solutions",
+            period: "2023 – Heute",
+            highlights: "Leitung eines 14-köpfigen Teams; Steigerung der Checkout-Conversion um 42% und Reduzierung manueller Reportings um 65% durch Automatisierung."
+          },
+          {
+            role: "Senior Digital Project Manager",
+            company: "Nexus Interactive Group",
+            period: "2020 – 2023",
+            highlights: "Termingerechte und budgettreue Umsetzung von über 10 Enterprise-Webplattformen; Standardisierung agiler Sprint-Prozesse über 3 Produktlinien."
+          }
+        ],
+        projects: [
+          {
+            title: "Enterprise-Plattform-Relaunch",
+            role: "Lead Product Manager",
+            period: "2024 – 2026",
+            metric: "+42% Conversion-Rate",
+            summary: "Leitung des Full-Stack-UX-Redesigns und Rollout eines modularen Design-Systems über 12 Regionalportale.",
+            tags: ["Produktstrategie", "UX-Architektur", "Agile"]
+          },
+          {
+            title: "Echtzeit-Operations- & Analytics-Hub",
+            role: "Senior Project Lead",
+            period: "2022 – 2024",
+            metric: "-65% Manueller Reporting-Aufwand",
+            summary: "Konsolidierung operativer Datenquellen in einem Executive-Dashboard mit automatisierten Anomalie-Warnungen.",
+            tags: ["Datenvisualisierung", "Automatisierung", "SOP"]
+          }
+        ],
+        education: [
+          { degree: "M.Sc. in Informationsmanagement", school: "Nationale Universität", year: "2018" }
+        ],
+        skills: ["Produktstrategie & Roadmapping", "Agile / Scrum Führung", "UI/UX Prototyping & Design-Systeme", "Workflow-Automatisierung & Analytics", "Stakeholder-Management"]
+      }
+    };
+
+    function createSingleLangDefault(langCode) {
+      const code = DEFAULT_6LANG_PACKS[langCode] ? langCode : "en";
+      return {
+        theme: "navy-gold",
+        defaultLang: code,
+        sharedProfile: {
+          avatar: "https://api.dicebear.com/7.x/notionists/svg?seed=Alex&backgroundColor=f4efe6",
+          showPhotoInPdf: false,
+          email: "alex.chen@example.com",
+          phone: "+1-555-019-2834",
+          website: "https://alexchen-demo.netlify.app",
+          linkedin: "https://linkedin.com/in/alexchen-demo"
+        },
+        languages: {
+          [code]: JSON.parse(JSON.stringify(DEFAULT_6LANG_PACKS[code]))
+        }
+      };
+    }
+
+    let currentUILang = localStorage.getItem("chatfolio_ui_lang") || "en";
+    let isUsingDefaultTemplate = false;
+
+    function markUserEdited() {
+      isUsingDefaultTemplate = false;
+    }
+
+    function normalizeConfig(raw) {
+      if (!raw) {
+        isUsingDefaultTemplate = true;
+        return createSingleLangDefault(currentUILang);
+      }
+      if (raw.languages && raw.sharedProfile) {
+        if (raw.sharedProfile.email === "alex.chen@example.com" && Object.keys(raw.languages).length === 1) {
+          isUsingDefaultTemplate = true;
+        }
+        return JSON.parse(JSON.stringify(raw));
+      }
+      const singlePack = {
+        profile: {
+          name: raw.profile?.name || "",
+          title: raw.profile?.title || "",
+          location: raw.profile?.location || "",
+          status: raw.profile?.status || "",
+          summary: raw.profile?.summary || ""
+        },
+        welcomeMessages: raw.welcomeMessages || [],
+        qaFlows: raw.qaFlows || [],
+        experience: raw.experience || [],
+        projects: raw.projects || [],
+        education: raw.education || [],
+        skills: raw.skills || []
+      };
+      return {
+        theme: raw.profile?.theme || "navy-gold",
+        defaultLang: "en",
+        sharedProfile: {
+          avatar: raw.profile?.avatar || "https://api.dicebear.com/7.x/notionists/svg?seed=Alex&backgroundColor=f4efe6",
+          showPhotoInPdf: Boolean(raw.profile?.showPhotoInPdf),
+          email: raw.profile?.email || "",
+          phone: raw.profile?.phone || "",
+          website: raw.profile?.website || "",
+          linkedin: raw.profile?.linkedin || ""
+        },
+        languages: { "en": singlePack }
+      };
+    }
+
+    let state = typeof SITE_CONFIG !== "undefined" ? normalizeConfig(SITE_CONFIG) : normalizeConfig(null);
+    if (isUsingDefaultTemplate) {
+      state = createSingleLangDefault(currentUILang);
+    }
+    let activeEditLang = Object.keys(state.languages)[0] || "en";
+
+    function t(key) {
+      const dict = I18N_BUILDER[currentUILang] || I18N_BUILDER["en"];
+      return dict[key] || I18N_BUILDER["en"][key] || key;
+    }
 
     function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 3800);
+      const toastEl = document.getElementById("toast");
+      toastEl.textContent = msg;
+      toastEl.style.display = "block";
+      setTimeout(() => { toastEl.style.display = "none"; }, 3800);
     }
 
     function escapeAttr(str) {
       return String(str || "").replace(/"/g, "&quot;");
     }
 
-    // Immediate Click-to-Preview Theme Switcher
+    // Syncs UI language AND switches the clean single-language sample if still on default template
+    function changeUILang(lang) {
+      currentUILang = I18N_BUILDER[lang] ? lang : "en";
+      localStorage.setItem("chatfolio_ui_lang", currentUILang);
+      document.getElementById("ui-lang-select").value = currentUILang;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        el.innerHTML = t(key);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        el.placeholder = t(key);
+      });
+
+      document.getElementById("ai-status-text").textContent = t("statusReady");
+      updateProviderUI();
+
+      if (isUsingDefaultTemplate) {
+        const preservedTheme = state.theme;
+        state = createSingleLangDefault(currentUILang);
+        state.theme = preservedTheme;
+        activeEditLang = Object.keys(state.languages)[0];
+        renderAll();
+      } else {
+        renderQaList();
+        renderExpList();
+        renderProjectList();
+        renderEduList();
+      }
+    }
+
     function selectTheme(themeId) {
-      state.profile.theme = themeId;
+      state.theme = themeId;
       document.documentElement.setAttribute("data-theme", themeId);
       document.querySelectorAll(".theme-card").forEach(card => {
         card.classList.toggle("active", card.dataset.themeId === themeId);
@@ -704,24 +1943,16 @@
 
       if (provider === "gemini") {
         link.href = "https://aistudio.google.com/apikey";
-        link.textContent = "Get Free Gemini Key ↗";
-        input.placeholder = "Paste your Gemini API key (starts with AIza...)";
-        guideTitle.textContent = "❓ First time? How to get a free Google Gemini API key in 30 seconds";
-        guideSteps.innerHTML = `
-          <li>Click <strong>Get Free Gemini Key ↗</strong> above and sign in with your Google account.</li>
-          <li>Click the blue <strong>Create API key</strong> button in Google AI Studio (free tier included).</li>
-          <li>Copy the generated key (starts with <code>AIza...</code>) and paste it into the box above.</li>
-        `;
+        link.textContent = t("getGeminiLink");
+        input.placeholder = t("phGeminiKey");
+        guideTitle.textContent = t("guideGeminiTitle");
+        guideSteps.innerHTML = t("guideGeminiSteps");
       } else {
         link.href = "https://platform.openai.com/api-keys";
-        link.textContent = "Get OpenAI Key ↗";
-        input.placeholder = "Paste your OpenAI API key (starts with sk-...)";
-        guideTitle.textContent = "❓ First time? How to get an OpenAI (GPT) API key";
-        guideSteps.innerHTML = `
-          <li>Click <strong>Get OpenAI Key ↗</strong> above and sign in to the OpenAI Platform.</li>
-          <li>Ensure you have prepaid API credits under <strong>Settings → Billing</strong> (separate from ChatGPT Plus).</li>
-          <li>Click <strong>Create new secret key</strong>, copy the key (starts with <code>sk-...</code>), and paste it above.</li>
-        `;
+        link.textContent = t("getOpenaiLink");
+        input.placeholder = t("phOpenaiKey");
+        guideTitle.textContent = t("guideOpenaiTitle");
+        guideSteps.innerHTML = t("guideOpenaiSteps");
       }
     }
 
@@ -742,7 +1973,6 @@
       const savedProvider = localStorage.getItem("chatfolio_ai_provider");
       if (savedProvider) {
         document.getElementById("ai-provider").value = savedProvider;
-        updateProviderUI();
       }
       if (savedKey) {
         document.getElementById("ai-api-key").value = savedKey;
@@ -755,7 +1985,7 @@
 
       const statusText = document.getElementById("ai-status-text");
       const notesBox = document.getElementById("ai-raw-notes");
-      statusText.textContent = `Reading "${file.name}" locally in your browser...`;
+      statusText.textContent = `Reading "${file.name}"...`;
 
       try {
         const ext = file.name.split(".").pop().toLowerCase();
@@ -788,30 +2018,217 @@
         }
 
         notesBox.value = extractedText.trim();
-        statusText.textContent = `Loaded "${file.name}"! Click 'Auto-Generate & Fill All Fields' to process with AI.`;
-        showToast(`Extracted text from ${file.name}!`);
+        statusText.textContent = `Loaded "${file.name}"!`;
+        showToast(`Loaded: ${file.name}`);
       } catch (err) {
         console.error(err);
-        statusText.textContent = "File Error: " + err.message;
+        statusText.textContent = err.message;
         alert(err.message);
       } finally {
         event.target.value = "";
       }
     }
 
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    function isTransientError(msg) {
+      const lower = String(msg || "").toLowerCase();
+      return (
+        lower.includes("high demand") ||
+        lower.includes("overloaded") ||
+        lower.includes("unavailable") ||
+        lower.includes("503") ||
+        lower.includes("429") ||
+        lower.includes("rate limit") ||
+        lower.includes("timeout") ||
+        lower.includes("failed to fetch")
+      );
+    }
+
+    async function callAiForSingleLanguage({ provider, apiKey, langCode, targetRole, rawNotes, includeContact, onRetryStatus }) {
+      const targetLangName = LANG_LABELS[langCode] || langCode;
+
+      const contactRule = includeContact
+        ? `6. CONTACT EXTRACTION: Extract shared contact details into "sharedContact" (email, phone, website, linkedin); put personal/portfolio URLs in "website" and only linkedin.com URLs in "linkedin"; leave "" if not found.`
+        : `6. CONTACT EXTRACTION: Return empty strings in "sharedContact".`;
+
+      const systemPrompt = `You are an elite executive career strategist, certified bilingual HR translator, and localization specialist.
+Convert the user's raw resume text into a structured JSON object localized exclusively into "${langCode}" (${targetLangName}).
+
+CRITICAL ACCURACY & LOCALIZATION RULES (STRICTLY ENFORCE):
+1. CALENDAR CONVERSION: Convert any Republic of China (ROC / 民國) years (e.g., "103年" -> "2014", "115年" -> "2026") and Japanese Imperial years (e.g., "令和5年" -> "2023") into standard Gregorian (AD) years across all non-Chinese/non-Japanese outputs. Never output raw ROC numbers like "103" in English, Spanish, or German.
+2. NO GUESSING OR SLASH ALTERNATIVES: For universities, organizations, companies, and awards, provide ONE single authoritative official or standard translation. NEVER output uncertain slash alternatives (e.g., NEVER write "University A / University B" or "(Equivalent)").
+3. PRESERVE PROPER NOUNS & TECH TERMS: Keep all existing English brand names, client names, financial platforms, certifications, and tech stacks verbatim in their original English spelling (e.g., "Topstep", "TradingView", "SONY", "TSMC", "UI/UX", "SOP", "LINE", "APP", "Pine Script") regardless of target language.
+4. NO OVER-SUMMARIZATION: In "experience[].highlights", preserve ALL specific achievements, named enterprise clients, project deliverables, and quantified KPI metrics from the source resume. Do not omit key accomplishments to save space.
+5. NATIVE REGISTER & TONE:
+   - "en" / "de" / "es": Use strong executive action verbs (e.g., "Spearheaded", "Architected", "Scaled") and natural business phrasing.
+   - "ja": Use polite, professional Japanese business register (です・ます調) appropriate for a Shokumu-keirekisho (職務経歴書).
+   - "zh-TW" / "zh-CN": Use accurate regional HR terminology (Traditional Chinese for Taiwan/HK, Simplified Chinese for Mainland China).
+${contactRule}
+
+Return ONLY valid JSON with this exact schema (no markdown fences):
+{
+  "sharedContact": {
+    "email": "",
+    "phone": "",
+    "website": "",
+    "linkedin": ""
+  },
+  "pack": {
+    "profile": {
+      "name": "Localized Full Name",
+      "title": "Localized Professional Title",
+      "location": "Localized City / Remote",
+      "status": "Localized Availability Status"
+    },
+    "summary": "2-3 sentence high-impact executive summary",
+    "welcomeMessages": ["Short greeting bubble 1", "Short guiding bubble 2"],
+    "qaFlows": [
+      {
+        "id": "q1",
+        "question": "Recruiter screening question 1",
+        "answer": "Concise, persuasive answer using **bold** for key metrics",
+        "showProjects": false,
+        "showContactCard": false
+      },
+      {
+        "id": "q2",
+        "question": "Recruiter screening question 2 about key projects",
+        "answer": "Introductory sentence to project cards",
+        "showProjects": true,
+        "showContactCard": false
+      },
+      {
+        "id": "q3",
+        "question": "Recruiter screening question 3 about working style or leadership",
+        "answer": "Concise answer using **bold** highlights",
+        "showProjects": false,
+        "showContactCard": false
+      },
+      {
+        "id": "q4",
+        "question": "Question about availability and how to connect",
+        "answer": "Clear availability statement inviting direct contact",
+        "showProjects": false,
+        "showContactCard": true
+      }
+    ],
+    "experience": [
+      { "role": "Job Title", "company": "Company Name", "period": "YYYY - YYYY", "highlights": "Comprehensive quantified impact summary preserving all key facts" }
+    ],
+    "projects": [
+      { "title": "Project Name", "role": "Role", "period": "YYYY", "metric": "+XX% Key Metric", "summary": "1-2 sentence outcome", "tags": ["Skill1", "Skill2"] }
+    ],
+    "skills": ["Skill 1", "Skill 2", "Skill 3", "Skill 4", "Skill 5"],
+    "education": [
+      { "degree": "Degree Name", "school": "Single Official Institution Name", "year": "YYYY" }
+    ]
+  }
+}`;
+
+      const userPrompt = `Target Language: ${langCode} (${targetLangName})\nTarget Role: ${targetRole || "Not specified (infer best fit)"}\n\nRaw Resume Content:\n${rawNotes}`;
+
+      if (provider === "gemini") {
+        const geminiModels = [
+          "gemini-3.5-flash-lite",
+          "gemini-2.5-flash",
+          "gemini-2.5-flash-lite"
+        ];
+        let lastError = null;
+
+        for (let mIdx = 0; mIdx < geminiModels.length; mIdx++) {
+          const modelName = geminiModels[mIdx];
+          for (let attempt = 1; attempt <= 2; attempt++) {
+            try {
+              const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+              const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] }],
+                  generationConfig: { responseMimeType: "application/json", temperature: 0.2 }
+                })
+              });
+              const data = await res.json();
+              if (!res.ok) {
+                throw new Error(data.error?.message || `HTTP ${res.status}`);
+              }
+              const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+              const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+              return JSON.parse(cleaned);
+            } catch (err) {
+              lastError = err;
+              if (!isTransientError(err.message)) {
+                throw err;
+              }
+              if (onRetryStatus) {
+                onRetryStatus(targetLangName, modelName, attempt);
+              }
+              await sleep(1600 * attempt);
+            }
+          }
+        }
+        throw lastError || new Error("All Gemini models are temporarily busy.");
+      } else {
+        let lastError = null;
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          try {
+            const res = await fetch("https://api.openai.com/v1/chat/completions", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${apiKey}`
+              },
+              body: JSON.stringify({
+                model: "gpt-4o-mini",
+                temperature: 0.2,
+                response_format: { type: "json_object" },
+                messages: [
+                  { role: "system", content: systemPrompt },
+                  { role: "user", content: userPrompt }
+                ]
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.error?.message || `HTTP ${res.status}`);
+            }
+            const rawText = data.choices?.[0]?.message?.content || "";
+            const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+            return JSON.parse(cleaned);
+          } catch (err) {
+            lastError = err;
+            if (!isTransientError(err.message)) {
+              throw err;
+            }
+            if (onRetryStatus) {
+              onRetryStatus(targetLangName, "gpt-4o-mini", attempt);
+            }
+            await sleep(1800 * attempt);
+          }
+        }
+        throw lastError;
+      }
+    }
+
     async function generateWithAI() {
       const provider = document.getElementById("ai-provider").value;
       const apiKey = document.getElementById("ai-api-key").value.trim();
-      const outputLang = document.getElementById("ai-output-lang").value;
       const targetRole = document.getElementById("ai-target-role").value.trim();
       const rawNotes = document.getElementById("ai-raw-notes").value.trim();
 
+      const selectedLangs = Array.from(document.querySelectorAll("#target-langs-box input:checked")).map(cb => cb.value);
+
       if (!apiKey) {
-        alert("Please paste your Google Gemini or OpenAI API key first (expand the guide above if you need one).");
+        alert(t("lblApiKey") + "!");
         return;
       }
       if (!rawNotes) {
-        alert("Please upload a PDF/Word resume or paste your career notes first.");
+        alert(t("lblRawNotes") + "!");
+        return;
+      }
+      if (selectedLangs.length === 0) {
+        alert(t("lblTargetLangs"));
         return;
       }
 
@@ -819,143 +2236,78 @@
 
       const btn = document.getElementById("ai-generate-btn");
       const statusText = document.getElementById("ai-status-text");
+      const progressWrap = document.getElementById("ai-progress-wrap");
+      const progressBar = document.getElementById("ai-progress-bar");
+
       btn.disabled = true;
-      btn.textContent = "Generating...";
-      statusText.textContent = "AI is extracting, translating, and structuring your portfolio...";
+      progressWrap.style.display = "block";
+      progressBar.style.width = "8%";
 
-      const langInstruction = outputLang === "english"
-        ? "CRITICAL: Translate and localize ALL generated fields (name romanization if applicable, title, location, summary, welcomeMessages, qaFlows, experience, projects, skills, education) into natural, polished executive English, regardless of the input resume language."
-        : "CRITICAL: Keep ALL generated fields in the primary language of the input resume.";
-
-      const systemPrompt = `You are an elite executive career strategist. Convert the user's raw resume text into a structured JSON object for an interactive portfolio website and single-page PDF resume.
-${langInstruction}
-Extract any personal contact details found in the text (name, location, email, phone, website, linkedin); put personal/portfolio URLs in "website" and only linkedin.com URLs in "linkedin"; leave empty string "" if not found.
-Return ONLY valid JSON with this exact schema (no markdown fences):
-{
-  "name": "Full Name if found, else empty string",
-  "title": "Refined Professional Title",
-  "location": "City / Remote if found, else empty string",
-  "email": "Email if found, else empty string",
-  "phone": "Phone if found, else empty string",
-  "website": "Personal portfolio/website URL if found, else empty string",
-  "linkedin": "LinkedIn URL if found, else empty string",
-  "summary": "2-3 sentence high-impact executive summary",
-  "welcomeMessages": ["Short greeting bubble 1", "Short guiding bubble 2"],
-  "qaFlows": [
-    {
-      "id": "q1",
-      "question": "Recruiter screening question 1",
-      "answer": "Concise, persuasive answer using **bold** for key metrics",
-      "showProjects": false,
-      "showContactCard": false
-    },
-    {
-      "id": "q2",
-      "question": "Recruiter screening question 2 about key projects",
-      "answer": "Introductory sentence to project cards",
-      "showProjects": true,
-      "showContactCard": false
-    },
-    {
-      "id": "q3",
-      "question": "Recruiter screening question 3 about working style or leadership",
-      "answer": "Concise answer using **bold** highlights",
-      "showProjects": false,
-      "showContactCard": false
-    },
-    {
-      "id": "q4",
-      "question": "Question about availability and how to connect",
-      "answer": "Clear availability statement inviting direct contact",
-      "showProjects": false,
-      "showContactCard": true
-    }
-  ],
-  "experience": [
-    { "role": "Job Title", "company": "Company Name", "period": "YYYY - YYYY", "highlights": "Quantified impact bullet summary" }
-  ],
-  "projects": [
-    { "title": "Project Name", "role": "Role", "period": "YYYY", "metric": "+XX% Key Metric", "summary": "1-2 sentence outcome", "tags": ["Skill1", "Skill2"] }
-  ],
-  "skills": ["Skill 1", "Skill 2", "Skill 3", "Skill 4", "Skill 5"],
-  "education": [
-    { "degree": "Degree Name", "school": "Institution", "year": "YYYY" }
-  ]
-}`;
-
-      const userPrompt = `Target Role: ${targetRole || "Not specified (infer best fit)"}\n\nRaw Resume Content:\n${rawNotes}`;
+      const newLangPacks = {};
 
       try {
-        let rawJsonText = "";
+        for (let i = 0; i < selectedLangs.length; i++) {
+          const code = selectedLangs[i];
+          const langName = LANG_LABELS[code] || code;
+          const stepLabel = `(${i + 1}/${selectedLangs.length}) ${langName}`;
 
-        if (provider === "gemini") {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
+          btn.textContent = `${t("btnAiGenerating")} ${stepLabel}`;
+          statusText.textContent = `⏳ ${stepLabel} — AI is extracting & localizing...`;
+
+          const result = await callAiForSingleLanguage({
+            provider,
+            apiKey,
+            langCode: code,
+            targetRole,
+            rawNotes,
+            includeContact: i === 0,
+            onRetryStatus: (lName, modelUsed, attempt) => {
+              statusText.textContent = `🔄 ${lName}: Server busy on ${modelUsed}, switching backup node (retry #${attempt})...`;
+            }
           });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error?.message || "Gemini API request failed");
-          rawJsonText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        } else {
-          const res = await fetch("https://api.openai.com/v1/chat/completions", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${apiKey}`
+
+          if (i === 0 && result.sharedContact) {
+            state.sharedProfile.email = result.sharedContact.email || "";
+            state.sharedProfile.phone = result.sharedContact.phone || "";
+            state.sharedProfile.website = result.sharedContact.website || "";
+            state.sharedProfile.linkedin = result.sharedContact.linkedin || "";
+          }
+
+          const pack = result.pack || {};
+          newLangPacks[code] = {
+            profile: {
+              name: pack.profile?.name || "",
+              title: pack.profile?.title || "",
+              location: pack.profile?.location || "",
+              status: pack.profile?.status || "",
+              summary: pack.summary || pack.profile?.summary || ""
             },
-            body: JSON.stringify({
-              model: "gpt-4o-mini",
-              response_format: { type: "json_object" },
-              messages: [
-                { role: "system", content: systemPrompt },
-                { role: "user", content: userPrompt }
-              ]
-            })
-          });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error?.message || "OpenAI API request failed");
-          rawJsonText = data.choices?.[0]?.message?.content || "";
+            welcomeMessages: Array.isArray(pack.welcomeMessages) ? pack.welcomeMessages : [],
+            qaFlows: Array.isArray(pack.qaFlows) ? pack.qaFlows : [],
+            experience: Array.isArray(pack.experience) ? pack.experience : [],
+            projects: Array.isArray(pack.projects) ? pack.projects : [],
+            education: Array.isArray(pack.education) ? pack.education : [],
+            skills: Array.isArray(pack.skills) ? pack.skills : []
+          };
+
+          const pct = Math.round(((i + 1) / selectedLangs.length) * 100);
+          progressBar.style.width = `${pct}%`;
+
+          if (i < selectedLangs.length - 1) {
+            await sleep(450);
+          }
         }
 
-        const cleanedJson = rawJsonText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-        const generated = JSON.parse(cleanedJson);
-
-        syncStaticFields();
-        if (generated.name) state.profile.name = generated.name;
-        if (generated.title) state.profile.title = generated.title;
-        if (generated.location) state.profile.location = generated.location;
-        if (generated.email) state.profile.email = generated.email;
-        if (generated.phone) state.profile.phone = generated.phone;
-        if (generated.website) state.profile.website = generated.website;
-        if (generated.linkedin) state.profile.linkedin = generated.linkedin;
-        if (generated.summary) state.profile.summary = generated.summary;
-        if (Array.isArray(generated.welcomeMessages) && generated.welcomeMessages.length) {
-          state.welcomeMessages = generated.welcomeMessages;
-        }
-        if (Array.isArray(generated.qaFlows) && generated.qaFlows.length) {
-          state.qaFlows = generated.qaFlows;
-        }
-        if (Array.isArray(generated.experience) && generated.experience.length) {
-          state.experience = generated.experience;
-        }
-        if (Array.isArray(generated.projects) && generated.projects.length) {
-          state.projects = generated.projects;
-        }
-        if (Array.isArray(generated.skills) && generated.skills.length) {
-          state.skills = generated.skills;
-        }
-        if (Array.isArray(generated.education) && generated.education.length) {
-          state.education = generated.education;
+        if (Object.keys(newLangPacks).length > 0) {
+          isUsingDefaultTemplate = false;
+          state.languages = newLangPacks;
+          activeEditLang = Object.keys(newLangPacks)[0];
+          state.defaultLang = activeEditLang;
         }
 
         renderAll();
-        statusText.textContent = "All fields populated! Review below and click 'Save & Overwrite config.js'.";
-        showToast("AI generation complete! Review your fields and click Save.");
+        statusText.textContent = t("toastAiDone");
+        showToast(t("toastAiDone"));
       } catch (err) {
         console.error(err);
         let friendlyMsg = err.message;
@@ -963,10 +2315,14 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
           friendlyMsg = "Your OpenAI account has $0 API credits (ChatGPT Plus does not include API usage). Please add credits in OpenAI Billing, OR switch the AI Provider above to 'Google Gemini' to use it for free!";
         }
         statusText.textContent = "Error: " + friendlyMsg;
-        alert("AI Generation Notice:\n\n" + friendlyMsg);
+        alert("AI Notice:\n\n" + friendlyMsg);
       } finally {
         btn.disabled = false;
-        btn.textContent = "✨ Auto-Generate & Fill All Fields";
+        btn.textContent = t("btnAiGen");
+        setTimeout(() => {
+          progressWrap.style.display = "none";
+          progressBar.style.width = "0%";
+        }, 1200);
       }
     }
 
@@ -989,31 +2345,89 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
           ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
 
           const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.85);
-          state.profile.avatar = compressedDataUrl;
+          state.sharedProfile.avatar = compressedDataUrl;
           document.getElementById("avatar-preview").src = compressedDataUrl;
-          showToast("Photo uploaded & auto-optimized!");
+          markUserEdited();
+          showToast(t("toastPhoto"));
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    function renderLanguageControls() {
+      const codes = Object.keys(state.languages);
+      if (!codes.includes(activeEditLang)) activeEditLang = codes[0];
+
+      document.getElementById("lang-tabs-list").innerHTML = codes.map(code => `
+        <button type="button" class="lang-tab-btn ${code === activeEditLang ? "active" : ""}" onclick="switchEditLanguage('${code}')">
+          ${LANG_LABELS[code] || code}
+        </button>
+      `).join("");
+
+      const defSelect = document.getElementById("default-visitor-lang");
+      defSelect.innerHTML = codes.map(code => `<option value="${code}">${LANG_LABELS[code] || code}</option>`).join("");
+      if (!codes.includes(state.defaultLang)) state.defaultLang = codes[0];
+      defSelect.value = state.defaultLang;
+
+      document.getElementById("remove-lang-btn").style.display = codes.length > 1 ? "inline-block" : "none";
+    }
+
+    function switchEditLanguage(code) {
+      syncCurrentLanguageFields();
+      activeEditLang = code;
+      renderAll();
+    }
+
+    function addNewLanguageTab(code) {
+      if (!code) return;
+      document.getElementById("add-lang-select").value = "";
+      if (state.languages[code]) {
+        switchEditLanguage(code);
+        return;
+      }
+      syncCurrentLanguageFields();
+      markUserEdited();
+      state.languages[code] = DEFAULT_6LANG_PACKS[code]
+        ? JSON.parse(JSON.stringify(DEFAULT_6LANG_PACKS[code]))
+        : JSON.parse(JSON.stringify(state.languages[activeEditLang]));
+      activeEditLang = code;
+      renderAll();
+    }
+
+    function removeCurrentLanguageTab() {
+      const codes = Object.keys(state.languages);
+      if (codes.length <= 1) return;
+      markUserEdited();
+      delete state.languages[activeEditLang];
+      activeEditLang = Object.keys(state.languages)[0];
+      renderAll();
+    }
+
+    function getCurrentPack() {
+      return state.languages[activeEditLang];
+    }
+
     function renderAll() {
-      selectTheme(state.profile.theme || "navy-gold");
-      document.getElementById("avatar-preview").src = state.profile.avatar || "";
+      renderLanguageControls();
+      selectTheme(state.theme || "navy-gold");
+
+      document.getElementById("avatar-preview").src = state.sharedProfile.avatar || "";
       document.getElementById("avatar-file").value = "";
-      document.getElementById("prof-show-pdf-photo").checked = Boolean(state.profile.showPhotoInPdf);
-      document.getElementById("prof-name").value = state.profile.name || "";
-      document.getElementById("prof-title").value = state.profile.title || "";
-      document.getElementById("prof-location").value = state.profile.location || "";
-      document.getElementById("prof-status").value = state.profile.status || "";
-      document.getElementById("prof-email").value = state.profile.email || "";
-      document.getElementById("prof-phone").value = state.profile.phone || "";
-      document.getElementById("prof-website").value = state.profile.website || "";
-      document.getElementById("prof-linkedin").value = state.profile.linkedin || "";
-      document.getElementById("prof-summary").value = state.profile.summary || "";
-      document.getElementById("welcome-messages").value = (state.welcomeMessages || []).join("\n");
-      document.getElementById("skills-input").value = (state.skills || []).join(", ");
+      document.getElementById("prof-show-pdf-photo").checked = Boolean(state.sharedProfile.showPhotoInPdf);
+      document.getElementById("prof-email").value = state.sharedProfile.email || "";
+      document.getElementById("prof-phone").value = state.sharedProfile.phone || "";
+      document.getElementById("prof-website").value = state.sharedProfile.website || "";
+      document.getElementById("prof-linkedin").value = state.sharedProfile.linkedin || "";
+
+      const pack = getCurrentPack();
+      document.getElementById("prof-name").value = pack.profile.name || "";
+      document.getElementById("prof-title").value = pack.profile.title || "";
+      document.getElementById("prof-location").value = pack.profile.location || "";
+      document.getElementById("prof-status").value = pack.profile.status || "";
+      document.getElementById("prof-summary").value = pack.profile.summary || "";
+      document.getElementById("welcome-messages").value = (pack.welcomeMessages || []).join("\n");
+      document.getElementById("skills-input").value = (pack.skills || []).join(", ");
 
       renderQaList();
       renderExpList();
@@ -1022,126 +2436,137 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
     }
 
     function renderQaList() {
-      document.getElementById("qa-container").innerHTML = state.qaFlows.map((item, idx) => `
+      const pack = getCurrentPack();
+      document.getElementById("qa-container").innerHTML = pack.qaFlows.map((item, idx) => `
         <div class="repeater-item">
           <div class="repeater-head">
-            <span>Q&amp;A #${idx + 1}</span>
-            ${state.qaFlows.length > 1 ? `<button type="button" class="btn btn-danger" onclick="removeQa(${idx})">Remove</button>` : ""}
+            <span>${t("repQaPrefix")}${idx + 1}</span>
+            ${pack.qaFlows.length > 1 ? `<button type="button" class="btn btn-danger" onclick="removeQa(${idx})">${t("repRemove")}</button>` : ""}
           </div>
           <div class="form-group">
-            <label>Question Button Text</label>
-            <input type="text" value="${escapeAttr(item.question)}" onchange="state.qaFlows[${idx}].question = this.value" />
+            <label>${t("repQuestionLabel")}</label>
+            <input type="text" value="${escapeAttr(item.question)}" onchange="getCurrentPack().qaFlows[${idx}].question = this.value; markUserEdited();" />
           </div>
           <div class="form-group">
-            <label>Answer Text (**text** for bold)</label>
-            <textarea onchange="state.qaFlows[${idx}].answer = this.value">${item.answer || ""}</textarea>
+            <label>${t("repAnswerLabel")}</label>
+            <textarea onchange="getCurrentPack().qaFlows[${idx}].answer = this.value; markUserEdited();">${item.answer || ""}</textarea>
           </div>
           <div class="checkbox-row">
-            <label class="checkbox-label"><input type="checkbox" ${item.showProjects ? "checked" : ""} onchange="state.qaFlows[${idx}].showProjects = this.checked" /> Show Project Cards</label>
-            <label class="checkbox-label"><input type="checkbox" ${item.showContactCard ? "checked" : ""} onchange="state.qaFlows[${idx}].showContactCard = this.checked" /> Show Contact Buttons</label>
+            <label class="checkbox-label"><input type="checkbox" ${item.showProjects ? "checked" : ""} onchange="getCurrentPack().qaFlows[${idx}].showProjects = this.checked; markUserEdited();" /> ${t("repShowProj")}</label>
+            <label class="checkbox-label"><input type="checkbox" ${item.showContactCard ? "checked" : ""} onchange="getCurrentPack().qaFlows[${idx}].showContactCard = this.checked; markUserEdited();" /> ${t("repShowContact")}</label>
           </div>
         </div>
       `).join("");
     }
     function addQaItem() {
-      syncStaticFields();
-      state.qaFlows.push({ id: "q-" + Date.now(), question: "New Question?", answer: "Your answer here.", showProjects: false, showContactCard: false, followUps: [] });
+      syncCurrentLanguageFields();
+      markUserEdited();
+      getCurrentPack().qaFlows.push({ id: "q-" + Date.now(), question: "New Question?", answer: "Your answer here.", showProjects: false, showContactCard: false, followUps: [] });
       renderQaList();
     }
-    function removeQa(idx) { syncStaticFields(); state.qaFlows.splice(idx, 1); renderQaList(); }
+    function removeQa(idx) { syncCurrentLanguageFields(); markUserEdited(); getCurrentPack().qaFlows.splice(idx, 1); renderQaList(); }
 
     function renderExpList() {
-      document.getElementById("exp-container").innerHTML = state.experience.map((exp, idx) => `
+      const pack = getCurrentPack();
+      document.getElementById("exp-container").innerHTML = pack.experience.map((exp, idx) => `
         <div class="repeater-item">
           <div class="repeater-head">
-            <span>Role #${idx + 1}</span>
-            <button type="button" class="btn btn-danger" onclick="removeExp(${idx})">Remove</button>
+            <span>${t("repRolePrefix")}${idx + 1}</span>
+            <button type="button" class="btn btn-danger" onclick="removeExp(${idx})">${t("repRemove")}</button>
           </div>
           <div class="grid-2">
-            <div class="form-group"><label>Job Title</label><input type="text" value="${escapeAttr(exp.role)}" onchange="state.experience[${idx}].role = this.value" /></div>
-            <div class="form-group"><label>Company Name</label><input type="text" value="${escapeAttr(exp.company)}" onchange="state.experience[${idx}].company = this.value" /></div>
-            <div class="form-group"><label>Period</label><input type="text" value="${escapeAttr(exp.period)}" onchange="state.experience[${idx}].period = this.value" /></div>
+            <div class="form-group"><label>${t("repJobTitle")}</label><input type="text" value="${escapeAttr(exp.role)}" onchange="getCurrentPack().experience[${idx}].role = this.value; markUserEdited();" /></div>
+            <div class="form-group"><label>${t("repCompany")}</label><input type="text" value="${escapeAttr(exp.company)}" onchange="getCurrentPack().experience[${idx}].company = this.value; markUserEdited();" /></div>
+            <div class="form-group"><label>${t("repPeriod")}</label><input type="text" value="${escapeAttr(exp.period)}" onchange="getCurrentPack().experience[${idx}].period = this.value; markUserEdited();" /></div>
           </div>
-          <div class="form-group"><label>Key Achievements</label><textarea onchange="state.experience[${idx}].highlights = this.value">${exp.highlights || ""}</textarea></div>
+          <div class="form-group" style="margin-top:14px;"><label>${t("repHighlights")}</label><textarea onchange="getCurrentPack().experience[${idx}].highlights = this.value; markUserEdited();">${exp.highlights || ""}</textarea></div>
         </div>
       `).join("");
     }
     function addExpItem() {
-      syncStaticFields();
-      state.experience.push({ role: "Job Title", company: "Company Name", period: "2024 – 2026", highlights: "Key responsibilities and measurable results." });
+      syncCurrentLanguageFields();
+      markUserEdited();
+      getCurrentPack().experience.push({ role: "Job Title", company: "Company Name", period: "2024 – 2026", highlights: "Key responsibilities and measurable results." });
       renderExpList();
     }
-    function removeExp(idx) { syncStaticFields(); state.experience.splice(idx, 1); renderExpList(); }
+    function removeExp(idx) { syncCurrentLanguageFields(); markUserEdited(); getCurrentPack().experience.splice(idx, 1); renderExpList(); }
 
     function renderProjectList() {
-      document.getElementById("projects-container").innerHTML = state.projects.map((p, idx) => `
+      const pack = getCurrentPack();
+      document.getElementById("projects-container").innerHTML = pack.projects.map((p, idx) => `
         <div class="repeater-item">
           <div class="repeater-head">
-            <span>Project #${idx + 1}</span>
-            <button type="button" class="btn btn-danger" onclick="removeProject(${idx})">Remove</button>
+            <span>${t("repProjPrefix")}${idx + 1}</span>
+            <button type="button" class="btn btn-danger" onclick="removeProject(${idx})">${t("repRemove")}</button>
           </div>
           <div class="grid-2">
-            <div class="form-group"><label>Project Title</label><input type="text" value="${escapeAttr(p.title)}" onchange="state.projects[${idx}].title = this.value" /></div>
-            <div class="form-group"><label>Role</label><input type="text" value="${escapeAttr(p.role)}" onchange="state.projects[${idx}].role = this.value" /></div>
-            <div class="form-group"><label>Impact Metric</label><input type="text" value="${escapeAttr(p.metric)}" onchange="state.projects[${idx}].metric = this.value" /></div>
-            <div class="form-group"><label>Period</label><input type="text" value="${escapeAttr(p.period)}" onchange="state.projects[${idx}].period = this.value" /></div>
+            <div class="form-group"><label>${t("repProjTitle")}</label><input type="text" value="${escapeAttr(p.title)}" onchange="getCurrentPack().projects[${idx}].title = this.value; markUserEdited();" /></div>
+            <div class="form-group"><label>${t("repRole")}</label><input type="text" value="${escapeAttr(p.role)}" onchange="getCurrentPack().projects[${idx}].role = this.value; markUserEdited();" /></div>
+            <div class="form-group"><label>${t("repMetric")}</label><input type="text" value="${escapeAttr(p.metric)}" onchange="getCurrentPack().projects[${idx}].metric = this.value; markUserEdited();" /></div>
+            <div class="form-group"><label>${t("repPeriod")}</label><input type="text" value="${escapeAttr(p.period)}" onchange="getCurrentPack().projects[${idx}].period = this.value; markUserEdited();" /></div>
           </div>
-          <div class="form-group"><label>Summary</label><textarea onchange="state.projects[${idx}].summary = this.value">${p.summary || ""}</textarea></div>
-          <div class="form-group"><label>Tags (Comma-separated)</label><input type="text" value="${escapeAttr((p.tags || []).join(", "))}" onchange="state.projects[${idx}].tags = this.value.split(',').map(s=>s.trim()).filter(Boolean)" /></div>
+          <div class="form-group" style="margin-top:14px;"><label>${t("repSummary")}</label><textarea onchange="getCurrentPack().projects[${idx}].summary = this.value; markUserEdited();">${p.summary || ""}</textarea></div>
+          <div class="form-group"><label>${t("repTags")}</label><input type="text" value="${escapeAttr((p.tags || []).join(", "))}" onchange="getCurrentPack().projects[${idx}].tags = this.value.split(',').map(s=>s.trim()).filter(Boolean); markUserEdited();" /></div>
         </div>
       `).join("");
     }
     function addProjectItem() {
-      syncStaticFields();
-      state.projects.push({ title: "Project Title", role: "Lead", period: "2026", metric: "+30% Growth", summary: "Project outcome.", tags: ["Strategy"] });
+      syncCurrentLanguageFields();
+      markUserEdited();
+      getCurrentPack().projects.push({ title: "Project Title", role: "Lead", period: "2026", metric: "+30% Growth", summary: "Project outcome.", tags: ["Strategy"] });
       renderProjectList();
     }
-    function removeProject(idx) { syncStaticFields(); state.projects.splice(idx, 1); renderProjectList(); }
+    function removeProject(idx) { syncCurrentLanguageFields(); markUserEdited(); getCurrentPack().projects.splice(idx, 1); renderProjectList(); }
 
     function renderEduList() {
-      document.getElementById("edu-container").innerHTML = state.education.map((e, idx) => `
+      const pack = getCurrentPack();
+      document.getElementById("edu-container").innerHTML = pack.education.map((e, idx) => `
         <div class="repeater-item">
           <div class="repeater-head">
-            <span>Education #${idx + 1}</span>
-            <button type="button" class="btn btn-danger" onclick="removeEdu(${idx})">Remove</button>
+            <span>${t("repEduPrefix")}${idx + 1}</span>
+            <button type="button" class="btn btn-danger" onclick="removeEdu(${idx})">${t("repRemove")}</button>
           </div>
           <div class="grid-2">
-            <div class="form-group"><label>Degree</label><input type="text" value="${escapeAttr(e.degree)}" onchange="state.education[${idx}].degree = this.value" /></div>
-            <div class="form-group"><label>School</label><input type="text" value="${escapeAttr(e.school)}" onchange="state.education[${idx}].school = this.value" /></div>
-            <div class="form-group"><label>Year</label><input type="text" value="${escapeAttr(e.year)}" onchange="state.education[${idx}].year = this.value" /></div>
+            <div class="form-group"><label>${t("repDegree")}</label><input type="text" value="${escapeAttr(e.degree)}" onchange="getCurrentPack().education[${idx}].degree = this.value; markUserEdited();" /></div>
+            <div class="form-group"><label>${t("repSchool")}</label><input type="text" value="${escapeAttr(e.school)}" onchange="getCurrentPack().education[${idx}].school = this.value; markUserEdited();" /></div>
+            <div class="form-group"><label>${t("repYear")}</label><input type="text" value="${escapeAttr(e.year)}" onchange="getCurrentPack().education[${idx}].year = this.value; markUserEdited();" /></div>
           </div>
         </div>
       `).join("");
     }
     function addEduItem() {
-      syncStaticFields();
-      state.education.push({ degree: "B.S. Degree", school: "University", year: "2020" });
+      syncCurrentLanguageFields();
+      markUserEdited();
+      getCurrentPack().education.push({ degree: "B.S. Degree", school: "University", year: "2020" });
       renderEduList();
     }
-    function removeEdu(idx) { syncStaticFields(); state.education.splice(idx, 1); renderEduList(); }
+    function removeEdu(idx) { syncCurrentLanguageFields(); markUserEdited(); getCurrentPack().education.splice(idx, 1); renderEduList(); }
 
-    function syncStaticFields() {
-      state.profile.showPhotoInPdf = document.getElementById("prof-show-pdf-photo").checked;
-      state.profile.name = document.getElementById("prof-name").value.trim();
-      state.profile.title = document.getElementById("prof-title").value.trim();
-      state.profile.location = document.getElementById("prof-location").value.trim();
-      state.profile.status = document.getElementById("prof-status").value.trim();
-      state.profile.email = document.getElementById("prof-email").value.trim();
-      state.profile.phone = document.getElementById("prof-phone").value.trim();
-      state.profile.website = document.getElementById("prof-website").value.trim();
-      state.profile.linkedin = document.getElementById("prof-linkedin").value.trim();
-      state.profile.summary = document.getElementById("prof-summary").value.trim();
+    function syncCurrentLanguageFields() {
+      state.sharedProfile.showPhotoInPdf = document.getElementById("prof-show-pdf-photo").checked;
+      state.sharedProfile.email = document.getElementById("prof-email").value.trim();
+      state.sharedProfile.phone = document.getElementById("prof-phone").value.trim();
+      state.sharedProfile.website = document.getElementById("prof-website").value.trim();
+      state.sharedProfile.linkedin = document.getElementById("prof-linkedin").value.trim();
+      state.defaultLang = document.getElementById("default-visitor-lang").value || activeEditLang;
 
-      state.welcomeMessages = document.getElementById("welcome-messages").value.split("\n").map(l => l.trim()).filter(Boolean);
-      state.skills = document.getElementById("skills-input").value.split(",").map(s => s.trim()).filter(Boolean);
+      const pack = getCurrentPack();
+      pack.profile.name = document.getElementById("prof-name").value.trim();
+      pack.profile.title = document.getElementById("prof-title").value.trim();
+      pack.profile.location = document.getElementById("prof-location").value.trim();
+      pack.profile.status = document.getElementById("prof-status").value.trim();
+      pack.profile.summary = document.getElementById("prof-summary").value.trim();
 
-      const allIds = state.qaFlows.map(q => q.id);
-      state.qaFlows.forEach(q => { q.followUps = allIds.filter(id => id !== q.id); });
+      pack.welcomeMessages = document.getElementById("welcome-messages").value.split("\n").map(l => l.trim()).filter(Boolean);
+      pack.skills = document.getElementById("skills-input").value.split(",").map(s => s.trim()).filter(Boolean);
+
+      const allIds = pack.qaFlows.map(q => q.id);
+      pack.qaFlows.forEach(q => { q.followUps = allIds.filter(id => id !== q.id); });
     }
 
     function generateConfigString() {
-      syncStaticFields();
-      return `// Generated by ChatFolio Pro AI Visual Builder v3.7\nconst SITE_CONFIG = ${JSON.stringify(state, null, 2)};\n`;
+      syncCurrentLanguageFields();
+      return `// Generated by ChatFolio MAX AI Multilingual Builder\nconst SITE_CONFIG = ${JSON.stringify(state, null, 2)};\n`;
     }
 
     async function saveConfigFile() {
@@ -1161,7 +2586,7 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
           const writable = await handle.createWritable();
           await writable.write(content);
           await writable.close();
-          showToast("config.js saved & overwritten! Refresh index.html to see changes.");
+          showToast(t("toastSaved"));
           return;
         } catch (err) {
           if (err.name === "AbortError") return;
@@ -1178,18 +2603,21 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("config.js downloaded! Replace the old config.js in your folder.");
+      showToast(t("toastDownloaded"));
     }
 
     function resetToDefault() {
-      if (!confirm("Reset all fields back to the factory default template? (Click 'Save & Overwrite config.js' afterward to apply)")) return;
-      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      if (!confirm(t("confirmReset"))) return;
+      state = createSingleLangDefault(currentUILang);
+      isUsingDefaultTemplate = true;
+      activeEditLang = Object.keys(state.languages)[0];
       renderAll();
-      showToast("Defaults restored! Click 'Save & Overwrite config.js' to apply.");
+      showToast(t("toastReset"));
     }
 
     loadSavedKey();
     renderAll();
+    changeUILang(currentUILang);
   </script>
 </body>
 </html>
