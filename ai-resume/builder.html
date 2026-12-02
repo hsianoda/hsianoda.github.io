@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChatFolio MAX — AI Multilingual Builder</title>
+  <title>ChatFolio MAX — GitHub Live Demo Builder</title>
   <!-- Pure Frontend PDF & Word (.docx) Parsers -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -113,6 +113,8 @@
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-gold { background: var(--gold-accent); color: #ffffff; }
     .btn-gold:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-gh { background: #10b981; color: #ffffff; }
+    .btn-gh:hover:not(:disabled) { background: #059669; }
     .btn-outline-light { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
     .btn-outline-light:hover { border-color: var(--gold-accent); color: #fff; }
     .btn-navy { background: var(--navy-primary); color: #fff; }
@@ -295,8 +297,8 @@
 
   <header class="topbar">
     <div>
-      <h1 data-i18n="builderTitle">ChatFolio MAX — AI Multilingual Builder</h1>
-      <p data-i18n="builderSub">Import any PDF/Word resume to generate multi-language portfolios, then overwrite <code>config.js</code>.</p>
+      <h1 data-i18n="builderTitle">ChatFolio MAX — GitHub Live Demo Builder</h1>
+      <p data-i18n="builderSub">Edit online and push directly to <code>hsianoda.github.io/ai-resume/config.js</code> without re-uploading.</p>
     </div>
     <div class="topbar-actions">
       <div class="ui-lang-box">
@@ -311,7 +313,8 @@
         </select>
       </div>
       <button type="button" class="btn btn-outline-light" onclick="resetToDefault()" data-i18n="btnReset">↺ Reset Defaults</button>
-      <button type="button" class="btn btn-gold" onclick="saveConfigFile()" data-i18n="btnSave">💾 Save &amp; Overwrite config.js</button>
+      <button type="button" class="btn btn-gold" onclick="saveConfigFile()" data-i18n="btnSave">💾 Download config.js</button>
+      <button type="button" id="gh-push-btn" class="btn btn-gh" onclick="pushConfigToGitHub()" data-i18n="btnPushGh">☁️ Push to GitHub</button>
     </div>
   </header>
 
@@ -623,7 +626,6 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- Load existing config.js if available; otherwise fall back to clean single-language default -->
   <script src="config.js" onerror="console.log('No existing config.js found, loading default template.')"></script>
   <script>
     if (window.pdfjsLib) {
@@ -641,10 +643,11 @@
 
     const I18N_BUILDER = {
       "en": {
-        builderTitle: "ChatFolio MAX — AI Multilingual Builder",
-        builderSub: "Import any PDF/Word resume to generate multi-language portfolios, then overwrite <code>config.js</code>.",
+        builderTitle: "ChatFolio MAX — GitHub Live Demo Builder",
+        builderSub: "Edit online and push directly to <code>hsianoda.github.io/ai-resume/config.js</code> without re-uploading.",
         btnReset: "↺ Reset Defaults",
-        btnSave: "💾 Save & Overwrite config.js",
+        btnSave: "💾 Download config.js",
+        btnPushGh: "☁️ Push to GitHub",
         badgeAi: "AI ASSISTANT",
         aiCardTitle: "1-Click PDF / Word Import & Multilingual AI Generator",
         aiPrivacyHint: "100% browser-based — your files & API key never leave your device",
@@ -743,18 +746,19 @@
         repDegree: "Degree",
         repSchool: "School",
         repYear: "Year",
-        toastSaved: "config.js saved & overwritten! Refresh index.html to see changes.",
-        toastDownloaded: "config.js downloaded! Replace the old config.js in your folder.",
-        toastReset: "Clean default template restored! Click 'Save & Overwrite config.js' to apply.",
+        toastSaved: "config.js saved locally!",
+        toastDownloaded: "config.js downloaded!",
+        toastReset: "Default template restored! Click 'Push to GitHub' to update live site.",
         toastPhoto: "Photo uploaded & auto-optimized!",
-        toastAiDone: "Multilingual AI generation complete! Review and click Save.",
-        confirmReset: "Reset all fields back to the clean default template? (Click 'Save & Overwrite config.js' afterward to apply)"
+        toastAiDone: "Multilingual AI generation complete! Click 'Push to GitHub' to publish.",
+        confirmReset: "Reset all fields back to the default template?"
       },
       "zh-TW": {
-        builderTitle: "ChatFolio MAX — AI 多語系視覺編輯器",
-        builderSub: "匯入 PDF / Word 履歷由 AI 自動生成多國語言作品集，並直接覆蓋儲存 <code>config.js</code>。",
+        builderTitle: "ChatFolio MAX — GitHub 展示版線上編輯器",
+        builderSub: "直接線上編輯並一鍵推送覆蓋 <code>hsianoda.github.io/ai-resume/config.js</code>，免重新上傳。",
         btnReset: "↺ 還原預設範例",
-        btnSave: "💾 儲存並覆蓋 config.js",
+        btnSave: "💾 下載 config.js",
+        btnPushGh: "☁️ 直接更新至 GitHub",
         badgeAi: "AI 智慧助手",
         aiCardTitle: "一鍵匯入 PDF / Word 履歷與多國語言 AI 生成器",
         aiPrivacyHint: "100% 純瀏覽器運作 — 您的檔案與 API Key 絕不經過任何第三方伺服器",
@@ -853,18 +857,19 @@
         repDegree: "學位 / 科系",
         repSchool: "學校名稱",
         repYear: "畢業年份",
-        toastSaved: "config.js 已成功覆蓋儲存！請重新整理 index.html 查看最新畫面。",
-        toastDownloaded: "config.js 已下載！請將它移入資料夾覆蓋原本的 config.js。",
-        toastReset: "已還原為乾淨預設範例！請記得點擊右上角「儲存並覆蓋 config.js」套用。",
+        toastSaved: "config.js 已本機儲存！",
+        toastDownloaded: "config.js 已下載！",
+        toastReset: "已還原為預設範例！請點擊「☁️ 直接更新至 GitHub」發佈。",
         toastPhoto: "大頭照已上傳並自動最佳化裁切！",
-        toastAiDone: "多語系 AI 生成完成！請檢視下方欄位並點擊右上角儲存。",
-        confirmReset: "確定要將所有欄位重設回乾淨的預設範例嗎？（重設後請點擊右上角「儲存並覆蓋 config.js」套用）"
+        toastAiDone: "多語系 AI 生成完成！請點擊「☁️ 直接更新至 GitHub」發佈。",
+        confirmReset: "確定要將所有欄位重設回預設範例嗎？"
       },
       "zh-CN": {
-        builderTitle: "ChatFolio MAX — AI 多语言可视化编辑器",
-        builderSub: "导入 PDF / Word 简历由 AI 自动生成多语言作品集，并直接覆盖保存 <code>config.js</code>。",
+        builderTitle: "ChatFolio MAX — GitHub 演示版在线编辑器",
+        builderSub: "直接在线编辑并一键推送覆盖 <code>hsianoda.github.io/ai-resume/config.js</code>，免重新上传。",
         btnReset: "↺ 恢复默认示例",
-        btnSave: "💾 保存并覆盖 config.js",
+        btnSave: "💾 下载 config.js",
+        btnPushGh: "☁️ 直接更新至 GitHub",
         badgeAi: "AI 智能助手",
         aiCardTitle: "一键导入 PDF / Word 简历与多语言 AI 生成器",
         aiPrivacyHint: "100% 纯浏览器运行 — 您的文件与 API Key 绝不经过任何第三方服务器",
@@ -963,18 +968,19 @@
         repDegree: "学位 / 专业",
         repSchool: "学校名称",
         repYear: "毕业年份",
-        toastSaved: "config.js 已成功覆盖保存！请刷新 index.html 查看最新画面。",
-        toastDownloaded: "config.js 已下载！请将其移入文件夹覆盖原本的 config.js。",
-        toastReset: "已还原为干净默认示例！请记得点击右上角「保存并覆盖 config.js」应用。",
+        toastSaved: "config.js 已本地保存！",
+        toastDownloaded: "config.js 已下载！",
+        toastReset: "已还原为默认示例！请点击「☁️ 直接更新至 GitHub」发布。",
         toastPhoto: "头像已上传并自动优化裁剪！",
-        toastAiDone: "多语言 AI 生成完成！请检查下方字段并点击右上角保存。",
-        confirmReset: "确定要将所有字段重置回干净的默认示例吗？（重置后请点击右上角「保存并覆盖 config.js」应用）"
+        toastAiDone: "多语言 AI 生成完成！请点击「☁️ 直接更新至 GitHub」发布。",
+        confirmReset: "确定要将所有字段重置回默认示例吗？"
       },
       "ja": {
-        builderTitle: "ChatFolio MAX — AI多言語ビジュアルビルダー",
-        builderSub: "PDF・Word履歴書を読み込みAIで多言語ポートフォリオを自動生成し、<code>config.js</code> に上書き保存します。",
+        builderTitle: "ChatFolio MAX — GitHub Live Demo ビルダー",
+        builderSub: "オンラインで編集し <code>hsianoda.github.io/ai-resume/config.js</code> に直接プッシュ更新します。",
         btnReset: "↺ 初期設定に戻す",
-        btnSave: "💾 保存して config.js を上書き",
+        btnSave: "💾 config.js をダウンロード",
+        btnPushGh: "☁️ GitHubへ直接更新",
         badgeAi: "AI アシスタント",
         aiCardTitle: "ワンクリック PDF / Word 履歴書インポート＆多言語AI生成",
         aiPrivacyHint: "100%ブラウザ内で処理 — ファイルやAPIキーが外部サーバーに送信されることはありません",
@@ -1073,18 +1079,19 @@
         repDegree: "学位・専攻",
         repSchool: "学校名",
         repYear: "卒業年",
-        toastSaved: "config.js を上書き保存しました！index.html を再読み込みして確認してください。",
-        toastDownloaded: "config.js をダウンロードしました！フォルダ内の古いファイルと置き換えてください。",
-        toastReset: "初期テンプレートにリセットしました！「保存して config.js を上書き」を押して適用してください。",
+        toastSaved: "config.js をローカル保存しました！",
+        toastDownloaded: "config.js をダウンロードしました！",
+        toastReset: "初期テンプレートにリセットしました！「☁️ GitHubへ直接更新」を押して反映してください。",
         toastPhoto: "写真をアップロードし、自動最適化しました！",
-        toastAiDone: "多言語AI生成が完了しました！内容を確認して保存してください。",
-        confirmReset: "すべての入力内容を初期テンプレートに戻しますか？（その後「保存して config.js を上書き」を押して適用してください）"
+        toastAiDone: "多言語AI生成が完了しました！「☁️ GitHubへ直接更新」を押して公開してください。",
+        confirmReset: "すべての入力内容を初期テンプレートに戻しますか？"
       },
       "es": {
-        builderTitle: "ChatFolio MAX — Constructor Visual Multilingüe con IA",
-        builderSub: "Importa tu CV en PDF/Word para generar portafolios multilingües con IA y guarda sobre <code>config.js</code>.",
+        builderTitle: "ChatFolio MAX — GitHub Live Demo Builder",
+        builderSub: "Edita en línea y actualiza directamente <code>hsianoda.github.io/ai-resume/config.js</code> sin volver a subir archivos.",
         btnReset: "↺ Restaurar Valores",
-        btnSave: "💾 Guardar y Sobrescribir config.js",
+        btnSave: "💾 Descargar config.js",
+        btnPushGh: "☁️ Actualizar en GitHub",
         badgeAi: "ASISTENTE IA",
         aiCardTitle: "Importación de CV PDF / Word y Generador Multilingüe con IA",
         aiPrivacyHint: "100% en tu navegador — tus archivos y clave API nunca salen de tu dispositivo",
@@ -1183,18 +1190,19 @@
         repDegree: "Título / Grado",
         repSchool: "Institución",
         repYear: "Año",
-        toastSaved: "¡config.js guardado y sobrescrito! Actualiza index.html para ver los cambios.",
-        toastDownloaded: "¡config.js descargado! Reemplaza el archivo config.js antiguo en tu carpeta.",
-        toastReset: "¡Plantilla predeterminada restaurada! Haz clic en Guardar para aplicar.",
+        toastSaved: "¡config.js guardado localmente!",
+        toastDownloaded: "¡config.js descargado!",
+        toastReset: "¡Plantilla restaurada! Haz clic en '☁️ Actualizar en GitHub' para publicar.",
         toastPhoto: "¡Foto subida y optimizada automáticamente!",
-        toastAiDone: "¡Generación multilingüe con IA completada! Revisa y guarda.",
+        toastAiDone: "¡Generación completada! Haz clic en '☁️ Actualizar en GitHub' para publicar.",
         confirmReset: "¿Restaurar todos los campos a la plantilla predeterminada?"
       },
       "de": {
-        builderTitle: "ChatFolio MAX — KI-Mehrsprachiger Visual Builder",
-        builderSub: "PDF-/Word-Lebenslauf importieren, mehrsprachiges Portfolio per KI generieren und <code>config.js</code> speichern.",
+        builderTitle: "ChatFolio MAX — GitHub Live Demo Builder",
+        builderSub: "Online bearbeiten und direkt in <code>hsianoda.github.io/ai-resume/config.js</code> speichern.",
         btnReset: "↺ Zurücksetzen",
-        btnSave: "💾 Speichern & config.js überschreiben",
+        btnSave: "💾 config.js herunterladen",
+        btnPushGh: "☁️ Auf GitHub aktualisieren",
         badgeAi: "KI-ASSISTENT",
         aiCardTitle: "1-Klick PDF / Word Import & Mehrsprachiger KI-Generator",
         aiPrivacyHint: "100% browserbasiert — Ihre Dateien & API-Keys verlassen niemals Ihr Gerät",
@@ -1293,16 +1301,15 @@
         repDegree: "Abschluss",
         repSchool: "Bildungseinrichtung",
         repYear: "Jahr",
-        toastSaved: "config.js gespeichert & überschrieben! Aktualisieren Sie index.html.",
-        toastDownloaded: "config.js heruntergeladen! Ersetzen Sie die alte Datei in Ihrem Ordner.",
-        toastReset: "Standardvorlage wiederhergestellt! Klicken Sie auf Speichern.",
+        toastSaved: "config.js lokal gespeichert!",
+        toastDownloaded: "config.js heruntergeladen!",
+        toastReset: "Vorlage wiederhergestellt! Klicken Sie auf '☁️ Auf GitHub aktualisieren'.",
         toastPhoto: "Foto hochgeladen & automatisch optimiert!",
-        toastAiDone: "Mehrsprachige KI-Generierung abgeschlossen! Bitte prüfen und speichern.",
+        toastAiDone: "KI-Generierung abgeschlossen! Klicken Sie auf '☁️ Auf GitHub aktualisieren'.",
         confirmReset: "Alle Felder auf die Standardvorlage zurücksetzen?"
       }
     };
 
-    // Complete 6-Language Built-in Sample Library (Loaded on-demand via UI switcher or "+ Add Language")
     const DEFAULT_6LANG_PACKS = {
       "en": {
         profile: {
@@ -1893,7 +1900,6 @@
       return String(str || "").replace(/"/g, "&quot;");
     }
 
-    // Syncs UI language AND switches the clean single-language sample if still on default template
     function changeUILang(lang) {
       currentUILang = I18N_BUILDER[lang] ? lang : "en";
       localStorage.setItem("chatfolio_ui_lang", currentUILang);
@@ -2566,34 +2572,66 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
 
     function generateConfigString() {
       syncCurrentLanguageFields();
-      return `// Generated by ChatFolio MAX AI Multilingual Builder\nconst SITE_CONFIG = ${JSON.stringify(state, null, 2)};\n`;
+      return `// Generated by ChatFolio MAX Live Demo Builder\nconst SITE_CONFIG = ${JSON.stringify(state, null, 2)};\n`;
+    }
+
+    // Direct GitHub Contents API Push (Updates ai-resume/config.js in hsianoda/hsianoda.github.io)
+    async function pushConfigToGitHub() {
+      const savedToken = localStorage.getItem("chatfolio_gh_pat") || "";
+      const token = prompt("Enter your GitHub Fine-grained Personal Access Token (stored in your browser only):", savedToken);
+      if (!token) return;
+      localStorage.setItem("chatfolio_gh_pat", token.trim());
+
+      const btn = document.getElementById("gh-push-btn");
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Pushing...";
+
+      const owner = "hsianoda";
+      const repo = "hsianoda.github.io";
+      const path = "ai-resume/config.js";
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = {
+        "Authorization": `Bearer ${token.trim()}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      };
+
+      try {
+        const getRes = await fetch(apiUrl, { headers });
+        const fileData = getRes.ok ? await getRes.json() : {};
+
+        const rawContent = generateConfigString();
+        const base64Content = btoa(unescape(encodeURIComponent(rawContent)));
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({
+            message: "Update ai-resume/config.js via Live Demo Builder",
+            content: base64Content,
+            sha: fileData.sha || undefined
+          })
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json();
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        showToast("✅ Pushed to GitHub! Live site updates in ~30–60s.");
+        alert("✅ Successfully updated hsianoda.github.io/ai-resume/config.js!\n\nWait ~30–60 seconds for GitHub Pages to deploy, then refresh index.html.");
+      } catch (err) {
+        console.error(err);
+        alert("❌ GitHub Update Failed:\n\n" + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
     }
 
     async function saveConfigFile() {
       const content = generateConfigString();
-
-      if ("showSaveFilePicker" in window) {
-        try {
-          const handle = await window.showSaveFilePicker({
-            suggestedName: "config.js",
-            types: [
-              {
-                description: "JavaScript Configuration File",
-                accept: { "application/javascript": [".js"] }
-              }
-            ]
-          });
-          const writable = await handle.createWritable();
-          await writable.write(content);
-          await writable.close();
-          showToast(t("toastSaved"));
-          return;
-        } catch (err) {
-          if (err.name === "AbortError") return;
-          console.warn("File System Access API fallback to standard download:", err);
-        }
-      }
-
       const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
