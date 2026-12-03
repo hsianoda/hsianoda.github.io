@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChatFolio MAX — GitHub Live Demo Builder</title>
+  <title>ChatFolio MAX — Interactive Live Demo Builder</title>
   <!-- Pure Frontend PDF & Word (.docx) Parsers -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -113,10 +113,6 @@
     .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-gold { background: var(--gold-accent); color: #ffffff; }
     .btn-gold:hover:not(:disabled) { filter: brightness(1.08); }
-    .btn-preview { background: #3b82f6; color: #ffffff; }
-    .btn-preview:hover:not(:disabled) { background: #2563eb; }
-    .btn-gh { background: #10b981; color: #ffffff; }
-    .btn-gh:hover:not(:disabled) { background: #059669; }
     .btn-outline-light { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
     .btn-outline-light:hover { border-color: var(--gold-accent); color: #fff; }
     .btn-navy { background: var(--navy-primary); color: #fff; }
@@ -299,8 +295,8 @@
 
   <header class="topbar">
     <div>
-      <h1 data-i18n="builderTitle">ChatFolio MAX — GitHub Live Demo Builder</h1>
-      <p data-i18n="builderSub">Preview changes instantly in your browser, or push updates directly to GitHub.</p>
+      <h1 data-i18n="builderTitle">ChatFolio MAX — Interactive Live Demo Builder</h1>
+      <p data-i18n="builderSub">Customize fields or test AI resume generation, then click Live Preview to see it in action.</p>
     </div>
     <div class="topbar-actions">
       <div class="ui-lang-box">
@@ -315,9 +311,7 @@
         </select>
       </div>
       <button type="button" class="btn btn-outline-light" onclick="resetToDefault()" data-i18n="btnReset">↺ Reset Defaults</button>
-      <button type="button" class="btn btn-preview" onclick="openLivePreview()" data-i18n="btnPreview">👀 Live Preview</button>
-      <button type="button" class="btn btn-gold" onclick="saveConfigFile()" data-i18n="btnSave">💾 Download config.js</button>
-      <button type="button" id="gh-push-btn" class="btn btn-gh" onclick="pushConfigToGitHub()" data-i18n="btnPushGh">☁️ Push to GitHub</button>
+      <button type="button" class="btn btn-gold" onclick="openLivePreview()" data-i18n="btnPreview">👀 Live Preview</button>
     </div>
   </header>
 
@@ -349,7 +343,7 @@
       <div style="margin-top:-6px; margin-bottom:14px;">
         <label class="checkbox-label" style="font-size:0.78rem; color:var(--text-muted);">
           <input type="checkbox" id="remember-key" checked onchange="saveKeyLocally()" />
-          <span data-i18n="lblRememberKey">Remember key in my browser only (never exported to config.js)</span>
+          <span data-i18n="lblRememberKey">Remember key in my browser only</span>
         </label>
       </div>
 
@@ -646,12 +640,10 @@
 
     const I18N_BUILDER = {
       "en": {
-        builderTitle: "ChatFolio MAX — GitHub Live Demo Builder",
-        builderSub: "Preview changes instantly in your browser, or push updates directly to GitHub.",
+        builderTitle: "ChatFolio MAX — Interactive Live Demo Builder",
+        builderSub: "Customize fields or test AI resume generation, then click Live Preview to see it in action.",
         btnReset: "↺ Reset Defaults",
         btnPreview: "👀 Live Preview",
-        btnSave: "💾 Download config.js",
-        btnPushGh: "☁️ Push to GitHub",
         badgeAi: "AI ASSISTANT",
         aiCardTitle: "1-Click PDF / Word Import & Multilingual AI Generator",
         aiPrivacyHint: "100% browser-based — your files & API key never leave your device",
@@ -667,7 +659,7 @@
         guideGeminiSteps: "<li>Click <strong>Get Free Gemini Key ↗</strong> above and sign in with your Google account.</li><li>Click the blue <strong>Create API key</strong> button in Google AI Studio (free tier included).</li><li>Copy the generated key (starts with <code>AIza...</code>) and paste it into the box above.</li>",
         guideOpenaiTitle: "❓ First time? How to get an OpenAI (GPT) API key",
         guideOpenaiSteps: "<li>Click <strong>Get OpenAI Key ↗</strong> above and sign in to the OpenAI Platform.</li><li>Ensure you have prepaid API credits under <strong>Settings → Billing</strong> (separate from ChatGPT Plus).</li><li>Click <strong>Create new secret key</strong>, copy the key (starts with <code>sk-...</code>), and paste it above.</li>",
-        lblRememberKey: "Remember key in my browser only (never exported to config.js)",
+        lblRememberKey: "Remember key in my browser only",
         uploadTitle: "📄 Import Existing Resume (PDF, Word .docx, or .txt)",
         uploadSub: "Supports any language — AI extracts, translates, and builds a live language switcher for recruiters.",
         btnChooseFile: "📂 Choose PDF / Word File",
@@ -750,20 +742,16 @@
         repDegree: "Degree",
         repSchool: "School",
         repYear: "Year",
-        toastSaved: "config.js saved locally!",
-        toastDownloaded: "config.js downloaded!",
-        toastReset: "Default template restored! Click 'Live Preview' or 'Push to GitHub'.",
+        toastReset: "Default template restored! Click 'Live Preview' to see it.",
         toastPhoto: "Photo uploaded & auto-optimized!",
         toastAiDone: "Multilingual AI generation complete! Click 'Live Preview' to inspect.",
         confirmReset: "Reset all fields back to the default template?"
       },
       "zh-TW": {
-        builderTitle: "ChatFolio MAX — GitHub 展示版線上編輯器",
-        builderSub: "修改後可按「👀 線上即時預覽」立即檢視前台效果，或直接一鍵更新至 GitHub。",
+        builderTitle: "ChatFolio MAX — 互動展示版線上編輯器",
+        builderSub: "自由修改欄位或測試 AI 履歷生成，點擊右上角「👀 線上即時預覽」立即檢視前台效果。",
         btnReset: "↺ 還原預設範例",
         btnPreview: "👀 線上即時預覽",
-        btnSave: "💾 下載 config.js",
-        btnPushGh: "☁️ 直接更新至 GitHub",
         badgeAi: "AI 智慧助手",
         aiCardTitle: "一鍵匯入 PDF / Word 履歷與多國語言 AI 生成器",
         aiPrivacyHint: "100% 純瀏覽器運作 — 您的檔案與 API Key 絕不經過任何第三方伺服器",
@@ -779,7 +767,7 @@
         guideGeminiSteps: "<li>點擊上方 <strong>免費取得 Gemini Key ↗</strong> 並登入您的 Google 帳號。</li><li>在 Google AI Studio 頁面點擊藍色 <strong>Create API key</strong> 按鈕（含免費額度）。</li><li>複製產生的金鑰（<code>AIza...</code> 開頭）並貼入上方輸入框即可。</li>",
         guideOpenaiTitle: "❓ 第一次使用？如何取得 OpenAI (GPT) API Key",
         guideOpenaiSteps: "<li>點擊上方 <strong>取得 OpenAI Key ↗</strong> 並登入 OpenAI 開發者後台。</li><li>確認 <strong>Settings → Billing</strong> 中已有預付 API 儲值金（與 ChatGPT Plus 月費分開計費）。</li><li>點擊 <strong>Create new secret key</strong>，複製金鑰（<code>sk-...</code> 開頭）並貼入上方。</li>",
-        lblRememberKey: "僅記憶於我的瀏覽器中（絕不會寫入匯出的 config.js）",
+        lblRememberKey: "僅記憶於我的瀏覽器中",
         uploadTitle: "📄 匯入現有履歷（支援 PDF、Word .docx 或 .txt）",
         uploadSub: "支援任何語言履歷 — AI 將自動提煉並翻譯成您勾選的多國語言版本。",
         btnChooseFile: "📂 選擇 PDF / Word 檔案",
@@ -862,20 +850,16 @@
         repDegree: "學位 / 科系",
         repSchool: "學校名稱",
         repYear: "畢業年份",
-        toastSaved: "config.js 已本機儲存！",
-        toastDownloaded: "config.js 已下載！",
         toastReset: "已還原為預設範例！可點擊「👀 線上即時預覽」檢視。",
         toastPhoto: "大頭照已上傳並自動最佳化裁切！",
         toastAiDone: "多語系 AI 生成完成！點擊「👀 線上即時預覽」立即檢視前台。",
         confirmReset: "確定要將所有欄位重設回預設範例嗎？"
       },
       "zh-CN": {
-        builderTitle: "ChatFolio MAX — GitHub 演示版在线编辑器",
-        builderSub: "修改后可按「👀 在线实时预览」立即查看前台效果，或直接一键更新至 GitHub。",
+        builderTitle: "ChatFolio MAX — 交互演示版在线编辑器",
+        builderSub: "自由修改字段或测试 AI 简历生成，点击右上角「👀 在线实时预览」立即查看前台效果。",
         btnReset: "↺ 恢复默认示例",
         btnPreview: "👀 在线实时预览",
-        btnSave: "💾 下载 config.js",
-        btnPushGh: "☁️ 直接更新至 GitHub",
         badgeAi: "AI 智能助手",
         aiCardTitle: "一键导入 PDF / Word 简历与多语言 AI 生成器",
         aiPrivacyHint: "100% 纯浏览器运行 — 您的文件与 API Key 绝不经过任何第三方服务器",
@@ -891,7 +875,7 @@
         guideGeminiSteps: "<li>点击上方 <strong>免费获取 Gemini Key ↗</strong> 并登录您的 Google 账号。</li><li>在 Google AI Studio 页面点击蓝色 <strong>Create API key</strong> 按钮（含免费额度）。</li><li>复制生成的密钥（<code>AIza...</code> 开头）并粘贴到上方输入框即可。</li>",
         guideOpenaiTitle: "❓ 第一次使用？如何获取 OpenAI (GPT) API Key",
         guideOpenaiSteps: "<li>点击上方 <strong>获取 OpenAI Key ↗</strong> 并登录 OpenAI 开发者后台。</li><li>确认 <strong>Settings → Billing</strong> 中已有预付 API 充值金（与 ChatGPT Plus 月费分开计费）。</li><li>点击 <strong>Create new secret key</strong>，复制密钥（<code>sk-...</code> 开头）并粘贴到上方。</li>",
-        lblRememberKey: "仅记忆于我的浏览器中（绝不会写入导出的 config.js）",
+        lblRememberKey: "仅记忆于我的浏览器中",
         uploadTitle: "📄 导入现有简历（支持 PDF、Word .docx 或 .txt）",
         uploadSub: "支持任何语言简历 — AI 将自动提炼并翻译成您勾选的多语言版本。",
         btnChooseFile: "📂 选择 PDF / Word 文件",
@@ -974,20 +958,16 @@
         repDegree: "学位 / 专业",
         repSchool: "学校名称",
         repYear: "毕业年份",
-        toastSaved: "config.js 已本地保存！",
-        toastDownloaded: "config.js 已下载！",
         toastReset: "已还原为默认示例！可点击「👀 在线实时预览」查看。",
         toastPhoto: "头像已上传并自动优化裁剪！",
         toastAiDone: "多语言 AI 生成完成！点击「👀 在线实时预览」立即查看前台。",
         confirmReset: "确定要将所有字段重置回默认示例吗？"
       },
       "ja": {
-        builderTitle: "ChatFolio MAX — GitHub Live Demo ビルダー",
-        builderSub: "「👀 ライブプレビュー」で即時確認、またはGitHubへ直接プッシュ更新します。",
+        builderTitle: "ChatFolio MAX — インタラクティブ Live Demo ビルダー",
+        builderSub: "自由に編集やAI生成を試し、右上の「👀 ライブプレビュー」で即時確認できます。",
         btnReset: "↺ 初期設定に戻す",
         btnPreview: "👀 ライブプレビュー",
-        btnSave: "💾 config.js をダウンロード",
-        btnPushGh: "☁️ GitHubへ直接更新",
         badgeAi: "AI アシスタント",
         aiCardTitle: "ワンクリック PDF / Word 履歴書インポート＆多言語AI生成",
         aiPrivacyHint: "100%ブラウザ内で処理 — ファイルやAPIキーが外部サーバーに送信されることはありません",
@@ -1003,7 +983,7 @@
         guideGeminiSteps: "<li>上の <strong>無料のGeminiキーを取得 ↗</strong> をクリックし、Googleアカウントでログインします。</li><li>Google AI Studio で青い <strong>Create API key</strong> ボタンをクリックします（無料枠付き）。</li><li>生成されたキー（<code>AIza...</code>）をコピーして上の入力欄に貼り付けます。</li>",
         guideOpenaiTitle: "❓ 初めての方へ：OpenAI (GPT) APIキーの取得手順",
         guideOpenaiSteps: "<li>上の <strong>OpenAIキーを取得 ↗</strong> をクリックし、OpenAI Platform にログインします。</li><li><strong>Settings → Billing</strong> でAPIクレジットがチャージされていることを確認します（ChatGPT Plusとは別課金です）。</li><li><strong>Create new secret key</strong> を押し、キー（<code>sk-...</code>）をコピーして貼り付けます。</li>",
-        lblRememberKey: "ブラウザにキーを保存する（config.js には出力されません）",
+        lblRememberKey: "ブラウザにキーを保存する",
         uploadTitle: "📄 既存の履歴書をインポート（PDF、Word .docx、.txt 対応）",
         uploadSub: "あらゆる言語の履歴書からAIが情報を抽出し、選択した複数言語へ自動翻訳・構成します。",
         btnChooseFile: "📂 PDF / Word ファイルを選択",
@@ -1086,20 +1066,16 @@
         repDegree: "学位・専攻",
         repSchool: "学校名",
         repYear: "卒業年",
-        toastSaved: "config.js をローカル保存しました！",
-        toastDownloaded: "config.js をダウンロードしました！",
         toastReset: "初期テンプレートにリセットしました！「👀 ライブプレビュー」で確認できます。",
         toastPhoto: "写真をアップロードし、自動最適化しました！",
         toastAiDone: "多言語AI生成が完了しました！「👀 ライブプレビュー」で確認できます。",
         confirmReset: "すべての入力内容を初期テンプレートに戻しますか？"
       },
       "es": {
-        builderTitle: "ChatFolio MAX — GitHub Live Demo Builder",
-        builderSub: "Previsualiza cambios al instante en tu navegador o actualiza directamente en GitHub.",
+        builderTitle: "ChatFolio MAX — Interactive Live Demo Builder",
+        builderSub: "Personaliza los campos o prueba la generación con IA y haz clic en Vista Previa para ver el resultado.",
         btnReset: "↺ Restaurar Valores",
         btnPreview: "👀 Vista Previa",
-        btnSave: "💾 Descargar config.js",
-        btnPushGh: "☁️ Actualizar en GitHub",
         badgeAi: "ASISTENTE IA",
         aiCardTitle: "Importación de CV PDF / Word y Generador Multilingüe con IA",
         aiPrivacyHint: "100% en tu navegador — tus archivos y clave API nunca salen de tu dispositivo",
@@ -1115,7 +1091,7 @@
         guideGeminiSteps: "<li>Haz clic en <strong>Obtener Clave Gemini Gratis ↗</strong> arriba e inicia sesión con tu cuenta de Google.</li><li>Haz clic en el botón azul <strong>Create API key</strong> en Google AI Studio.</li><li>Copia la clave generada (empieza con <code>AIza...</code>) y pégala arriba.</li>",
         guideOpenaiTitle: "❓ ¿Primera vez? Cómo obtener una clave API de OpenAI (GPT)",
         guideOpenaiSteps: "<li>Haz clic en <strong>Obtener Clave OpenAI ↗</strong> arriba e inicia sesión en OpenAI Platform.</li><li>Asegúrate de tener créditos prepagados en <strong>Settings → Billing</strong> (independiente de ChatGPT Plus).</li><li>Haz clic en <strong>Create new secret key</strong>, copia la clave (<code>sk-...</code>) y pégala arriba.</li>",
-        lblRememberKey: "Recordar clave solo en mi navegador (nunca se exporta a config.js)",
+        lblRememberKey: "Recordar clave solo en mi navegador",
         uploadTitle: "📄 Importar CV Existente (PDF, Word .docx o .txt)",
         uploadSub: "Soporta cualquier idioma — la IA extrae, traduce y crea un selector de idiomas en vivo.",
         btnChooseFile: "📂 Elegir Archivo PDF / Word",
@@ -1198,20 +1174,16 @@
         repDegree: "Título / Grado",
         repSchool: "Institución",
         repYear: "Año",
-        toastSaved: "¡config.js guardado localmente!",
-        toastDownloaded: "¡config.js descargado!",
         toastReset: "¡Plantilla restaurada! Haz clic en '👀 Vista Previa' para ver.",
         toastPhoto: "¡Foto subida y optimizada automáticamente!",
         toastAiDone: "¡Generación completada! Haz clic en '👀 Vista Previa' para revisar.",
         confirmReset: "¿Restaurar todos los campos a la plantilla predeterminada?"
       },
       "de": {
-        builderTitle: "ChatFolio MAX — GitHub Live Demo Builder",
-        builderSub: "Änderungen sofort im Browser testen oder direkt auf GitHub speichern.",
+        builderTitle: "ChatFolio MAX — Interactive Live Demo Builder",
+        builderSub: "Felder anpassen oder KI-Generierung testen und oben rechts auf Live-Vorschau klicken.",
         btnReset: "↺ Zurücksetzen",
         btnPreview: "👀 Live-Vorschau",
-        btnSave: "💾 config.js herunterladen",
-        btnPushGh: "☁️ Auf GitHub aktualisieren",
         badgeAi: "KI-ASSISTENT",
         aiCardTitle: "1-Klick PDF / Word Import & Mehrsprachiger KI-Generator",
         aiPrivacyHint: "100% browserbasiert — Ihre Dateien & API-Keys verlassen niemals Ihr Gerät",
@@ -1227,7 +1199,7 @@
         guideGeminiSteps: "<li>Klicken Sie oben auf <strong>Kostenlosen Gemini-Key holen ↗</strong> und melden Sie sich mit Google an.</li><li>Klicken Sie in Google AI Studio auf den blauen Button <strong>Create API key</strong>.</li><li>Kopieren Sie den Key (beginnt mit <code>AIza...</code>) und fügen Sie ihn oben ein.</li>",
         guideOpenaiTitle: "❓ Zum ersten Mal hier? OpenAI (GPT) API-Key erstellen",
         guideOpenaiSteps: "<li>Klicken Sie oben auf <strong>OpenAI-Key holen ↗</strong> und melden Sie sich an.</li><li>Stellen Sie sicher, dass unter <strong>Settings → Billing</strong> Prepaid-Guthaben vorhanden ist.</li><li>Klicken Sie auf <strong>Create new secret key</strong>, kopieren Sie den Key (<code>sk-...</code>) und fügen Sie ihn ein.</li>",
-        lblRememberKey: "Key nur im Browser speichern (wird nie in config.js exportiert)",
+        lblRememberKey: "Key nur im Browser speichern",
         uploadTitle: "📄 Vorhandenen Lebenslauf importieren (PDF, Word .docx oder .txt)",
         uploadSub: "Unterstützt jede Sprache — die KI extrahiert und übersetzt in alle gewählten Sprachen.",
         btnChooseFile: "📂 PDF / Word Datei wählen",
@@ -1310,8 +1282,6 @@
         repDegree: "Abschluss",
         repSchool: "Bildungseinrichtung",
         repYear: "Jahr",
-        toastSaved: "config.js lokal gespeichert!",
-        toastDownloaded: "config.js heruntergeladen!",
         toastReset: "Vorlage wiederhergestellt! Klicken Sie auf '👀 Live-Vorschau'.",
         toastPhoto: "Foto hochgeladen & automatisch optimiert!",
         toastAiDone: "KI-Generierung abgeschlossen! Klicken Sie auf '👀 Live-Vorschau'.",
@@ -2588,80 +2558,6 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       } catch (err) {
         alert("Preview storage error: " + err.message);
       }
-    }
-
-    function generateConfigString() {
-      syncCurrentLanguageFields();
-      return `// Generated by ChatFolio MAX Live Demo Builder\nconst SITE_CONFIG = ${JSON.stringify(state, null, 2)};\n`;
-    }
-
-    // Direct GitHub Contents API Push (Updates ai-resume/config.js in hsianoda/hsianoda.github.io)
-    async function pushConfigToGitHub() {
-      const savedToken = localStorage.getItem("chatfolio_gh_pat") || "";
-      const token = prompt("Enter your GitHub Fine-grained Personal Access Token (stored in your browser only):", savedToken);
-      if (!token) return;
-      localStorage.setItem("chatfolio_gh_pat", token.trim());
-
-      const btn = document.getElementById("gh-push-btn");
-      const origText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = "⏳ Pushing...";
-
-      const owner = "hsianoda";
-      const repo = "hsianoda.github.io";
-      const path = "ai-resume/config.js";
-      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-      const headers = {
-        "Authorization": `Bearer ${token.trim()}`,
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json"
-      };
-
-      try {
-        const getRes = await fetch(apiUrl, { headers });
-        const fileData = getRes.ok ? await getRes.json() : {};
-
-        const rawContent = generateConfigString();
-        const base64Content = btoa(unescape(encodeURIComponent(rawContent)));
-
-        const putRes = await fetch(apiUrl, {
-          method: "PUT",
-          headers,
-          body: JSON.stringify({
-            message: "Update ai-resume/config.js via Live Demo Builder",
-            content: base64Content,
-            sha: fileData.sha || undefined
-          })
-        });
-
-        if (!putRes.ok) {
-          const errData = await putRes.json();
-          throw new Error(errData.message || `HTTP ${putRes.status}`);
-        }
-
-        showToast("✅ Pushed to GitHub! Live site updates in ~30–60s.");
-        alert("✅ Successfully updated hsianoda.github.io/ai-resume/config.js!\n\nWait ~30–60 seconds for GitHub Pages to deploy, then refresh index.html.");
-      } catch (err) {
-        console.error(err);
-        alert("❌ GitHub Update Failed:\n\n" + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = origText;
-      }
-    }
-
-    async function saveConfigFile() {
-      const content = generateConfigString();
-      const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "config.js";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(t("toastDownloaded"));
     }
 
     function resetToDefault() {
