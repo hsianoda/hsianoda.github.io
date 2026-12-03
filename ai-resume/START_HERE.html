@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>START HERE — CHATFOLIO MAX Quickstart Console</title>
+  <title>ChatFolio MAX — Interactive Live Demo Console</title>
   <style>
     :root {
       --bg-page: #f7f6f2;
@@ -32,7 +32,7 @@
 
     .console-card {
       width: 100%;
-      max-width: 800px;
+      max-width: 820px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 14px;
@@ -43,7 +43,7 @@
     .hero-banner {
       background: var(--navy-primary);
       color: #ffffff;
-      padding: 30px 36px;
+      padding: 32px 36px;
       border-bottom: 4px solid var(--gold-accent);
     }
 
@@ -53,7 +53,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .version-pill {
@@ -92,8 +92,8 @@
       color: #ffffff;
     }
 
-    .hero-banner h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; }
-    .hero-banner p { font-size: 0.94rem; color: #cbd5e1; }
+    .hero-banner h1 { font-size: 1.65rem; font-weight: 700; margin-bottom: 6px; }
+    .hero-banner p { font-size: 0.95rem; color: #cbd5e1; }
 
     .content-body { padding: 32px 36px; }
 
@@ -114,31 +114,31 @@
       transition: all 0.2s ease;
     }
 
-    .btn-edit {
+    .btn-preview {
       background: var(--navy-primary);
       color: #ffffff;
       border: 2px solid var(--navy-primary);
     }
-    .btn-edit:hover {
+    .btn-preview:hover {
       background: var(--navy-light);
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(20, 33, 61, 0.18);
     }
 
-    .btn-preview {
+    .btn-edit {
       background: var(--gold-soft);
       color: var(--navy-primary);
       border: 2px solid var(--gold-accent);
     }
-    .btn-preview:hover {
+    .btn-edit:hover {
       background: #ece3d2;
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(197, 160, 89, 0.2);
     }
 
     .btn-title { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
-    .btn-edit .btn-title { color: var(--gold-accent); }
-    .btn-desc { font-size: 0.84rem; opacity: 0.9; }
+    .btn-preview .btn-title { color: var(--gold-accent); }
+    .btn-desc { font-size: 0.84rem; opacity: 0.92; }
 
     .steps-title {
       font-size: 0.85rem;
@@ -178,17 +178,16 @@
 
     .step-text h3 { font-size: 0.95rem; color: var(--navy-primary); margin-bottom: 2px; }
     .step-text p { font-size: 0.84rem; color: var(--text-muted); }
-    code { background: #e8e4da; padding: 1px 5px; border-radius: 4px; font-size: 0.82rem; color: var(--navy-primary); }
 
-    .deploy-note {
+    .demo-note {
       background: #f8fafc;
-      border-left: 3px solid var(--navy-primary);
+      border-left: 3px solid var(--gold-accent);
       padding: 12px 16px;
       font-size: 0.83rem;
       color: var(--text-muted);
       border-radius: 0 6px 6px 0;
     }
-    .deploy-note strong { color: var(--navy-primary); }
+    .demo-note strong { color: var(--navy-primary); }
 
     @media (max-width: 600px) {
       .hero-banner, .content-body { padding: 24px 20px; }
@@ -199,7 +198,7 @@
   <div class="console-card">
     <header class="hero-banner">
       <div class="hero-top-row">
-        <span class="version-pill">CHATFOLIO MAX · GLOBAL MULTILINGUAL EDITION</span>
+        <span class="version-pill">CHATFOLIO MAX · INTERACTIVE LIVE DEMO</span>
         <div class="lang-switcher">
           <span>🌐</span>
           <select id="ui-lang-select" onchange="changeUILang(this.value)" aria-label="Interface Language">
@@ -212,52 +211,52 @@
           </select>
         </div>
       </div>
-      <h1 data-i18n="heroTitle">Welcome to Your Interactive Portfolio Kit</h1>
-      <p data-i18n="heroSubtitle">Import your PDF/Word resume with AI, generate multilingual versions, and publish online in 3 minutes.</p>
+      <h1 data-i18n="heroTitle">Experience ChatFolio Interactive Portfolio</h1>
+      <p data-i18n="heroSubtitle">Turn any static resume into a recruiter-ready conversational portfolio with live language switching &amp; instant PDF export.</p>
     </header>
 
     <div class="content-body">
       <div class="action-grid">
-        <a href="builder.html" class="action-btn btn-edit">
-          <span class="btn-title" data-i18n="btnEditTitle">✏️ 1. Edit &amp; AI Auto-Fill Profile</span>
-          <span class="btn-desc" data-i18n="btnEditDesc">Import a PDF/Word resume via AI, generate multi-language portfolios, and customize 6 themes.</span>
+        <a href="index.html" class="action-btn btn-preview">
+          <span class="btn-title" data-i18n="btnPrevTitle">👀 1. Launch Live Portfolio Demo</span>
+          <span class="btn-desc" data-i18n="btnPrevDesc">Test the interactive interview Q&amp;A, visitor language switcher, and 1-click executive PDF export.</span>
         </a>
 
-        <a href="index.html" class="action-btn btn-preview">
-          <span class="btn-title" data-i18n="btnPrevTitle">👀 2. Preview Live Portfolio</span>
-          <span class="btn-desc" data-i18n="btnPrevDesc">Test your interactive chat resume, live language switcher, and 1-click PDF exporter.</span>
+        <a href="builder.html" class="action-btn btn-edit">
+          <span class="btn-title" data-i18n="btnEditTitle">✨ 2. Try AI Visual Builder</span>
+          <span class="btn-desc" data-i18n="btnEditDesc">Test 1-click PDF/Word resume import, switch 6 industry themes, and click Live Preview in your browser.</span>
         </a>
       </div>
 
-      <div class="steps-title" data-i18n="stepsHeading">How It Works (3 Simple Steps)</div>
+      <div class="steps-title" data-i18n="stepsHeading">What You Can Test in This Live Demo</div>
       <div class="step-list">
         <div class="step-item">
           <div class="step-num">1</div>
           <div class="step-text">
-            <h3 data-i18n="step1Title">Import Resume &amp; Generate Multilingual Content</h3>
-            <p data-i18n="step1Desc">Open <strong>Edit &amp; AI Auto-Fill Profile</strong>. Upload an existing PDF/Word resume to generate single or multi-language portfolios, pick from 6 industry themes, upload your headshot, and click <strong>Save &amp; Overwrite config.js</strong>.</p>
+            <h3 data-i18n="step1Title">Interactive Recruiter Screening &amp; Print-to-PDF</h3>
+            <p data-i18n="step1Desc">Open the <strong>Live Portfolio Demo</strong> to experience how hiring managers explore career highlights via guided Q&amp;A buttons, switch languages on the fly, and export a clean single-page PDF resume.</p>
           </div>
         </div>
 
         <div class="step-item">
           <div class="step-num">2</div>
           <div class="step-text">
-            <h3 data-i18n="step2Title">Verify Chat, Language Switcher &amp; PDF Output</h3>
-            <p data-i18n="step2Desc">Click <strong>Preview Live Portfolio</strong> to test your conversation flows, switch visitor languages in the top bar, and click <strong>Export PDF</strong> to verify your single-page executive resume.</p>
+            <h3 data-i18n="step2Title">No-Code Visual Customizer &amp; 6 Industry Themes</h3>
+            <p data-i18n="step2Desc">Open the <strong>AI Visual Builder</strong> to switch between 6 industry color palettes, edit profile sections, or test AI resume extraction with your own Gemini/OpenAI API key—then click <strong>Live Preview</strong> to see your changes immediately.</p>
           </div>
         </div>
 
         <div class="step-item">
           <div class="step-num">3</div>
           <div class="step-text">
-            <h3 data-i18n="step3Title">Publish Online for Free</h3>
-            <p data-i18n="step3Desc">Upload <code>index.html</code>, <code>style.css</code>, <code>app.js</code>, and <code>config.js</code> to <strong>Netlify Drop</strong>, <strong>Vercel</strong>, or <strong>GitHub Pages</strong> for a free, permanent portfolio URL.</p>
+            <h3 data-i18n="step3Title">100% Static &amp; Zero Monthly Hosting Fees</h3>
+            <p data-i18n="step3Desc">When you download the kit, you get clean, standalone HTML/CSS/JS files that deploy for free in minutes on <strong>GitHub Pages</strong>, <strong>Netlify Drop</strong>, or <strong>Vercel</strong>—no database or subscription required.</p>
           </div>
         </div>
       </div>
 
-      <div class="deploy-note" data-i18n="securityNote">
-        <strong>Security Tip:</strong> When uploading your portfolio to a public hosting platform, only upload the 4 core files (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>config.js</code>). Keep <code>START_HERE.html</code> and <code>builder.html</code> locally on your computer for future edits.
+      <div class="demo-note" data-i18n="demoNote">
+        <strong>Sandbox Privacy Note:</strong> Any edits or AI generations you test in this online builder stay 100% locally in your own browser session via <strong>Live Preview</strong> and never overwrite the public demo data.
       </div>
     </div>
   </div>
@@ -265,100 +264,100 @@
   <script>
     const I18N_START = {
       "en": {
-        heroTitle: "Welcome to Your Interactive Portfolio Kit",
-        heroSubtitle: "Import your PDF/Word resume with AI, generate multilingual versions, and publish online in 3 minutes.",
-        btnEditTitle: "✏️ 1. Edit & AI Auto-Fill Profile",
-        btnEditDesc: "Import a PDF/Word resume via AI, generate multi-language portfolios, and customize 6 themes.",
-        btnPrevTitle: "👀 2. Preview Live Portfolio",
-        btnPrevDesc: "Test your interactive chat resume, live language switcher, and 1-click PDF exporter.",
-        stepsHeading: "How It Works (3 Simple Steps)",
-        step1Title: "Import Resume & Generate Multilingual Content",
-        step1Desc: "Open <strong>Edit & AI Auto-Fill Profile</strong>. Upload an existing PDF/Word resume to generate single or multi-language portfolios, pick from 6 industry themes, upload your headshot, and click <strong>Save & Overwrite config.js</strong>.",
-        step2Title: "Verify Chat, Language Switcher & PDF Output",
-        step2Desc: "Click <strong>Preview Live Portfolio</strong> to test your conversation flows, switch visitor languages in the top bar, and click <strong>Export PDF</strong> to verify your executive PDF resume.",
-        step3Title: "Publish Online for Free",
-        step3Desc: "Upload <code>index.html</code>, <code>style.css</code>, <code>app.js</code>, and <code>config.js</code> to <strong>Netlify Drop</strong>, <strong>Vercel</strong>, or <strong>GitHub Pages</strong> for a free, permanent portfolio URL.",
-        securityNote: "<strong>Security Tip:</strong> When uploading your portfolio to a public hosting platform, only upload the 4 core files (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>config.js</code>). Keep <code>START_HERE.html</code> and <code>builder.html</code> locally on your computer for future edits."
+        heroTitle: "Experience ChatFolio Interactive Portfolio",
+        heroSubtitle: "Turn any static resume into a recruiter-ready conversational portfolio with live language switching & instant PDF export.",
+        btnPrevTitle: "👀 1. Launch Live Portfolio Demo",
+        btnPrevDesc: "Test the interactive interview Q&A, visitor language switcher, and 1-click executive PDF export.",
+        btnEditTitle: "✨ 2. Try AI Visual Builder",
+        btnEditDesc: "Test 1-click PDF/Word resume import, switch 6 industry themes, and click Live Preview in your browser.",
+        stepsHeading: "What You Can Test in This Live Demo",
+        step1Title: "Interactive Recruiter Screening & Print-to-PDF",
+        step1Desc: "Open the <strong>Live Portfolio Demo</strong> to experience how hiring managers explore career highlights via guided Q&A buttons, switch languages on the fly, and export a clean single-page PDF resume.",
+        step2Title: "No-Code Visual Customizer & 6 Industry Themes",
+        step2Desc: "Open the <strong>AI Visual Builder</strong> to switch between 6 industry color palettes, edit profile sections, or test AI resume extraction with your own Gemini/OpenAI API key—then click <strong>Live Preview</strong> to see your changes immediately.",
+        step3Title: "100% Static & Zero Monthly Hosting Fees",
+        step3Desc: "When you download the kit, you get clean, standalone HTML/CSS/JS files that deploy for free in minutes on <strong>GitHub Pages</strong>, <strong>Netlify Drop</strong>, or <strong>Vercel</strong>—no database or subscription required.",
+        demoNote: "<strong>Sandbox Privacy Note:</strong> Any edits or AI generations you test in this online builder stay 100% locally in your own browser session via <strong>Live Preview</strong> and never overwrite the public demo data."
       },
       "zh-TW": {
-        heroTitle: "歡迎使用您的 AI 互動式作品集與履歷套件",
-        heroSubtitle: "一鍵匯入 PDF / Word 舊履歷並由 AI 生成多國語言版本，免寫程式 3 分鐘免費上線。",
-        btnEditTitle: "✏️ 1. 編輯與 AI 自動生成履歷",
-        btnEditDesc: "上傳 PDF/Word 履歷讓 AI 自動改寫與翻譯多語系、切換 6 大產業主題並上傳大頭照。",
-        btnPrevTitle: "👀 2. 預覽互動作品集網頁",
-        btnPrevDesc: "測試對話式面試問答、前台多國語言即時切換與一鍵匯出商務 PDF 履歷。",
-        stepsHeading: "三步驟快速上線流程",
-        step1Title: "匯入舊履歷並生成多語系內容",
-        step1Desc: "點擊上方<strong>編輯與 AI 自動生成履歷</strong>，上傳現有的 PDF 或 Word 履歷即可自動提煉並翻譯多國語言版本，挑選 6 大產業配色並按<strong>儲存並覆蓋 config.js</strong>。",
-        step2Title: "測試對話流程、語系切換與 PDF 匯出",
-        step2Desc: "點擊<strong>預覽互動作品集網頁</strong>檢查問答按鈕與右上角多語系切換效果，並點擊 <strong>Export PDF</strong> 確認乾淨的商務 PDF 排版。",
-        step3Title: "免費發布至網路取得專屬網址",
-        step3Desc: "只需將 <code>index.html</code>、<code>style.css</code>、<code>app.js</code> 與 <code>config.js</code> 拖曳上傳至 <strong>Netlify Drop</strong>、<strong>Vercel</strong> 或 <strong>GitHub Pages</strong> 即可永久免費上線。",
-        securityNote: "<strong>安全提醒：</strong> 發布到公開網路空間時，請<strong>只上傳</strong>上述 4 個核心檔案。<code>START_HERE.html</code> 與 <code>builder.html</code> 請保留在您的個人電腦中供日後修改使用。"
+        heroTitle: "體驗 ChatFolio 互動式 AI 履歷與作品集",
+        heroSubtitle: "將傳統靜態履歷升級為面試官專屬的對話式作品集，支援前台多語系即時切換與一鍵單頁 PDF 匯出。",
+        btnPrevTitle: "👀 1. 體驗前台互動作品集 Demo",
+        btnPrevDesc: "親自點擊面試問答氣泡、測試右上角多國語言即時切換，並試用一鍵商務 PDF 履歷匯出。",
+        btnEditTitle: "✨ 2. 試玩 AI 視覺化編輯器",
+        btnEditDesc: "體驗 PDF/Word 履歷匯入、即時切換 6 大產業配色主題，並按「線上即時預覽」查看修改效果。",
+        stepsHeading: "線上展示站功能亮點導覽",
+        step1Title: "互動式面試篩選問答 ＋ 單頁 PDF 履歷匯出",
+        step1Desc: "點擊進入<strong>前台互動作品集 Demo</strong>，體驗企業人資如何透過引導式問答快速了解您的核心績效，並一鍵列印輸出乾淨的商務 PDF 履歷。",
+        step2Title: "免寫程式視覺編輯器 ＋ 6 大產業專屬主題",
+        step2Desc: "點擊進入<strong>AI 視覺化編輯器</strong>，可自由切換 6 種產業主題色、修改內容或填入自己的 Gemini/OpenAI 金鑰測試 AI 自動生成，按下<strong>線上即時預覽</strong>即可在瀏覽器看到修改結果。",
+        step3Title: "純靜態網頁架構，終身零月費託管",
+        step3Desc: "購買完整套件後即可取得乾淨獨立的 HTML/CSS/JS 原始碼，可免費部署於 <strong>GitHub Pages</strong>、<strong>Netlify Drop</strong> 或 <strong>Vercel</strong>，無需資料庫與任何月租費。",
+        demoNote: "<strong>試玩隱私說明：</strong> 您在線上編輯器所做的任何修改、上傳的履歷與 <strong>線上即時預覽</strong> 皆僅保存在您個人的瀏覽器暫存中，不會影響公開展示站的原始資料。"
       },
       "zh-CN": {
-        heroTitle: "欢迎使用您的 AI 交互式作品集与简历套件",
-        heroSubtitle: "一键导入 PDF / Word 旧简历并由 AI 生成多语言版本，零代码 3 分钟免费上线。",
-        btnEditTitle: "✏️ 1. 编辑与 AI 自动生成简历",
-        btnEditDesc: "上传 PDF/Word 简历让 AI 自动润色与翻译多语言、切换 6 大行业主题并上传头像。",
-        btnPrevTitle: "👀 2. 预览交互作品集网页",
-        btnPrevDesc: "测试对话式面试问答、前台多语言实时切换与一键导出商务 PDF 简历。",
-        stepsHeading: "三步快速上线流程",
-        step1Title: "导入旧简历并生成多语言内容",
-        step1Desc: "点击上方<strong>编辑与 AI 自动生成简历</strong>，上传现有的 PDF 或 Word 简历即可自动提炼并翻译多语言版本，挑选 6 大行业配色并点击<strong>保存并覆盖 config.js</strong>。",
-        step2Title: "测试对话流程、语言切换与 PDF 导出",
-        step2Desc: "点击<strong>预览交互作品集网页</strong>检查问答按钮与右上角多语言切换效果，并点击 <strong>Export PDF</strong> 确认商务 PDF 排版。",
-        step3Title: "免费发布至网络获取专属网址",
-        step3Desc: "只需将 <code>index.html</code>、<code>style.css</code>、<code>app.js</code> 与 <code>config.js</code> 拖拽上传至 <strong>Netlify Drop</strong>、<strong>Vercel</strong> 或 <strong>GitHub Pages</strong> 即可永久免费上线。",
-        securityNote: "<strong>安全提示：</strong> 发布到公开网站时，请<strong>仅上传</strong>上述 4 个核心文件。<code>START_HERE.html</code> 与 <code>builder.html</code> 请保留在您的电脑本地用于日后编辑。"
+        heroTitle: "体验 ChatFolio 交互式 AI 简历与作品集",
+        heroSubtitle: "将传统静态简历升级为面试官专属的对话式作品集，支持前台多语言实时切换与一键单页 PDF 导出。",
+        btnPrevTitle: "👀 1. 体验前台交互作品集 Demo",
+        btnPrevDesc: "亲自点击面试问答气泡、测试右上角多语言实时切换，并试用一键商务 PDF 简历导出。",
+        btnEditTitle: "✨ 2. 试玩 AI 可视化编辑器",
+        btnEditDesc: "体验 PDF/Word 简历导入、实时切换 6 大行业配色主题，并按「在线实时预览」查看修改效果。",
+        stepsHeading: "在线演示站功能亮点导览",
+        step1Title: "交互式面试筛选问答 ＋ 单页 PDF 简历导出",
+        step1Desc: "点击进入<strong>前台交互作品集 Demo</strong>，体验企业 HR 如何通过引导式问答快速了解您的核心绩效，并一键打印导出干净的商务 PDF 简历。",
+        step2Title: "零代码视觉编辑器 ＋ 6 大行业专属主题",
+        step2Desc: "点击进入<strong>AI 可视化编辑器</strong>，可自由切换 6 种行业主题色、修改内容或填入自己的 Gemini/OpenAI 密钥测试 AI 自动生成，按下<strong>在线实时预览</strong>即可在浏览器看到修改结果。",
+        step3Title: "纯静态网页架构，终身零月费托管",
+        step3Desc: "购买完整套件后即可获取干净独立的 HTML/CSS/JS 源码，可免费部署于 <strong>GitHub Pages</strong>、<strong>Netlify Drop</strong> 或 <strong>Vercel</strong>，无需数据库与任何月租费。",
+        demoNote: "<strong>试玩隐私说明：</strong> 您在在线编辑器所做的任何修改、上传的简历与 <strong>在线实时预览</strong> 皆仅保存在您个人的浏览器缓存中，不会影响公开演示站的原始数据。"
       },
       "ja": {
-        heroTitle: "AI対話型ポートフォリオ＆PDF履歴書キットへようこそ",
-        heroSubtitle: "既存のPDF・Word履歴書をAIで多言語化＆自動生成。ノーコードで3分で公開できます。",
-        btnEditTitle: "✏️ 1. プロフィール編集・AI自動生成",
-        btnEditDesc: "PDF/Word履歴書を読み込み、AIによる多言語翻訳・6種類の業界別テーマ設定を行います。",
-        btnPrevTitle: "👀 2. ポートフォリオをプレビュー",
-        btnPrevDesc: "対話型Q&A、訪問者向けの多言語切り替え、ワンクリックPDF出力をテストします。",
-        stepsHeading: "ご利用の流れ（簡単3ステップ）",
-        step1Title: "履歴書のインポートと多言語コンテンツ生成",
-        step1Desc: "<strong>プロフィール編集・AI自動生成</strong>を開き、PDF/Word履歴書をアップロードしてAI自動生成を実行します。テーマと写真を設定後、<strong>Save & Overwrite config.js</strong> で保存します。",
-        step2Title: "チャット機能・言語切り替え・PDF出力の確認",
-        step2Desc: "<strong>ポートフォリオをプレビュー</strong>を開き、質問ボタンや右上の言語切り替え、<strong>Export PDF</strong> による職務経歴書レイアウトを確認します。",
-        step3Title: "無料でWeb公開",
-        step3Desc: "<code>index.html</code>、<code>style.css</code>、<code>app.js</code>、<code>config.js</code> の4ファイルを <strong>Netlify Drop</strong> や <strong>Vercel</strong> にドラッグ＆ドロップするだけで公開完了です。",
-        securityNote: "<strong>セキュリティ上の注意：</strong> 公開サーバーには上記4つのコアファイルのみをアップロードしてください。<code>START_HERE.html</code> と <code>builder.html</code> は編集用としてPC内に保管してください。"
+        heroTitle: "ChatFolio AI対話型ポートフォリオを体験",
+        heroSubtitle: "従来の履歴書を、採用担当者向けの対話型ポートフォリオへ。多言語切替とワンクリックPDF出力に対応。",
+        btnPrevTitle: "👀 1. ライブポートフォリオ Demo を見る",
+        btnPrevDesc: "対話型Q&A、右上の多言語切り替え、ワンクリック職務経歴書PDF出力を実際にお試しいただけます。",
+        btnEditTitle: "✨ 2. AIビジュアルビルダーを試す",
+        btnEditDesc: "6種類の業界別カラーテーマ切替や編集を行い、「ライブプレビュー」で即時確認できます。",
+        stepsHeading: "このライブデモでお試しいただける機能",
+        step1Title: "対話型Q&Aフロー＆ワンクリックPDF履歴書出力",
+        step1Desc: "<strong>ライブポートフォリオ Demo</strong> を開き、採用担当者が質問ボタンから実績を確認し、1ページ構成のPDF履歴書を出力する流れをご体験ください。",
+        step2Title: "ノーコード編集＆6種類の業界別カラーテーマ",
+        step2Desc: "<strong>AIビジュアルビルダー</strong> でカラーテーマの変更やテキスト編集、ご自身のAPIキーを使ったAI生成を試し、<strong>ライブプレビュー</strong> で即座に画面を確認できます。",
+        step3Title: "100%静的サイト構成・月額サーバー代ゼロ",
+        step3Desc: "製品版キットには独立したHTML/CSS/JSファイル一式が含まれ、<strong>GitHub Pages</strong> や <strong>Netlify</strong> で永久無料で公開できます。",
+        demoNote: "<strong>プライバシー保護：</strong> オンラインビルダーでの編集内容やプレビューはすべてお使いのブラウザ内のみに保持され、公開デモデータが書き換わることはありません。"
       },
       "es": {
-        heroTitle: "Bienvenido a tu Kit de Portafolio Interactivo y CV con IA",
-        heroSubtitle: "Importa tu CV en PDF o Word con IA, genera versiones multilingües y publícalo gratis en 3 minutos.",
-        btnEditTitle: "✏️ 1. Editar y Autocompletar con IA",
-        btnEditDesc: "Sube tu CV en PDF/Word para traducción multilingüe con IA, elige entre 6 temas y sube tu foto.",
-        btnPrevTitle: "👀 2. Vista Previa del Portafolio",
-        btnPrevDesc: "Prueba el chat interactivo, el selector de idiomas en vivo y la exportación a PDF.",
-        stepsHeading: "Cómo Funciona (3 Pasos Simples)",
-        step1Title: "Importa tu CV y Genera Contenido Multilingüe",
-        step1Desc: "Abre <strong>Editar y Autocompletar con IA</strong>. Sube tu CV en PDF o Word para generar versiones en varios idiomas, elige un tema y haz clic en <strong>Save & Overwrite config.js</strong>.",
-        step2Title: "Verifica el Chat, Idiomas y el PDF",
-        step2Desc: "Haz clic en <strong>Vista Previa del Portafolio</strong> para probar las preguntas, cambiar el idioma en la barra superior y descargar tu CV con <strong>Export PDF</strong>.",
-        step3Title: "Publica Online Gratis",
-        step3Desc: "Sube <code>index.html</code>, <code>style.css</code>, <code>app.js</code> y <code>config.js</code> a <strong>Netlify Drop</strong>, <strong>Vercel</strong> o <strong>GitHub Pages</strong> para obtener tu enlace gratuito.",
-        securityNote: "<strong>Nota de Seguridad:</strong> Al publicar en internet, sube <strong>únicamente</strong> los 4 archivos principales (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>config.js</code>). Guarda <code>START_HERE.html</code> y <code>builder.html</code> en tu computadora."
+        heroTitle: "Explora ChatFolio Portafolio Interactivo con IA",
+        heroSubtitle: "Convierte cualquier CV tradicional en un portafolio conversacional con selector de idiomas y exportación a PDF.",
+        btnPrevTitle: "👀 1. Ver Demo del Portafolio en Vivo",
+        btnPrevDesc: "Prueba las preguntas interactivas, el selector de idiomas y la exportación instantánea a CV en PDF.",
+        btnEditTitle: "✨ 2. Probar Constructor Visual con IA",
+        btnEditDesc: "Cambia entre 6 temas de color por industria, edita secciones y usa Vista Previa al instante.",
+        stepsHeading: "Qué Puedes Probar en Esta Demo",
+        step1Title: "Entrevista Interactiva y Exportación a PDF",
+        step1Desc: "Abre la <strong>Demo del Portafolio en Vivo</strong> para ver cómo los reclutadores exploran tus logros mediante preguntas guiadas y descargan tu CV en PDF.",
+        step2Title: "Editor Visual Sin Código y 6 Temas por Industria",
+        step2Desc: "Abre el <strong>Constructor Visual con IA</strong> para probar los 6 temas de color, editar textos o probar la importación con tu clave API y ver los cambios con <strong>Vista Previa</strong>.",
+        step3Title: "100% Estático y Sin Cuotas Mensuales",
+        step3Desc: "Al adquirir el kit obtienes archivos HTML/CSS/JS listos para publicar gratis en <strong>GitHub Pages</strong>, <strong>Netlify Drop</strong> o <strong>Vercel</strong>.",
+        demoNote: "<strong>Privacidad:</strong> Cualquier cambio que pruebes en este editor en línea permanece 100% en tu navegador mediante <strong>Vista Previa</strong> y no altera la demo pública."
       },
       "de": {
-        heroTitle: "Willkommen bei Ihrem KI-gestützten Interaktiven Portfolio-Kit",
-        heroSubtitle: "PDF-/Word-Lebenslauf per KI importieren, mehrsprachig generieren und in 3 Minuten kostenlos veröffentlichen.",
-        btnEditTitle: "✏️ 1. Profil bearbeiten & KI-Auto-Fill",
-        btnEditDesc: "PDF-/Word-Lebenslauf hochladen, per KI mehrsprachig übersetzen und aus 6 Branchen-Themes wählen.",
-        btnPrevTitle: "👀 2. Live-Portfolio Vorschau",
-        btnPrevDesc: "Interaktiven Chat, Sprachumschalter für Recruiter und 1-Klick-PDF-Export testen.",
-        stepsHeading: "So funktioniert es (3 einfache Schritte)",
-        step1Title: "Lebenslauf importieren & mehrsprachig generieren",
-        step1Desc: "Öffnen Sie <strong>Profil bearbeiten & KI-Auto-Fill</strong>. Laden Sie Ihren PDF-/Word-Lebenslauf hoch, wählen Sie Ihr Design-Theme und klicken Sie auf <strong>Save & Overwrite config.js</strong>.",
-        step2Title: "Chat, Sprachumschalter & PDF prüfen",
-        step2Desc: "Öffnen Sie die <strong>Live-Portfolio Vorschau</strong>, testen Sie die Interview-Fragen, wechseln Sie oben die Sprache und prüfen Sie den <strong>Export PDF</strong> Lebenslauf.",
-        step3Title: "Kostenlos online veröffentlichen",
-        step3Desc: "Laden Sie <code>index.html</code>, <code>style.css</code>, <code>app.js</code> und <code>config.js</code> per Drag & Drop bei <strong>Netlify Drop</strong>, <strong>Vercel</strong> oder <strong>GitHub Pages</strong> hoch.",
-        securityNote: "<strong>Sicherheitshinweis:</strong> Laden Sie nur die 4 Kerndateien (<code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>config.js</code>) hoch. Behalten Sie <code>START_HERE.html</code> und <code>builder.html</code> lokal auf Ihrem PC."
+        heroTitle: "ChatFolio Interaktives KI-Portfolio erleben",
+        heroSubtitle: "Verwandeln Sie jeden klassischen Lebenslauf in ein interaktives Portfolio mit Sprachumschalter & PDF-Export.",
+        btnPrevTitle: "👀 1. Live-Portfolio Demo starten",
+        btnPrevDesc: "Testen Sie den interaktiven Interview-Chat, den Sprachumschalter und den 1-Klick-PDF-Export.",
+        btnEditTitle: "✨ 2. KI-Visual Builder testen",
+        btnEditDesc: "Wechseln Sie zwischen 6 Branchen-Themes und prüfen Sie Änderungen sofort per Live-Vorschau.",
+        stepsHeading: "Funktionen in dieser Live-Demo",
+        step1Title: "Interaktives Recruiter-Q&A & PDF-Lebenslauf",
+        step1Desc: "Öffnen Sie die <strong>Live-Portfolio Demo</strong> und erleben Sie, wie Recruiter per Klick Ihre Erfolge abrufen und einen sauberen PDF-Lebenslauf exportieren.",
+        step2Title: "No-Code Visual Builder & 6 Branchen-Themes",
+        step2Desc: "Testen Sie im <strong>KI-Visual Builder</strong> alle 6 Farbthemes oder den KI-Import mit Ihrem eigenen API-Key und prüfen Sie das Ergebnis per <strong>Live-Vorschau</strong>.",
+        step3Title: "100% Statisch & Keine monatlichen Hosting-Gebühren",
+        step3Desc: "Nach dem Kauf erhalten Sie saubere HTML/CSS/JS-Dateien, die kostenlos auf <strong>GitHub Pages</strong>, <strong>Netlify Drop</strong> oder <strong>Vercel</strong> gehostet werden können.",
+        demoNote: "<strong>Datenschutz-Hinweis:</strong> Alle Änderungen in diesem Online-Builder bleiben über die <strong>Live-Vorschau</strong> lokal in Ihrem Browser und überschreiben niemals die öffentliche Demo."
       }
     };
 

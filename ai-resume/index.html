@@ -40,6 +40,19 @@
   <section id="print-resume" class="print-only"></section>
 
   <script src="config.js"></script>
+  <script>
+    // 偵測 ?preview=1 參數，載入訪客在 builder.html 的即時修改暫存
+    if (new URLSearchParams(window.location.search).get("preview") === "1") {
+      try {
+        const previewData = localStorage.getItem("chatfolio_live_preview");
+        if (previewData) {
+          Object.assign(SITE_CONFIG, JSON.parse(previewData));
+        }
+      } catch (e) {
+        console.warn("Live preview load failed:", e);
+      }
+    }
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
