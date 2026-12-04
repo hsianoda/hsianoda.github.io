@@ -22,7 +22,7 @@
       </div>
       <div class="header-actions" style="align-items:center; flex-wrap:wrap;">
         <select id="visitor-lang-select" class="btn-outline" style="display:none; font-weight:600; padding:7px 10px;" aria-label="Switch Portfolio Language"></select>
-        <button id="export-pdf-btn" class="btn-outline" title="Save as Traditional PDF Resume">Export PDF</button>
+        <button id="export-pdf-btn" class="btn-outline" title="Preview & Export A4 PDF Resume">Resume / PDF</button>
         <button id="reset-chat" class="btn-outline" title="Restart Conversation">Reset</button>
         <a id="header-email-btn" href="#" class="btn-gold">Contact</a>
       </div>
@@ -36,12 +36,24 @@
     </footer>
   </div>
 
-  <!-- Hidden Executive PDF Resume (Rendered automatically upon Print / Export PDF) -->
-  <section id="print-resume" class="print-only"></section>
+  <!-- A4 Resume Preview Modal (Prints cleanly as A4 PDF without modal chrome) -->
+  <div id="pdf-modal-backdrop" class="pdf-modal-backdrop" aria-hidden="true">
+    <div class="pdf-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+      <div class="pdf-modal-toolbar no-print">
+        <span id="pdf-modal-title" class="pdf-modal-heading">A4 Executive Resume Preview</span>
+        <div class="pdf-modal-actions">
+          <button type="button" id="modal-print-btn" class="btn-gold">🖨️ Print / Save PDF</button>
+          <button type="button" id="modal-close-btn" class="btn-outline">✕ Close</button>
+        </div>
+      </div>
+      <div class="pdf-modal-scroll">
+        <section id="print-resume" class="print-only a4-sheet"></section>
+      </div>
+    </div>
+  </div>
 
   <script src="config.js"></script>
   <script>
-    // 偵測 ?preview=1 參數，載入訪客在 builder.html 的即時修改暫存
     if (new URLSearchParams(window.location.search).get("preview") === "1") {
       try {
         const previewData = localStorage.getItem("chatfolio_live_preview");

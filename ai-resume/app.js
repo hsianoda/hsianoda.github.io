@@ -2,7 +2,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const UI_LABELS = {
     "en": {
       selectTopic: "Select a topic to ask:",
-      exportPdf: "Export PDF",
+      exportPdf: "Resume / PDF",
+      modalTitle: "A4 Executive Resume Preview",
+      printPdf: "🖨️ Print / Save PDF",
+      closeModal: "✕ Close",
       reset: "Reset",
       contact: "Contact",
       typing: "Typing...",
@@ -19,7 +22,10 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     "zh-TW": {
       selectTopic: "請點選您想了解的面試問題：",
-      exportPdf: "匯出 PDF 履歷",
+      exportPdf: "檢視 / 匯出 PDF",
+      modalTitle: "A4 商務履歷即時預覽",
+      printPdf: "🖨️ 列印 / 儲存 PDF",
+      closeModal: "✕ 關閉",
       reset: "重新對話",
       contact: "聯絡我",
       typing: "輸入中...",
@@ -36,7 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     "zh-CN": {
       selectTopic: "请点击您想了解的面试问题：",
-      exportPdf: "导出 PDF 简历",
+      exportPdf: "查看 / 导出 PDF",
+      modalTitle: "A4 商务简历实时预览",
+      printPdf: "🖨️ 打印 / 保存 PDF",
+      closeModal: "✕ 关闭",
       reset: "重新对话",
       contact: "联系我",
       typing: "输入中...",
@@ -53,7 +62,10 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     "ja": {
       selectTopic: "質問したいトピックを選択してください：",
-      exportPdf: "PDF履歴書出力",
+      exportPdf: "履歴書 / PDF出力",
+      modalTitle: "A4 職務経歴書プレビュー",
+      printPdf: "🖨️ 印刷 / PDF保存",
+      closeModal: "✕ 閉じる",
       reset: "リセット",
       contact: "お問い合わせ",
       typing: "入力中...",
@@ -70,7 +82,10 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     "es": {
       selectTopic: "Selecciona un tema para preguntar:",
-      exportPdf: "Exportar PDF",
+      exportPdf: "Ver / Exportar PDF",
+      modalTitle: "Vista Previa de Currículum A4",
+      printPdf: "🖨️ Imprimir / Guardar PDF",
+      closeModal: "✕ Cerrar",
       reset: "Reiniciar",
       contact: "Contactar",
       typing: "Escribiendo...",
@@ -87,7 +102,10 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     "de": {
       selectTopic: "Wählen Sie ein Thema für Ihre Frage:",
-      exportPdf: "PDF Exportieren",
+      exportPdf: "Lebenslauf / PDF",
+      modalTitle: "A4 Lebenslauf-Vorschau",
+      printPdf: "🖨️ Drucken / PDF speichern",
+      closeModal: "✕ Schließen",
       reset: "Zurücksetzen",
       contact: "Kontakt",
       typing: "Schreibt...",
@@ -113,16 +131,13 @@ document.addEventListener("DOMContentLoaded", () => {
     "de": "🌐 Deutsch"
   };
 
-  // Determine available languages (supports both v4.0 multilingual config and v3.x single-language config)
   const isMultilingual = SITE_CONFIG.languages && Object.keys(SITE_CONFIG.languages).length > 0;
   const availableLangs = isMultilingual ? Object.keys(SITE_CONFIG.languages) : [SITE_CONFIG.defaultLang || "en"];
   let currentLang = availableLangs.includes(SITE_CONFIG.defaultLang) ? SITE_CONFIG.defaultLang : availableLangs[0];
 
-  // Apply Global Theme
   const globalTheme = SITE_CONFIG.theme || SITE_CONFIG.profile?.theme || "navy-gold";
   document.documentElement.setAttribute("data-theme", globalTheme);
 
-  // Setup Visitor Language Switcher if > 1 language exists
   const langSelect = document.getElementById("visitor-lang-select");
   if (availableLangs.length > 1) {
     langSelect.style.display = "inline-block";
@@ -153,13 +168,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const formatText = (text) => String(text || "").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
   const chatStream = document.getElementById("chat-stream");
   const promptButtons = document.getElementById("prompt-buttons");
+  const pdfModal = document.getElementById("pdf-modal-backdrop");
+
+  function openResumeModal() {
+    pdfModal.classList.add("open");
+    pdfModal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeResumeModal() {
+    pdfModal.classList.remove("open");
+    pdfModal.setAttribute("aria-hidden", "true");
+  }
 
   function renderPortfolio() {
     const data = getActiveData();
     const { profile, welcomeMessages, qaFlows, experience, projects, education, skills } = data;
     const labels = UI_LABELS[currentLang] || UI_LABELS["en"];
 
-    // Update UI Chrome & Header
     document.title = `${profile.name} — Interactive Portfolio`;
     document.getElementById("user-avatar").src = profile.avatar;
     document.getElementById("user-name").textContent = profile.name;
@@ -168,10 +193,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("header-email-btn").href = `mailto:${profile.email}`;
     document.getElementById("header-email-btn").textContent = labels.contact;
     document.getElementById("export-pdf-btn").textContent = labels.exportPdf;
+    document.getElementById("pdf-modal-title").textContent = labels.modalTitle;
+    document.getElementById("modal-print-btn").textContent = labels.printPdf;
+    document.getElementById("modal-close-btn").textContent = labels.closeModal;
     document.getElementById("reset-chat").textContent = labels.reset;
     document.getElementById("dock-label").textContent = labels.selectTopic;
 
-    // Build Executive PDF Resume Layout
     const printContainer = document.getElementById("print-resume");
 
     const expHTML = (experience || []).map(exp => `
@@ -239,7 +266,6 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
 
-    // Chat Helpers
     function appendMessage(sender, htmlContent) {
       const row = document.createElement("div");
       row.className = `msg-row msg-${sender}`;
@@ -310,7 +336,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.getElementById("reset-chat").onclick = renderPortfolio;
-  document.getElementById("export-pdf-btn").onclick = () => window.print();
+  document.getElementById("export-pdf-btn").onclick = openResumeModal;
+  document.getElementById("modal-close-btn").onclick = closeResumeModal;
+  document.getElementById("modal-print-btn").onclick = () => window.print();
+  pdfModal.onclick = (e) => {
+    if (e.target === pdfModal) closeResumeModal();
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pdfModal.classList.contains("open")) {
+      closeResumeModal();
+    }
+  });
 
   renderPortfolio();
 });

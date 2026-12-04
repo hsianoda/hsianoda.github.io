@@ -117,6 +117,13 @@
     .btn-outline-light:hover { border-color: var(--gold-accent); color: #fff; }
     .btn-navy { background: var(--navy-primary); color: #fff; }
     .btn-navy:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-demo-fill {
+      background: #ffffff; color: var(--navy-primary);
+      border: 1.5px solid var(--gold-accent);
+    }
+    .btn-demo-fill:hover:not(:disabled) {
+      background: var(--gold-soft);
+    }
     .btn-danger { background: #fee2e2; color: var(--danger); padding: 5px 10px; font-size: 0.78rem; }
     .btn-danger:hover { background: #fecaca; }
 
@@ -137,6 +144,16 @@
     .card-header h2 { font-size: 1.08rem; color: var(--navy-primary); display: flex; align-items: center; gap: 8px; }
     .step-badge { background: var(--navy-primary); color: #ffffff; font-size: 0.74rem; padding: 2px 8px; border-radius: 4px; }
     .ai-badge { background: var(--gold-accent); color: #ffffff; font-size: 0.74rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+
+    .demo-quick-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: #ffffff; border: 1.5px solid var(--gold-accent);
+      padding: 12px 16px; border-radius: 8px; margin-bottom: 16px;
+      box-shadow: 0 3px 10px rgba(197, 160, 89, 0.12);
+    }
+    .demo-quick-text { display: flex; flex-direction: column; }
+    .demo-quick-text strong { font-size: 0.9rem; color: var(--navy-primary); }
+    .demo-quick-text span { font-size: 0.77rem; color: var(--text-muted); }
 
     .grid-2 {
       display: grid;
@@ -323,11 +340,22 @@
         <span class="hint" data-i18n="aiPrivacyHint">100% browser-based — your files &amp; API key never leave your device</span>
       </div>
 
+      <!-- No API Key 1-Click 6-Language Demo Simulation Banner -->
+      <div class="demo-quick-banner">
+        <div class="demo-quick-text">
+          <strong data-i18n="demoQuickTitle">⚡ No API Key? Try Instant 6-Language Simulation</strong>
+          <span data-i18n="demoQuickSub">Populate all 6 languages in 1 click to test the visitor language switcher &amp; A4 PDF preview immediately.</span>
+        </div>
+        <button type="button" id="btn-demo-load" class="btn btn-demo-fill" onclick="load6LangDemoSimulation()" data-i18n="btnDemoLoad">
+          ⚡ Load 6-Language Demo Data
+        </button>
+      </div>
+
       <div class="grid-2">
         <div class="form-group">
           <label data-i18n="lblProvider">AI Provider</label>
           <select id="ai-provider" onchange="updateProviderUI()">
-            <option value="gemini" data-i18n="optGemini">Google Gemini (Auto-Fallback Fleet — Free Tier)</option>
+            <option value="gemini" data-i18n="optGemini">Google Gemini (Auto-Detect Latest Model — Free Tier)</option>
             <option value="openai" data-i18n="optOpenai">OpenAI GPT-4o-mini (Requires Prepaid API Credits)</option>
           </select>
         </div>
@@ -647,8 +675,12 @@
         badgeAi: "AI ASSISTANT",
         aiCardTitle: "1-Click PDF / Word Import & Multilingual AI Generator",
         aiPrivacyHint: "100% browser-based — your files & API key never leave your device",
+        demoQuickTitle: "⚡ No API Key? Try Instant 6-Language Simulation",
+        demoQuickSub: "Populate all 6 languages in 1 click to test the visitor language switcher & A4 PDF preview immediately.",
+        btnDemoLoad: "⚡ Load 6-Language Demo Data",
+        toastDemoLoaded: "All 6 languages populated! Click '👀 Live Preview' at top-right to test.",
         lblProvider: "AI Provider",
-        optGemini: "Google Gemini (Auto-Fallback Fleet — Free Tier)",
+        optGemini: "Google Gemini (Auto-Detect Latest Model — Free Tier)",
         optOpenai: "OpenAI GPT-4o-mini (Requires Prepaid API Credits)",
         lblApiKey: "Your API Key",
         getGeminiLink: "Get Free Gemini Key ↗",
@@ -755,8 +787,12 @@
         badgeAi: "AI 智慧助手",
         aiCardTitle: "一鍵匯入 PDF / Word 履歷與多國語言 AI 生成器",
         aiPrivacyHint: "100% 純瀏覽器運作 — 您的檔案與 API Key 絕不經過任何第三方伺服器",
+        demoQuickTitle: "⚡ 沒有 API Key？點此一鍵載入 6 國語言真實範例試玩",
+        demoQuickSub: "免申請金鑰，1 秒模擬填滿 6 國語言履歷，立即點右上角「👀 線上即時預覽」體驗多語切換與 A4 預覽。",
+        btnDemoLoad: "⚡ 一鍵載入 6 國範例試玩",
+        toastDemoLoaded: "已載入完整 6 國語言範例！請點擊右上角「👀 線上即時預覽」體驗前台切換效果。",
         lblProvider: "選擇 AI 引擎",
-        optGemini: "Google Gemini（智慧多模型備援 — 免費額度）",
+        optGemini: "Google Gemini（自動偵測最新模型 — 免費額度）",
         optOpenai: "OpenAI GPT-4o-mini（需預付 API 儲值金）",
         lblApiKey: "貼上您的 API Key",
         getGeminiLink: "免費取得 Gemini Key ↗",
@@ -863,8 +899,12 @@
         badgeAi: "AI 智能助手",
         aiCardTitle: "一键导入 PDF / Word 简历与多语言 AI 生成器",
         aiPrivacyHint: "100% 纯浏览器运行 — 您的文件与 API Key 绝不经过任何第三方服务器",
+        demoQuickTitle: "⚡ 没有 API Key？点此一键载入 6 种语言真实示例试玩",
+        demoQuickSub: "无需申请密钥，1 秒模拟填满 6 种语言简历，立即点右上角「👀 在线实时预览」体验多语言切换与 A4 预览。",
+        btnDemoLoad: "⚡ 一键载入 6 国示例试玩",
+        toastDemoLoaded: "已载入完整 6 种语言示例！请点击右上角「👀 在线实时预览」体验前台切换效果。",
         lblProvider: "选择 AI 引擎",
-        optGemini: "Google Gemini（智能多模型容灾 — 免费额度）",
+        optGemini: "Google Gemini（自动检测最新模型 — 免费额度）",
         optOpenai: "OpenAI GPT-4o-mini（需预付 API 充值金）",
         lblApiKey: "粘贴您的 API Key",
         getGeminiLink: "免费获取 Gemini Key ↗",
@@ -971,8 +1011,12 @@
         badgeAi: "AI アシスタント",
         aiCardTitle: "ワンクリック PDF / Word 履歴書インポート＆多言語AI生成",
         aiPrivacyHint: "100%ブラウザ内で処理 — ファイルやAPIキーが外部サーバーに送信されることはありません",
+        demoQuickTitle: "⚡ APIキーをお持ちでない方へ：6ヶ国語サンプルを一括読込",
+        demoQuickSub: "キー登録不要で6ヶ国語データを即座にセットし、右上の「👀 ライブプレビュー」で言語切替とA4履歴書を体験できます。",
+        btnDemoLoad: "⚡ 6ヶ国語デモデータを一括読込",
+        toastDemoLoaded: "6ヶ国語すべてのデモデータを読み込みました！右上の「👀 ライブプレビュー」で確認できます。",
         lblProvider: "AIプロバイダー",
-        optGemini: "Google Gemini（自動フォールバック搭載 — 無料枠あり）",
+        optGemini: "Google Gemini（最新モデル自動検出 — 無料枠あり）",
         optOpenai: "OpenAI GPT-4o-mini（APIクレジットの事前チャージが必要）",
         lblApiKey: "APIキー",
         getGeminiLink: "無料のGeminiキーを取得 ↗",
@@ -1079,8 +1123,12 @@
         badgeAi: "ASISTENTE IA",
         aiCardTitle: "Importación de CV PDF / Word y Generador Multilingüe con IA",
         aiPrivacyHint: "100% en tu navegador — tus archivos y clave API nunca salen de tu dispositivo",
+        demoQuickTitle: "⚡ ¿Sin Clave API? Prueba la Simulación Instantánea en 6 Idiomas",
+        demoQuickSub: "Rellena los 6 idiomas en 1 clic para probar el selector en vivo y la vista previa A4 al instante.",
+        btnDemoLoad: "⚡ Cargar Demo de 6 Idiomas",
+        toastDemoLoaded: "¡Los 6 idiomas cargados! Haz clic en '👀 Vista Previa' arriba a la derecha para probar.",
         lblProvider: "Proveedor de IA",
-        optGemini: "Google Gemini (Respaldo Automático — Plan Gratuito)",
+        optGemini: "Google Gemini (Detección Automática de Modelo — Plan Gratuito)",
         optOpenai: "OpenAI GPT-4o-mini (Requiere Créditos Prepagados)",
         lblApiKey: "Tu Clave API",
         getGeminiLink: "Obtener Clave Gemini Gratis ↗",
@@ -1187,8 +1235,12 @@
         badgeAi: "KI-ASSISTENT",
         aiCardTitle: "1-Klick PDF / Word Import & Mehrsprachiger KI-Generator",
         aiPrivacyHint: "100% browserbasiert — Ihre Dateien & API-Keys verlassen niemals Ihr Gerät",
+        demoQuickTitle: "⚡ Kein API-Key? Sofortige 6-Sprachen-Simulation testen",
+        demoQuickSub: "Alle 6 Sprachen mit 1 Klick ausfüllen, um Sprachumschalter & A4-Lebenslauf sofort zu testen.",
+        btnDemoLoad: "⚡ 6-Sprachen-Demo laden",
+        toastDemoLoaded: "Alle 6 Sprachen geladen! Klicken Sie oben rechts auf '👀 Live-Vorschau'.",
         lblProvider: "KI-Anbieter",
-        optGemini: "Google Gemini (Auto-Fallback — Kostenlos)",
+        optGemini: "Google Gemini (Automatische Modellerkennung — Kostenlos)",
         optOpenai: "OpenAI GPT-4o-mini (Prepaid-API-Guthaben erforderlich)",
         lblApiKey: "Ihr API-Key",
         getGeminiLink: "Kostenlosen Gemini-Key holen ↗",
@@ -1300,7 +1352,7 @@
         },
         welcomeMessages: [
           "Hi there! Welcome to my interactive portfolio.",
-          "Click any question below to quickly review my work history, key achievements, availability, or export my traditional PDF resume."
+          "Click any question below to quickly review my work history, key achievements, availability, or preview my traditional PDF resume."
         ],
         qaFlows: [
           {
@@ -1314,7 +1366,7 @@
           {
             id: "work-history",
             question: "Can you walk me through your recent work experience?",
-            answer: "Over the past 8 years, I've progressed from Digital Planner to Lead Product Manager, shipping high-traffic B2B and B2C platforms. You can view my full chronological timeline in the **Export PDF** resume, or explore my flagship project outcomes next.",
+            answer: "Over the past 8 years, I've progressed from Digital Planner to Lead Product Manager, shipping high-traffic B2B and B2C platforms. You can view my full chronological timeline in the **Resume / PDF** preview, or explore my flagship project outcomes next.",
             showProjects: true,
             showContactCard: false,
             followUps: ["core-expertise", "availability"]
@@ -1383,7 +1435,7 @@
         },
         welcomeMessages: [
           "您好！歡迎來到我的互動式數位履歷與作品集。",
-          "請點選下方您感興趣的面試問題，快速瀏覽我的核心專長、代表專案成果，或直接匯出傳統單頁 PDF 履歷。"
+          "請點選下方您感興趣的面試問題，快速瀏覽我的核心專長、代表專案成果，或直接檢視並匯出單頁 PDF 履歷。"
         ],
         qaFlows: [
           {
@@ -1397,7 +1449,7 @@
           {
             id: "work-history",
             question: "能否簡述您近年的工作經歷與管理規模？",
-            answer: "過去 8 年間，我從數位產品企劃晉升至產品管理負責人，主導多項高流量 B2B 與 B2C 平台專案。您可以點擊右上角 **匯出 PDF 履歷** 檢視完整時間軸，或繼續瀏覽我的旗艦專案數據。",
+            answer: "過去 8 年間，我從數位產品企劃晉升至產品管理負責人，主導多項高流量 B2B 與 B2C 平台專案。您可以點擊右上角 **檢視 / 匯出 PDF** 瀏覽完整時間軸，或繼續檢視我的旗艦專案數據。",
             showProjects: true,
             showContactCard: false,
             followUps: ["core-expertise", "availability"]
@@ -1466,7 +1518,7 @@
         },
         welcomeMessages: [
           "您好！欢迎来到我的交互式数字简历与作品集。",
-          "请点击下方您感兴趣的面试问题，快速浏览我的核心专长、代表项目成果，或直接导出传统单页 PDF 简历。"
+          "请点击下方您感兴趣的面试问题，快速浏览我的核心专长、代表项目成果，或直接查看并导出单页 PDF 简历。"
         ],
         qaFlows: [
           {
@@ -1480,7 +1532,7 @@
           {
             id: "work-history",
             question: "能否简述您近年的工作经历与管理规模？",
-            answer: "过去 8 年间，我从数字产品策划晋升至产品管理负责人，主导多项高流量 B2B 与 B2C 平台项目。您可以点击右上角 **导出 PDF 简历** 查看完整时间轴，或继续浏览我的旗舰项目数据。",
+            answer: "过去 8 年间，我从数字产品策划晋升至产品管理负责人，主导多项高流量 B2B 与 B2C 平台项目。您可以点击右上角 **查看 / 导出 PDF** 浏览完整时间轴，或继续查看我的旗舰项目数据。",
             showProjects: true,
             showContactCard: false,
             followUps: ["core-expertise", "availability"]
@@ -1549,7 +1601,7 @@
         },
         welcomeMessages: [
           "はじめまして！インタラクティブ・ポートフォリオへようこそ。",
-          "下の質問ボタンをクリックすると、職務経歴や主要プロジェクトの成果、稼働可能時期をご確認いただけます。右上のボタンからPDF職務経歴書の出力も可能です。"
+          "下の質問ボタンをクリックすると、職務経歴や主要プロジェクトの成果、稼働可能時期をご確認いただけます。右上のボタンからPDF職務経歴書のプレビュー・出力も可能です。"
         ],
         qaFlows: [
           {
@@ -1563,7 +1615,7 @@
           {
             id: "work-history",
             question: "直近の職務経歴とマネジメント経験について教えてください。",
-            answer: "過去8年間、デジタルプランナーからプロダクト管理責任者へとキャリアを重ね、大規模B2B・B2Cプラットフォームを牽引してきました。右上の **PDF履歴書出力** から時系列の経歴をご覧いただけます。",
+            answer: "過去8年間、デジタルプランナーからプロダクト管理責任者へとキャリアを重ね、大規模B2B・B2Cプラットフォームを牽引してきました。右上の **履歴書 / PDF出力** から時系列の経歴をご覧いただけます。",
             showProjects: true,
             showContactCard: false,
             followUps: ["core-expertise", "availability"]
@@ -1632,7 +1684,7 @@
         },
         welcomeMessages: [
           "¡Hola! Bienvenido a mi portafolio interactivo.",
-          "Haz clic en cualquier pregunta a continuación para revisar mi trayectoria, logros clave, disponibilidad o exportar mi CV en PDF."
+          "Haz clic en cualquier pregunta a continuación para revisar mi trayectoria, logros clave, disponibilidad o previsualizar mi CV en PDF."
         ],
         qaFlows: [
           {
@@ -1646,7 +1698,7 @@
           {
             id: "work-history",
             question: "¿Puedes resumir tu experiencia laboral reciente?",
-            answer: "Durante los últimos 8 años he evolucionado desde Planificador Digital hasta Líder de Producto, lanzando plataformas B2B y B2C de alto tráfico. Puedes descargar mi cronología completa en **Exportar PDF**.",
+            answer: "Durante los últimos 8 años he evolucionado desde Planificador Digital hasta Líder de Producto, lanzando plataformas B2B y B2C de alto tráfico. Puedes ver mi cronología completa en **Ver / Exportar PDF**.",
             showProjects: true,
             showContactCard: false,
             followUps: ["core-expertise", "availability"]
@@ -1715,7 +1767,7 @@
         },
         welcomeMessages: [
           "Hallo! Willkommen in meinem interaktiven Portfolio.",
-          "Klicken Sie unten auf eine Frage, um meinen Werdegang, Projekterfolge und Verfügbarkeit einzusehen oder meinen Lebenslauf als PDF zu exportieren."
+          "Klicken Sie unten auf eine Frage, um meinen Werdegang, Projekterfolge und Verfügbarkeit einzusehen oder meinen Lebenslauf als PDF anzuzeigen."
         ],
         qaFlows: [
           {
@@ -1729,7 +1781,7 @@
           {
             id: "work-history",
             question: "Können Sie mir einen Überblick über Ihre Berufserfahrung geben?",
-            answer: "In den letzten 8 Jahren habe ich mich vom Digital Planner zum Lead Product Manager entwickelt und hochfrequentierte B2B- und B2C-Plattformen verantwortet. Den vollständigen Lebenslauf finden Sie unter **PDF Exportieren**.",
+            answer: "In den letzten 8 Jahren habe ich mich vom Digital Planner zum Lead Product Manager entwickelt und hochfrequentierte B2B- und B2C-Plattformen verantwortet. Den vollständigen Lebenslauf finden Sie unter **Lebenslauf / PDF**.",
             showProjects: true,
             showContactCard: false,
             followUps: ["core-expertise", "availability"]
@@ -1872,7 +1924,7 @@
       const toastEl = document.getElementById("toast");
       toastEl.textContent = msg;
       toastEl.style.display = "block";
-      setTimeout(() => { toastEl.style.display = "none"; }, 3800);
+      setTimeout(() => { toastEl.style.display = "none"; }, 4200);
     }
 
     function escapeAttr(str) {
@@ -1909,6 +1961,45 @@
         renderProjectList();
         renderEduList();
       }
+    }
+
+    // 免 API Key 一鍵載入 6 國語言完整範例模擬
+    async function load6LangDemoSimulation() {
+      const btn = document.getElementById("btn-demo-load");
+      const statusText = document.getElementById("ai-status-text");
+      const progressWrap = document.getElementById("ai-progress-wrap");
+      const progressBar = document.getElementById("ai-progress-bar");
+
+      btn.disabled = true;
+      progressWrap.style.display = "block";
+      progressBar.style.width = "30%";
+      statusText.textContent = "⚡ Loading 6-language localized portfolio demo...";
+
+      await sleep(350);
+      progressBar.style.width = "75%";
+      await sleep(300);
+
+      isUsingDefaultTemplate = false;
+      state.languages = JSON.parse(JSON.stringify(DEFAULT_6LANG_PACKS));
+      activeEditLang = currentUILang && state.languages[currentUILang] ? currentUILang : "en";
+      state.defaultLang = activeEditLang;
+
+      // 同步勾選上方所有 6 個目標語系核取方塊
+      document.querySelectorAll("#target-langs-box input[type='checkbox']").forEach(cb => {
+        cb.checked = true;
+      });
+
+      progressBar.style.width = "100%";
+      renderAll();
+
+      statusText.textContent = t("toastDemoLoaded");
+      showToast(t("toastDemoLoaded"));
+
+      setTimeout(() => {
+        btn.disabled = false;
+        progressWrap.style.display = "none";
+        progressBar.style.width = "0%";
+      }, 900);
     }
 
     function selectTheme(themeId) {
@@ -2030,7 +2121,50 @@
       );
     }
 
-    async function callAiForSingleLanguage({ provider, apiKey, langCode, targetRole, rawNotes, includeContact, onRetryStatus }) {
+    function extractCleanJson(rawText) {
+      const stripped = String(rawText || "").replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+      const firstBrace = stripped.indexOf("{");
+      const lastBrace = stripped.lastIndexOf("}");
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        return JSON.parse(stripped.slice(firstBrace, lastBrace + 1));
+      }
+      return JSON.parse(stripped);
+    }
+
+    async function getAvailableGeminiModels(apiKey) {
+      try {
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (listRes.ok) {
+          const listData = await listRes.json();
+          const models = (listData.models || [])
+            .filter(m =>
+              Array.isArray(m.supportedGenerationMethods) &&
+              m.supportedGenerationMethods.includes("generateContent") &&
+              m.name.startsWith("models/gemini-") &&
+              m.name.includes("flash") &&
+              !m.name.includes("exp") &&
+              !m.name.includes("vision") &&
+              !m.name.includes("image") &&
+              !m.name.includes("audio") &&
+              !m.name.includes("tts") &&
+              !m.name.includes("8b")
+            )
+            .map(m => m.name.replace("models/", ""))
+            .sort((a, b) => {
+              const aLite = a.includes("lite") ? 1 : 0;
+              const bLite = b.includes("lite") ? 1 : 0;
+              if (aLite !== bLite) return bLite - aLite;
+              return b.localeCompare(a, undefined, { numeric: true, sensitivity: "base" });
+            });
+          if (models.length > 0) return models;
+        }
+      } catch (e) {
+        console.warn("Dynamic model lookup skipped:", e);
+      }
+      return ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
+    }
+
+    async function callAiForSingleLanguage({ provider, apiKey, geminiModels, langCode, targetRole, rawNotes, includeContact, onRetryStatus }) {
       const targetLangName = LANG_LABELS[langCode] || langCode;
 
       const contactRule = includeContact
@@ -2051,7 +2185,7 @@ CRITICAL ACCURACY & LOCALIZATION RULES (STRICTLY ENFORCE):
    - "zh-TW" / "zh-CN": Use accurate regional HR terminology (Traditional Chinese for Taiwan/HK, Simplified Chinese for Mainland China).
 ${contactRule}
 
-Return ONLY valid JSON with this exact schema (no markdown fences):
+Return ONLY valid JSON with properly escaped quotes, matching this exact schema:
 {
   "sharedContact": {
     "email": "",
@@ -2114,24 +2248,26 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       const userPrompt = `Target Language: ${langCode} (${targetLangName})\nTarget Role: ${targetRole || "Not specified (infer best fit)"}\n\nRaw Resume Content:\n${rawNotes}`;
 
       if (provider === "gemini") {
-        const geminiModels = [
-          "gemini-3.5-flash-lite",
-          "gemini-2.5-flash",
-          "gemini-2.5-flash-lite"
-        ];
         let lastError = null;
 
         for (let mIdx = 0; mIdx < geminiModels.length; mIdx++) {
           const modelName = geminiModels[mIdx];
-          for (let attempt = 1; attempt <= 2; attempt++) {
+          let useJsonMime = true;
+
+          for (let attempt = 1; attempt <= 3; attempt++) {
             try {
               const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+              const genConfig = { temperature: 0.2 };
+              if (useJsonMime) {
+                genConfig.responseMimeType = "application/json";
+              }
+
               const res = await fetch(url, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                   contents: [{ parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] }],
-                  generationConfig: { responseMimeType: "application/json", temperature: 0.2 }
+                  generationConfig: genConfig
                 })
               });
               const data = await res.json();
@@ -2139,21 +2275,37 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
                 throw new Error(data.error?.message || `HTTP ${res.status}`);
               }
               const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-              const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-              return JSON.parse(cleaned);
+              return extractCleanJson(rawText);
             } catch (err) {
               lastError = err;
-              if (!isTransientError(err.message)) {
+              const lowerMsg = String(err.message || "").toLowerCase();
+
+              if (useJsonMime && (lowerMsg.includes("json mode") || lowerMsg.includes("not enabled") || lowerMsg.includes("responsemimetype"))) {
+                useJsonMime = false;
+                continue;
+              }
+
+              if (
+                lowerMsg.includes("no longer available") ||
+                lowerMsg.includes("not found") ||
+                lowerMsg.includes("not supported") ||
+                lowerMsg.includes("quota")
+              ) {
+                break;
+              }
+
+              const isJsonSyntaxErr = err instanceof SyntaxError || lowerMsg.includes("json");
+              if (!isTransientError(err.message) && !isJsonSyntaxErr) {
                 throw err;
               }
               if (onRetryStatus) {
                 onRetryStatus(targetLangName, modelName, attempt);
               }
-              await sleep(1600 * attempt);
+              await sleep(1200 * attempt);
             }
           }
         }
-        throw lastError || new Error("All Gemini models are temporarily busy.");
+        throw lastError || new Error("No available Gemini models found for this API key.");
       } else {
         let lastError = null;
         for (let attempt = 1; attempt <= 3; attempt++) {
@@ -2179,8 +2331,7 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
               throw new Error(data.error?.message || `HTTP ${res.status}`);
             }
             const rawText = data.choices?.[0]?.message?.content || "";
-            const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-            return JSON.parse(cleaned);
+            return extractCleanJson(rawText);
           } catch (err) {
             lastError = err;
             if (!isTransientError(err.message)) {
@@ -2228,6 +2379,7 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       progressWrap.style.display = "block";
       progressBar.style.width = "8%";
 
+      const geminiModels = provider === "gemini" ? await getAvailableGeminiModels(apiKey) : [];
       const newLangPacks = {};
 
       try {
@@ -2242,12 +2394,13 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
           const result = await callAiForSingleLanguage({
             provider,
             apiKey,
+            geminiModels,
             langCode: code,
             targetRole,
             rawNotes,
             includeContact: i === 0,
             onRetryStatus: (lName, modelUsed, attempt) => {
-              statusText.textContent = `🔄 ${lName}: Server busy on ${modelUsed}, switching backup node (retry #${attempt})...`;
+              statusText.textContent = `🔄 ${lName}: Retrying on ${modelUsed} (attempt #${attempt})...`;
             }
           });
 
@@ -2296,8 +2449,11 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       } catch (err) {
         console.error(err);
         let friendlyMsg = err.message;
-        if (err.message.toLowerCase().includes("no credits") || err.message.toLowerCase().includes("quota")) {
+        const lowerErr = String(err.message || "").toLowerCase();
+        if (provider === "openai" && (lowerErr.includes("no credits") || lowerErr.includes("quota") || lowerErr.includes("billing"))) {
           friendlyMsg = "Your OpenAI account has $0 API credits (ChatGPT Plus does not include API usage). Please add credits in OpenAI Billing, OR switch the AI Provider above to 'Google Gemini' to use it for free!";
+        } else if (provider === "gemini" && (lowerErr.includes("quota") || lowerErr.includes("429"))) {
+          friendlyMsg = "Google Gemini Free Tier rate limit reached. Please wait 30–60 seconds and click Auto-Generate again.\n\nDetails: " + err.message;
         }
         statusText.textContent = "Error: " + friendlyMsg;
         alert("AI Notice:\n\n" + friendlyMsg);
@@ -2549,7 +2705,6 @@ Return ONLY valid JSON with this exact schema (no markdown fences):
       pack.qaFlows.forEach(q => { q.followUps = allIds.filter(id => id !== q.id); });
     }
 
-    // 訪客端本機即時預覽（不寫入 GitHub，另開新分頁呈現）
     function openLivePreview() {
       syncCurrentLanguageFields();
       try {
