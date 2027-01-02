@@ -1,0 +1,682 @@
+{
+  "version": 2,
+  "updatedAt": "2027-01-02T03:28:13.931Z",
+  "songs": [
+    {
+      "id": "custom-1798737700244",
+      "title": "総天然色 (LIVE)",
+      "tag": "自訂曲目",
+      "videoId": "fL6kSVBQw1E",
+      "sourceLabel": "自訂 YouTube 影片",
+      "duration": 240,
+      "cues": [
+        {
+          "t": 14.953,
+          "end": 19.273,
+          "role": "call",
+          "text": "OH～YEAH！HEY！",
+          "note": "回應hyde歡呼",
+          "callType": "jump"
+        },
+        {
+          "t": 22.314,
+          "end": 48.71,
+          "role": "call",
+          "text": "拍手",
+          "note": "跟著打拍子",
+          "callType": "clap"
+        },
+        {
+          "t": 62.211,
+          "end": 63.191,
+          "role": "call",
+          "text": "WooHoo",
+          "note": "手跟著舉高歡呼",
+          "callType": "shout"
+        },
+        {
+          "t": 63.36,
+          "end": 69.305,
+          "role": "call",
+          "text": "合唱副歌",
+          "note": "跟著螢幕歌詞合唱",
+          "callType": "sing"
+        },
+        {
+          "t": 75.782,
+          "end": 76.394,
+          "role": "call",
+          "text": "WooHoo",
+          "note": "雙手舉高歡呼",
+          "callType": "shout"
+        },
+        {
+          "t": 76.812,
+          "end": 82.694,
+          "role": "call",
+          "text": "合唱副歌",
+          "note": "跟著螢幕歌詞合唱",
+          "callType": "sing"
+        },
+        {
+          "t": 88.517,
+          "end": 93.351,
+          "role": "call",
+          "text": "Let's just live in the now",
+          "note": "跟著螢幕歌詞合唱",
+          "callType": "sing"
+        },
+        {
+          "t": 103.552,
+          "end": 129.832,
+          "role": "call",
+          "text": "拍手",
+          "note": "跟著打拍子",
+          "callType": "clap"
+        },
+        {
+          "t": 129.901,
+          "end": 130.977,
+          "role": "call",
+          "text": "WooHoo",
+          "note": "手跟著舉高歡呼",
+          "callType": "shout"
+        },
+        {
+          "t": 130.929,
+          "end": 137.182,
+          "role": "call",
+          "text": "合唱副歌",
+          "note": "跟著螢幕歌詞合唱",
+          "callType": "sing"
+        },
+        {
+          "t": 143.542,
+          "end": 143.911,
+          "role": "call",
+          "text": "WooHoo",
+          "note": "雙手舉高歡呼",
+          "callType": "shout"
+        },
+        {
+          "t": 144.342,
+          "end": 150.342,
+          "role": "call",
+          "text": "合唱副歌",
+          "note": "跟著螢幕歌詞合唱",
+          "callType": "sing"
+        },
+        {
+          "t": 156.052,
+          "end": 160.731,
+          "role": "call",
+          "text": "Let's just live in the now",
+          "note": "跟著螢幕歌詞合唱",
+          "callType": "sing"
+        },
+        {
+          "t": 171.052,
+          "end": 188.113,
+          "role": "call",
+          "text": "拍手",
+          "note": "拍手應援ken solo",
+          "callType": "clap"
+        },
+        {
+          "t": 192.838,
+          "end": 195.126,
+          "role": "call",
+          "text": "Armageddon never come",
+          "note": "接著回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 200.834,
+          "end": 201.864,
+          "role": "call",
+          "text": "WooHoo",
+          "note": "雙手舉高歡呼",
+          "callType": "shout"
+        },
+        {
+          "t": 201.867,
+          "end": 207.79,
+          "role": "call",
+          "text": "合唱副歌",
+          "note": "跟著螢幕歌詞合唱",
+          "callType": "sing"
+        },
+        {
+          "t": 214.412,
+          "end": 215.139,
+          "role": "call",
+          "text": "WooHoo",
+          "note": "雙手舉高歡呼",
+          "callType": "shout"
+        },
+        {
+          "t": 215.437,
+          "end": 221.534,
+          "role": "call",
+          "text": "合唱副歌",
+          "note": "跟著螢幕歌詞合唱",
+          "callType": "sing"
+        },
+        {
+          "t": 230.503,
+          "end": 234.289,
+          "role": "call",
+          "text": "Let's just live in the now",
+          "note": "跟著唱",
+          "callType": "sing"
+        },
+        {
+          "t": 240.529,
+          "end": 243.89,
+          "role": "call",
+          "text": "Let's just live in the now",
+          "note": "繼續跟唱",
+          "callType": "sing"
+        }
+      ]
+    },
+    {
+      "id": "ready-steady-go",
+      "title": "READY STEADY GO (LIVE)",
+      "tag": "巡迴應援②",
+      "videoId": "FrjoqD-azPg",
+      "sourceLabel": "官方 LIVE at MSG（已依影片段落對拍）",
+      "duration": 248,
+      "cues": [
+        {
+          "t": 18.979,
+          "end": 19.834,
+          "role": "call",
+          "text": "YEAH！",
+          "note": "回應hyde歡呼",
+          "callType": "shout"
+        },
+        {
+          "t": 20.963,
+          "end": 27.204,
+          "role": "call",
+          "text": "跳跳跳",
+          "note": "跟著節奏跳",
+          "callType": "jump"
+        },
+        {
+          "t": 27.26,
+          "end": 39.726,
+          "role": "call",
+          "text": "一起唱",
+          "note": "繼續邊跳邊唱",
+          "callType": "sing"
+        },
+        {
+          "t": 39.776,
+          "end": 52.136,
+          "role": "call",
+          "text": "一直跳",
+          "note": "繼續一直跳就對了",
+          "callType": "jump"
+        },
+        {
+          "t": 52.181,
+          "end": 78.012,
+          "role": "call",
+          "text": "邊跳邊拍手",
+          "note": "不要停繼續跟著節奏跳",
+          "callType": "clap"
+        },
+        {
+          "t": 78.028,
+          "end": 79.573,
+          "role": "call",
+          "text": "はやく",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 80.604,
+          "end": 82.745,
+          "role": "call",
+          "text": "駆け抜けてきた",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 90.474,
+          "end": 91.832,
+          "role": "call",
+          "text": "呼んで",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 93.024,
+          "end": 94.476,
+          "role": "call",
+          "text": "いる君の声",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 99.052,
+          "end": 101.71,
+          "role": "call",
+          "text": "STEADY GO",
+          "note": "hyde唱READY完接唱",
+          "callType": "shout"
+        },
+        {
+          "t": 101.853,
+          "end": 107.962,
+          "role": "call",
+          "text": "繼續跳",
+          "note": "第二段繼續跳",
+          "callType": "jump"
+        },
+        {
+          "t": 108.031,
+          "end": 133.711,
+          "role": "call",
+          "text": "邊跳邊拍手",
+          "note": "不要停繼續跟著節奏跳",
+          "callType": "clap"
+        },
+        {
+          "t": 133.776,
+          "end": 135.311,
+          "role": "call",
+          "text": "はやく",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 136.37,
+          "end": 138.18,
+          "role": "call",
+          "text": "駆け抜けてきた",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 145.913,
+          "end": 147.482,
+          "role": "call",
+          "text": "呼んで",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 148.62,
+          "end": 150.555,
+          "role": "call",
+          "text": "いる君の声",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 155.052,
+          "end": 157.201,
+          "role": "call",
+          "text": "STEADY GO",
+          "note": "hyde唱READY完接唱",
+          "callType": "shout"
+        },
+        {
+          "t": 157.768,
+          "end": 167.714,
+          "role": "call",
+          "text": "繼續跳",
+          "note": "跳到腳斷為止",
+          "callType": "jump"
+        },
+        {
+          "t": 159.884,
+          "end": 168.163,
+          "role": "call",
+          "text": "YEAH！",
+          "note": "回應Are You Fxxking READY",
+          "callType": "shout"
+        },
+        {
+          "t": 169.79,
+          "end": 181.91,
+          "role": "call",
+          "text": "跟著唱",
+          "note": "看著螢幕跟著唱",
+          "callType": "sing"
+        },
+        {
+          "t": 181.98,
+          "end": 193.019,
+          "role": "call",
+          "text": "繼續跳",
+          "note": "這首歌就是要一直跳",
+          "callType": "jump"
+        },
+        {
+          "t": 195.229,
+          "end": 203.229,
+          "role": "call",
+          "text": "走る",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 197.807,
+          "end": 199.502,
+          "role": "call",
+          "text": "あの空の下",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 207.487,
+          "end": 209.278,
+          "role": "call",
+          "text": "届け",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 209.478,
+          "end": 211.881,
+          "role": "call",
+          "text": "きっとあと少し",
+          "note": "繼續邊跳邊回應唱",
+          "callType": "sing"
+        },
+        {
+          "t": 216.394,
+          "end": 218.03,
+          "role": "call",
+          "text": "STEADY GO",
+          "note": "hyde唱READY完接唱",
+          "callType": "shout"
+        },
+        {
+          "t": 228.946,
+          "end": 230.747,
+          "role": "call",
+          "text": "最後一跳",
+          "note": "跳到這腳都廢了",
+          "callType": "jump"
+        }
+      ]
+    },
+    {
+      "id": "revelation",
+      "title": "REVELATION (LIVE)",
+      "tag": "巡迴應援③",
+      "videoId": "47LdHewRQoM",
+      "sourceLabel": "官方 25th LIVE（已依影片段落對拍）",
+      "duration": 365,
+      "cues": [
+        {
+          "t": 2.47,
+          "end": 18.069,
+          "role": "call",
+          "text": "舉手",
+          "note": "跟著鼓聲落點完雙手握拳向上(不出聲)",
+          "callType": "wave"
+        },
+        {
+          "t": 18.554,
+          "end": 93.979,
+          "role": "call",
+          "text": "HEY！",
+          "note": "跟著鼓聲落點完雙手握拳向上\"嘿\"",
+          "callType": "wave"
+        },
+        {
+          "t": 132.381,
+          "end": 134.661,
+          "role": "call",
+          "text": "REVELATION",
+          "note": "雙手握拳向上邊唱",
+          "callType": "shout"
+        },
+        {
+          "t": 138.797,
+          "end": 140.739,
+          "role": "call",
+          "text": "REVELATION",
+          "note": "雙手握拳向上邊唱",
+          "callType": "shout"
+        },
+        {
+          "t": 146.433,
+          "end": 146.916,
+          "role": "call",
+          "text": "HEY！",
+          "note": "握拳向上\"嘿\"也可以往上\"跳\"",
+          "callType": "wave"
+        },
+        {
+          "t": 152.762,
+          "end": 153.333,
+          "role": "call",
+          "text": "HEY！",
+          "note": "握拳向上\"嘿\"也可以往上\"跳\"",
+          "callType": "wave"
+        },
+        {
+          "t": 183.081,
+          "end": 184.826,
+          "role": "call",
+          "text": "REVELATION",
+          "note": "雙手握拳向上邊唱",
+          "callType": "shout"
+        },
+        {
+          "t": 189.153,
+          "end": 191.553,
+          "role": "call",
+          "text": "REVELATION",
+          "note": "雙手握拳向上邊唱",
+          "callType": "shout"
+        },
+        {
+          "t": 196.899,
+          "end": 197.504,
+          "role": "call",
+          "text": "HEY！",
+          "note": "握拳向上\"嘿\"也可以往上\"跳\"",
+          "callType": "wave"
+        },
+        {
+          "t": 203.313,
+          "end": 204.037,
+          "role": "call",
+          "text": "HEY！",
+          "note": "握拳向上\"嘿\"也可以往上\"跳\"",
+          "callType": "wave"
+        },
+        {
+          "t": 221.874,
+          "end": 281.874,
+          "role": "call",
+          "text": "HEY！",
+          "note": "跟著鼓聲落點完雙手握拳向上\"嘿\"",
+          "callType": "wave"
+        },
+        {
+          "t": 284.031,
+          "end": 285.712,
+          "role": "call",
+          "text": "REVELATION",
+          "note": "雙手握拳向上邊唱",
+          "callType": "shout"
+        },
+        {
+          "t": 290.351,
+          "end": 293.111,
+          "role": "call",
+          "text": "REVELATION",
+          "note": "雙手握拳向上邊唱",
+          "callType": "shout"
+        },
+        {
+          "t": 296.8,
+          "end": 298.339,
+          "role": "call",
+          "text": "REVELATION",
+          "note": "雙手握拳向上邊唱",
+          "callType": "shout"
+        },
+        {
+          "t": 302.879,
+          "end": 305.475,
+          "role": "call",
+          "text": "REVELATION",
+          "note": "雙手握拳向上邊唱",
+          "callType": "shout"
+        },
+        {
+          "t": 310.739,
+          "end": 311.886,
+          "role": "call",
+          "text": "HEY！",
+          "note": "握拳向上\"嘿\"也可以往上\"跳\"",
+          "callType": "wave"
+        },
+        {
+          "t": 316.926,
+          "end": 317.283,
+          "role": "call",
+          "text": "HEY！",
+          "note": "握拳向上\"嘿\"也可以往上\"跳\"",
+          "callType": "wave"
+        },
+        {
+          "t": 323.231,
+          "end": 323.702,
+          "role": "call",
+          "text": "HEY！",
+          "note": "握拳向上\"嘿\"也可以往上\"跳\"",
+          "callType": "wave"
+        },
+        {
+          "t": 329.432,
+          "end": 329.911,
+          "role": "call",
+          "text": "HEY！",
+          "note": "握拳向上\"嘿\"也可以往上\"跳\"",
+          "callType": "wave"
+        },
+        {
+          "t": 335.493,
+          "end": 346.611,
+          "role": "call",
+          "text": "舉手",
+          "note": "跟著鼓聲落點完雙手握拳向上(不出聲)",
+          "callType": "wave"
+        }
+      ]
+    },
+    {
+      "id": "custom-1798814548909",
+      "title": "CHASE (LIVE)",
+      "tag": "自訂曲目",
+      "videoId": "S-VMS9dHKTg",
+      "sourceLabel": "自訂 YouTube 影片",
+      "duration": 303,
+      "cues": [
+        {
+          "t": 0,
+          "end": 303,
+          "role": "stage",
+          "text": "自由播放段",
+          "note": "可點右上角「✎ 編輯應援段落」新增喊聲點"
+        }
+      ]
+    },
+    {
+      "id": "custom-1798814935462",
+      "title": "X X X (LIVE)",
+      "tag": "自訂曲目",
+      "videoId": "0PqPkd8Afdo",
+      "sourceLabel": "自訂 YouTube 影片",
+      "duration": 271,
+      "cues": [
+        {
+          "t": 0,
+          "end": 271,
+          "role": "stage",
+          "text": "自由播放段",
+          "note": "可點右上角「✎ 編輯應援段落」新增喊聲點"
+        }
+      ]
+    },
+    {
+      "id": "custom-1798814601348",
+      "title": "HONEY (LIVE)",
+      "tag": "自訂曲目",
+      "videoId": "Q0VKWN9ii3Q",
+      "sourceLabel": "自訂 YouTube 影片",
+      "duration": 243,
+      "cues": [
+        {
+          "t": 0,
+          "end": 243,
+          "role": "stage",
+          "text": "自由播放段",
+          "note": "可點右上角「✎ 編輯應援段落」新增喊聲點"
+        }
+      ]
+    },
+    {
+      "id": "custom-1798814373447",
+      "title": "Driver’s High (LIVE)",
+      "tag": "自訂曲目",
+      "videoId": "Z8AOKs2jk_k",
+      "sourceLabel": "自訂 YouTube 影片",
+      "duration": 283,
+      "cues": [
+        {
+          "t": 0,
+          "end": 283,
+          "role": "stage",
+          "text": "自由播放段",
+          "note": "可點右上角「✎ 編輯應援段落」新增喊聲點"
+        }
+      ]
+    },
+    {
+      "id": "custom-1798814422317",
+      "title": "MY HEART DRAWS A DREAM (LIVE)",
+      "tag": "自訂曲目",
+      "videoId": "T-DZ5dDCwHA",
+      "sourceLabel": "自訂 YouTube 影片",
+      "duration": 346,
+      "cues": [
+        {
+          "t": 0,
+          "end": 346,
+          "role": "stage",
+          "text": "自由播放段",
+          "note": "可點右上角「✎ 編輯應援段落」新增喊聲點"
+        }
+      ]
+    },
+    {
+      "id": "custom-1798814863868",
+      "title": "ミライ",
+      "tag": "自訂曲目",
+      "videoId": "UBEoZ-eTa-o",
+      "sourceLabel": "自訂 YouTube 影片",
+      "duration": 272,
+      "cues": [
+        {
+          "t": 0,
+          "end": 272,
+          "role": "stage",
+          "text": "自由播放段",
+          "note": "可點右上角「✎ 編輯應援段落」新增喊聲點"
+        }
+      ]
+    }
+  ]
+}
