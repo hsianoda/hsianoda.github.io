@@ -1287,6 +1287,7 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
     }
     .ctrl-btn:hover { border-color: #fff; }
@@ -1427,15 +1428,34 @@
     .toast.la-show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 640px) {
-      :root { --dock-h: 120px; }
+      :root { --dock-h: 162px; }
       .controls-row { justify-content: center; }
+      .transport {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+      }
+      .ctrl-btn {
+        white-space: nowrap;
+        padding: 0 10px;
+      }
+      #playPauseBtn,
+      #laReplayTrackBtn,
+      #repeatModeBtn {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      #loopCueBarBtn,
+      #markCueBarBtn {
+        flex: 1 1 calc(50% - 4px);
+      }
       .player-shell { flex: 0 0 auto !important; width: 100% !important; height: 0 !important; padding-top: 56.25% !important; aspect-ratio: auto !important; }
       .stage-hit-ring-wrap { width: 78px; height: 78px; bottom: 14px; }
       .stage-target-circle { width: 62px; height: 62px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      *:not(.visual-countdown):not(.visual-countdown *), *::before, *::after { animation: none !important; transition: none !important; }
     }
 
     /* Simplified 3-Type Stage Cue Dock */
@@ -2012,6 +2032,12 @@
     .rp-root    { transform-origin: 90px 194px; }
     .rp-body    { transform-origin: 90px 168px; }
     .rp-tail    { transform-origin: 108px 164px; }
+    .rp-root, .rp-body, .rp-head, .rp-ear-l, .rp-ear-r,
+    .rp-arm-l, .rp-arm-r, .rp-leg-l, .rp-leg-r, .rp-tail,
+    .rp-eyelids, .rp-clap-l, .rp-clap-r, .rp-sing-arm-r,
+    .rp-bridge-arm-l, .rp-bridge-arm-r {
+      transform-box: view-box;
+    }
     .rp-leg-l   { transform-origin: 73px 158px; }
     .rp-leg-r   { transform-origin: 107px 158px; }
     .rp-arm-l   { transform-origin: 64px 108px; }
@@ -2255,9 +2281,7 @@
       .rp-stage, .rp-rig-svg { width: 102px; height: 120px; }
       .rp-count-bubble { min-width: 28px; height: 28px; line-height: 24px; font-size: 1rem; padding: 0 6px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .visual-countdown * { animation: none !important; }
-    }
+    /* Red panda cue animation stays active even when OS Reduce Motion is enabled */
 
 
     /* Full-bleed responsive YouTube iframe (iOS Safari / Android / In-App WebView safe) */
