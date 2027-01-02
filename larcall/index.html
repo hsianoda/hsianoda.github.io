@@ -4658,7 +4658,7 @@
               break;
             }
           }
-          var _isBridgeState = (cur && cur.role === "stage") || (_firstCallSec !== null && laAppState.currentTime >= _firstCallSec);
+          var _isBridgeState = (cur && cur.role === "stage") || (_firstCallSec !== null && (laAppState.currentTime >= _firstCallSec || laAppState.currentTime > 0));
           if (_isBridgeState) {
             laDom.visualCountdown.className = "visual-countdown la-show is-bridge";
           } else {
