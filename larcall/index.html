@@ -4454,7 +4454,9 @@
         renderSongMeta();
         renderTimeline();
         updateLoopPill();
+        laAppState.isAdPlaying = false;
         updateTimeUI();
+        updateCueHighlights();
 
         if (laAppState.engine === "yt" && laYtDeck && ytReady) {
           try {
@@ -4634,7 +4636,10 @@
         }
         updateMarkCueBarBtn();
 
-        if (isCallActive) {
+        if (laAppState.isAdPlaying) {
+          laDom.visualCountdown.className = "visual-countdown";
+          lastCountdownBucket = -1;
+        } else if (isCallActive) {
           var activeType = inferCallType(cur);
           var activeMeta = CALL_TYPES[activeType] || CALL_TYPES.shout;
           laDom.visualCountdown.className = "visual-countdown la-show shout has-icon " + activeMeta.cls;
@@ -4731,6 +4736,7 @@
         laAppState.songId = nextSong.id;
         laAppState.loopCueIdx = -1;
         laAppState.currentTime = 0;
+        laAppState.isAdPlaying = false;
         laAppState.duration = nextSong.duration;
         lastCueIdx = -2;
         lastCountdownBucket = -1;
@@ -4773,13 +4779,25 @@
             updateCueHighlights();
           } else if (laAppState.engine === "yt" && laYtDeck && ytReady && typeof laYtDeck.getCurrentTime === "function") {
             try {
-              var laPlaySec = laYtDeck.getCurrentTime();
+              var curSongObj = getSong();
+              var expectedVid = curSongObj ? getActiveVideoId(curSongObj) : "";
+              var expectedDur = curSongObj && curSongObj.duration > 0 ? curSongObj.duration : 0;
+              var vd = (typeof laYtDeck.getVideoData === "function") ? laYtDeck.getVideoData() : null;
               var d = laYtDeck.getDuration();
-              if (typeof laPlaySec === "number" && !isNaN(laPlaySec)) laAppState.currentTime = laPlaySec;
-              if (typeof d === "number" && d > 10 && !isNaN(d)) laAppState.duration = d;
-              enforceLoop();
-              updateTimeUI();
-              updateCueHighlights();
+              var vidMismatch = Boolean(expectedVid && vd && vd.video_id && vd.video_id !== expectedVid);
+              var durIsShortAd = Boolean(expectedDur > 60 && typeof d === "number" && d > 0 && !isNaN(d) && d < expectedDur * 0.5);
+              var isLikelyAd = vidMismatch || durIsShortAd;
+              laAppState.isAdPlaying = isLikelyAd;
+              if (isLikelyAd) {
+                updateCueHighlights();
+              } else {
+                var laPlaySec = laYtDeck.getCurrentTime();
+                if (typeof laPlaySec === "number" && !isNaN(laPlaySec)) laAppState.currentTime = laPlaySec;
+                if (typeof d === "number" && d > 10 && !isNaN(d)) laAppState.duration = d;
+                enforceLoop();
+                updateTimeUI();
+                updateCueHighlights();
+              }
             } catch (err) {}
           }
         }, 120);
